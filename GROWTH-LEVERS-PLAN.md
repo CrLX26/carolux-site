@@ -25,9 +25,13 @@ Goal: apply Alex Hormozi growth levers for higher conversion + engagement.
 Styling: all visual/style decisions go through the **impeccable** skill, on the existing
 sectionKit design system (Gloock/Manrope/Jost, cream/navy/teal). Nav.js is LOCKED.
 
-Lane note (two-worktree split): copy (`content.js`) and components are MINE. FAQ schema,
-sitemap, robots, `layout.js` metadata, LocalBusiness/Service schema, and new SEO landing
-pages belong to the **SEO session** (`carolux-seo` / `seo-foundation`) — flag, don't build.
+Lane note (CORRECTED 2026-11-04, WI-096): the two-worktree split is dead — `carolux-seo` /
+`seo-foundation` were retired in June 2026. Copy, components, FAQ schema, sitemap, robots,
+`layout.js` metadata, LocalBusiness/Service schema **and** SEO landing pages are all site-dev's
+to build. What site-dev does NOT own is SEO *direction and diagnosis*: that belongs to the `seo`
+lane (`Carolux - GBP`) per Ruling C1, and we implement to it. The old "flag, don't build" note
+would stop this lane doing work that is its own — it already contradicted the city pages being
+built under WI-124.
 
 ---
 

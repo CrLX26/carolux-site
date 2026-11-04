@@ -398,12 +398,13 @@ service-area/3rd service/stats-align), the growth-levers batch (estimator, befor
 conversion copy, legal fixes), and the Firefox scrub fallback.
 
 ```
-main                         — production, deployed. HEAD: cb5c1da (merge: Firefox scrub fallback)
+main                         — production, deployed. HEAD: 497140a (reviews: restore Yuliani + Chase)
 design-polish                — merged (legacy)
 growth-levers-experiment     — merged via PR #1 (can be deleted on GitHub)
 perf-scrub-firefox-fallback  — merged directly (can be deleted on GitHub)
 mobile-fixes                 — old, merged-equivalent (legacy)
-seo-foundation               — the SEO session's branch (separate worktree)
+seo-foundation               — RETIRED June 2026 (that worktree is gone; `schema.js`,
+                               `sitemap.js`, `robots.js` and `layout.js` metadata are site-dev's)
 ```
 
 `app/design-reference/` **is now committed** and lives on `main` (the old "untracked" note is obsolete).
