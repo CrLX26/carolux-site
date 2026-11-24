@@ -14,7 +14,7 @@ const MODIFIED = {
   builders: "2026-10-01",    // cellulose both forms, no caveat (owner ruling)
   servicePages: "2026-06-13", // app/services/*/page.js LAST_UPDATED
   cities: "2026-06-12",      // app/[city]/page.js LAST_UPDATED
-  privacy: "2026-09-30",     // Cal.com disclosed; CRM line corrected (no CRM in use)
+  privacy: "2026-11-23",     // §6 replaced: Meta pixel on /estimate only + GPC (WI-153)
   terms: "2026-06-15",       // TERMS_OF_SERVICE.lastUpdated
 };
 

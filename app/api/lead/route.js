@@ -1,4 +1,6 @@
 import { Resend } from "resend";
+import { after } from "next/server";
+import { qualify } from "../../lib/qualify";
 
 // Server-only route handler. The RESEND_API_KEY never reaches the browser; this
 // is the entire security premise of the form (see memory: lead-capture-infra-decision).
@@ -103,6 +105,9 @@ export async function POST(req) {
     return Response.json({ ok: true });
   }
 
+  if (body?.type === "funnel-1") return funnelStep1(body, req, ip);
+  if (body?.type === "funnel-2") return funnelStep2(body);
+
   const type = body?.type === "estimate" ? "estimate" : "contact";
   let subject, html, replyTo, leadName = "";
 
@@ -185,4 +190,215 @@ export async function POST(req) {
   } catch {
     return Response.json({ error: "We couldn't send that right now." }, { status: 500 });
   }
+}
+
+// ── /estimate funnel (brief 2026-11-23) ──────────────────────────────────────
+// Two calls per lead. Step 1 (name + phone) is saved the moment it arrives, so a
+// visitor who abandons step 2 is still a lead. Step 2 carries the three
+// qualifying answers; the verdict is computed HERE and returned, so the browser
+// can only fire Meta's Lead event for a lead this server called qualified.
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SERVICE_LABEL = { attic: "Attic insulation", crawl: "Crawl space" };
+const OWNS_LABEL = { yes: "Yes", no: "No" };
+const TIMING_LABEL = {
+  "30days": "Within 30 days",
+  "1to3months": "1 to 3 months",
+  researching: "Just researching",
+};
+const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+const funnelService = (s) => (s === "attic" || s === "crawl" ? s : "");
+
+// Only the known UTM keys survive, each clipped. Ads tag the URL; we never read
+// anything else off it.
+function funnelSource(raw) {
+  const out = {};
+  for (const k of SOURCE_KEYS) {
+    const v = clip(raw?.[k], 120).trim();
+    if (v) out[k] = v;
+  }
+  return out;
+}
+const sourceText = (src) => Object.entries(src).map(([k, v]) => `${k}: ${v}`).join("\n");
+
+// WI-041 consent record for the funnel. Mirrors the contact branch's record
+// field-for-field (same boolean, versioned text, server timestamp, IP, UA,
+// referer); the referer is what records source_url as /estimate. L4 (legal/risk
+// 2026-11-23): this must be written at STEP 1, with the phone number it covers,
+// so an abandoned step 2 still leaves a complete record.
+function consentRows(body, req, ip) {
+  const smsConsent = body?.smsConsent === true;
+  const ua = clip(req.headers.get("user-agent") || "", 400);
+  const sourceUrl = clip(req.headers.get("referer") || req.headers.get("origin") || "", 300);
+  const consentLine = smsConsent
+    ? `YES — opted in (${clip(body?.consentVersion, 40) || "unversioned"} · ${clip(body?.consentScope, 60) || "n/a"})`
+    : "No — not opted in (do not text)";
+  const consentProof = `${new Date().toISOString()} · IP ${ip} · ${sourceUrl || "no-referer"} · ${ua || "no-ua"}`;
+  return {
+    smsConsent,
+    rows:
+      row("SMS consent", consentLine) +
+      (smsConsent ? row("Consent text", clip(body?.consentText, 1000)) : "") +
+      row("Consent proof", consentProof),
+  };
+}
+
+// NorthKeep's n8n webhook (brief S9): Otto alerts Telegram and a row lands in
+// the "Web Leads" tab. Runs AFTER the response, so a slow or broken webhook never
+// delays or fails the visitor. Silent no-op until BOTH env vars are set: the URL
+// and the secret reach the owner, not a repo file (N3). The team@ email stays the
+// record either way.
+//
+// CONTRACT, agreed with NorthKeep 2026-11-23: every call carries EVERY key below;
+// unknown = null. n8n upserts on submissionId, so on step 2 a null means "not sent
+// this time", never "clear it" (smsConsent is only known at step 1). Change a key
+// here and the n8n flow breaks silently, so tell NorthKeep first.
+const WEBHOOK_KEYS = [
+  "event", "submissionId", "submittedAt", "name", "phone", "smsConsent", "service",
+  "zip", "ownsHome", "timing", "qualified", "reason", "eventId",
+  "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+];
+
+// Digits only, with a leading US country code dropped, so the sheet and Otto see
+// one format. A number that still isn't 10 digits is passed through as typed
+// digits rather than rejected: a lead with an odd number beats no lead.
+const phoneDigits = (p) => {
+  const d = String(p ?? "").replace(/\D/g, "");
+  return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+};
+
+function notifyWebhook(fields) {
+  const url = process.env.LEAD_WEBHOOK_URL;
+  const secret = process.env.LEAD_WEBHOOK_SECRET;
+  if (!url || !secret || !url.startsWith("https://")) return;
+  const payload = {};
+  for (const k of WEBHOOK_KEYS) payload[k] = fields[k] ?? null;
+  payload.submittedAt = new Date().toISOString();
+  after(async () => {
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Webhook-Secret": secret },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(3000),
+      });
+    } catch { /* the email already carries the lead */ }
+  });
+}
+
+async function sendTeam(subject, html) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { error } = await resend.emails.send({ from: FROM, to: TO, subject, html });
+  if (error) throw new Error("resend");
+}
+
+async function funnelStep1(body, req, ip) {
+  const name = clip(body?.name, 120).trim();
+  const phone = clip(body?.phone, 40).trim();
+  if (!name || !phone) {
+    return Response.json({ error: "Name and phone are required." }, { status: 400 });
+  }
+  const service = funnelService(body?.service);
+  const source = funnelSource(body?.source);
+  const submissionId = crypto.randomUUID();
+  const consent = consentRows(body, req, ip);
+
+  const html = shell(
+    "New web lead · step 1 of 2",
+    row("Name", name) +
+      row("Phone", phone) +
+      row("Interested in", SERVICE_LABEL[service]) +
+      row("Ad", sourceText(source)) +
+      consent.rows +
+      row("Next", "If they finish step 2, a second email follows with their ZIP, whether they own the home, their timing, and the IN/OUT verdict.") +
+      row("Submission", submissionId),
+  );
+
+  try {
+    await sendTeam(`Web lead (step 1 of 2): ${name}`, html);
+  } catch {
+    // Step 1 IS the lead. If it didn't reach team@, the visitor has to know.
+    return Response.json({ error: "We couldn't send that right now." }, { status: 502 });
+  }
+
+  notifyWebhook({
+    event: "step1",
+    submissionId,
+    name,
+    phone: phoneDigits(phone),
+    smsConsent: consent.smsConsent,
+    service: service || null,
+    ...source,
+  });
+
+  return Response.json({ ok: true, submissionId });
+}
+
+async function funnelStep2(body) {
+  const submissionId = clip(body?.submissionId, 40).trim();
+  if (!UUID_RE.test(submissionId)) {
+    return Response.json({ error: "Please start again from the first step." }, { status: 400 });
+  }
+
+  const verdict = qualify({ zip: body?.zip, owns: body?.owns, timing: body?.timing });
+  if (verdict.error) return Response.json({ error: verdict.error }, { status: 400 });
+
+  const { zip, owns, timing, qualified, reason } = verdict;
+  const name = clip(body?.name, 120).trim();
+  const phone = clip(body?.phone, 40).trim();
+  const service = funnelService(body?.service);
+  const source = funnelSource(body?.source);
+  // event_id for Meta's browser Lead event (S8): phase-2 Conversions API sends the
+  // same ID from the server so Meta can deduplicate the pair. Only qualified
+  // leads get one, because only qualified leads fire Lead.
+  const eventId = qualified ? crypto.randomUUID() : null;
+
+  // The verdict line is written for Tony and Juan, so they can catch a bad reject.
+  const VERDICT = {
+    area: `OUT: ZIP ${zip} is not on our service-area list. That list is not fully USPS-verified yet, so check this one before letting it go. They were shown the phone number.`,
+    owner: "OUT: they don't own the home. They were shown the phone number.",
+    timing: "OUT: just researching. Not shown the calendar; shown the phone number.",
+  };
+  const REASON_LABEL = { area: "out of area", owner: "not the owner", timing: "just researching" };
+  const who = name || "name in the step-1 email";
+  const subject = qualified
+    ? `Qualified web lead: ${who} · ${zip}`
+    : `Web lead, not a fit (${REASON_LABEL[reason]}): ${who} · ${zip}`;
+
+  const html = shell(
+    qualified ? "Qualified web lead · step 2 of 2" : "Web lead · not a fit · step 2 of 2",
+    row("Verdict", qualified ? "IN. Shown the booking calendar." : VERDICT[reason]) +
+      row("ZIP", zip) +
+      row("Owns the home", OWNS_LABEL[owns]) +
+      row("Timing", TIMING_LABEL[timing]) +
+      row("Interested in", SERVICE_LABEL[service]) +
+      row("Name", name) +
+      row("Phone", phone) +
+      row("Ad", sourceText(source)) +
+      row("Submission", submissionId) +
+      // Fires only if the pixel is live and the visitor hasn't sent GPC.
+      row("Meta event ID", eventId || ""),
+  );
+
+  // Step 1 already saved the lead, so a failed step-2 email must not strand a
+  // qualified visitor away from the calendar. Return the verdict regardless.
+  try { await sendTeam(subject, html); } catch { /* step 1 holds the contact details */ }
+
+  notifyWebhook({
+    event: "step2",
+    submissionId,
+    name: name || null,
+    phone: phoneDigits(phone) || null,
+    service: service || null,
+    zip,
+    ownsHome: owns === "yes",
+    timing,
+    qualified,
+    reason,
+    eventId,
+    ...source,
+  });
+
+  return Response.json({ ok: true, qualified, reason, eventId });
 }

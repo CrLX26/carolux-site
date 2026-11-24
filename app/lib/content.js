@@ -572,7 +572,7 @@ export const SERVICE_AREA = {
 export const PRIVACY_POLICY = {
   org: "Carolux Insulation LLC",
   title: "Privacy Policy & Messaging Terms and Conditions",
-  lastUpdated: "September 30, 2026",
+  lastUpdated: "November 23, 2026",
   sections: [
     {
       heading: "1. Who We Are",
@@ -661,13 +661,22 @@ export const PRIVACY_POLICY = {
       ],
     },
     {
-      // WI-045: discloses Vercel Web Analytics now that it is live (cookieless, the spine-endorsed
-      // tool — carolux-legal/SITE-LEGAL-RULINGS.md). This is the "policy-first" update §6 promised.
-      // ⚠️ legal/risk owns the exact wording of this document — flag for spine glance before DNS
-      // cutover (WI-012). Next.js-specific by design: the Wix policy has no Vercel Analytics.
+      // WI-153 / L2-CORRECTION (legal/risk, 2026-11-23): REPLACED, not appended. The old body denied
+      // advertising cookies and trackers three times, which goes false the moment the Meta pixel
+      // fires. VERBATIM from carolux-legal/SITE-LEGAL-RULINGS.md "L2 — CORRECTION": Variant A
+      // (pixel on the /estimate funnel ONLY, mounted in app/estimate/layout.js) + the GPC sentence.
+      // Do not edit; legal/risk owns the wording. KEEP IT TRUE TO THE BUILD:
+      //  - If the pixel ever loads outside /estimate, this must become Variant B.
+      //  - The GPC sentence is only true while app/estimate/MetaPixel.js refuses to load on GPC.
+      //  - Meta is disclosed HERE on purpose, not in Service Providers: that section's opening
+      //    paragraph says every listed provider acts only on our behalf, which is false for Meta.
+      // This replacement is also the spine glance the old comment flagged before WI-012.
       heading: "6. Cookies and Analytics",
       body: [
-        "Our website does not use advertising cookies, third-party advertising trackers, or Google Analytics. We use Vercel Web Analytics, a privacy-respecting, cookieless tool that measures anonymized, aggregate site traffic without using cookies and without tracking you across other websites. Apart from any strictly necessary cookies required for the site to function, we do not place advertising or analytics cookies on your device. We do not currently respond to \"Do Not Track\" browser signals.",
+        "Across most of our website we use only Vercel Web Analytics, a privacy-respecting, cookieless tool that measures anonymized, aggregate traffic without cookies and without tracking you across other websites. Apart from strictly necessary cookies required for the site to function, we do not place advertising or analytics cookies on those pages.",
+        "On our online estimate pages — the pages our ads link to — we also use the Meta pixel, a cookie-based advertising tool from Meta Platforms, Inc. (Facebook and Instagram). On those pages the pixel sets cookies and may collect your device and browser information, your IP address, and the pages you view and actions you take in the estimate flow, and it shares that information with Meta. We use it to measure which of our ads reach genuine local homeowners: if you reach our booking page after answering our qualifying questions, we send Meta a \"Lead\" event; if you are not a fit, we send no advertising event. We may also use Meta's Conversions API to send Meta these same advertising events from our own servers, including a hashed (irreversible) version of the phone number or email you provide, used only to match the event to your ad interaction.",
+        "Unlike the providers in our \"Service Providers\" section, who act only on our behalf, Meta also uses the information it receives through the pixel and Conversions API for its own purposes, as described in Meta's privacy policy. We share this information only to measure and improve our own advertising; we do not sell your information and we do not share it for any other company's marketing. You can control this through your Meta account's ad settings and your browser's cookie controls.",
+        "We honor the Global Privacy Control (GPC) signal: when your browser sends GPC, we do not load the Meta pixel or share advertising data for that visit. We do not otherwise respond to 'Do Not Track' signals.",
       ],
     },
     {
