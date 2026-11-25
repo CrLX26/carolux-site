@@ -11,7 +11,9 @@
 //   null       no funnel in this tab
 //   { ... }    { submissionId, name, phone, service, source,
 //               answers: { zip, owns, timing },
-//               result: { qualified, reason, eventId }, leadFired }
+//               result: { qualified, reason, eventId },
+//               leadFiredFor,  the eventId Lead was already sent for
+//               booked }       true once Cal.com reports a booking
 //
 // The verdict in `result` is the one /api/lead returned. The browser stores it;
 // it never computes it.
@@ -56,6 +58,12 @@ export function useFunnel() {
 
 export function updateFunnel(patch) {
   commit({ ...(getSnapshot() || {}), ...patch });
+}
+
+// A fresh submission replaces the whole record, so a verdict from an earlier
+// run in this tab can never ride along with a new name and phone.
+export function startFunnel(next) {
+  commit(next);
 }
 
 export function clearFunnel() {

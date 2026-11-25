@@ -510,6 +510,111 @@ export const CONTACT = {
   serving: "Serving Charlotte, Gastonia & the surrounding Piedmont",
 };
 
+// ── /estimate qualified-lead funnel (Meta ad traffic) ────────────────────────
+// Brief: carolux-marketing/BRIEF-QUALIFIED-LEAD-FUNNEL-2026-11-23.md. Rules that bite here:
+// no savings numbers on these pages (keeps 16 CFR 460.19 out of them), "insured" never
+// "licensed", no "mold", no spray foam, no SC towns, no capacity claims (SETTLED 12).
+// The out-of-area line must stay LITERALLY true (legal/risk L3): "not yet", never "never".
+// The SMS consent text is NOT here: it is SMS_CONSENT above, rendered unchanged (L4).
+export const ESTIMATE_FUNNEL = {
+  // ?service=attic | crawl picks the headline so each ad lands on a page that matches it.
+  intro: {
+    attic: {
+      title: "Book a free attic insulation estimate",
+      sub: "We measure what's up there, show you where the heat gets in, and hand you a written quote the same day.",
+    },
+    crawl: {
+      title: "Book a free crawl space estimate",
+      sub: "We check the insulation, the vapor barrier and the moisture under your floors, and hand you a written quote the same day.",
+    },
+    default: {
+      title: "Book a free in-home insulation estimate",
+      sub: "Attic or crawl space, we measure, show you what we find, and hand you a written quote the same day.",
+    },
+  },
+  eyebrow: "Free · No obligation",
+  owners: {
+    caption: "Tony & Juan, owners",
+    line: "An owner gets back to you, not a call center.",
+  },
+  step1: {
+    label: "Step 1 of 2",
+    nameLabel: "Your name",
+    phoneLabel: "Mobile number",
+    submit: "Continue",
+    submitting: "Saving",
+    required: "Please add your name and a phone number so we can reach you.",
+    failed: "That didn't go through. Try again, or call us.",
+  },
+  step2: {
+    label: "Step 2 of 2",
+    title: "Three quick questions",
+    sub: "So we can tell you right away whether we can help.",
+    zipLabel: "ZIP code of the home",
+    zipHint: "So we know we can get to you.",
+    zipError: "Please enter the 5-digit ZIP code.",
+    ownsLegend: "Do you own the home?",
+    owns: [
+      { value: "yes", label: "Yes, I own it" },
+      { value: "no", label: "No, I rent or I'm asking for someone" },
+    ],
+    timingLegend: "When do you want the work done?",
+    timing: [
+      { value: "30days", label: "Within 30 days" },
+      { value: "1to3months", label: "In 1 to 3 months" },
+      { value: "researching", label: "Just researching for now" },
+    ],
+    missing: "Please answer all three.",
+    restart: (name) => `Not ${name}? Start over`,
+    // Neutral on purpose: out-of-area visitors press it too, so it must not promise a calendar.
+    submit: "Continue",
+    submitting: "Checking",
+    failed: "That didn't go through. Try again, or call us.",
+  },
+  reassurance: ["2-year workmanship guarantee", "Fully insured", "Written quote the same day"],
+  book: {
+    eyebrow: "Last step",
+    title: "Pick a time for your free estimate",
+    // ⚠️ Same availability promise as CONTACT.bookLead. Cal.com is authoritative; change both together.
+    sub: "About an hour at your home. We book Monday through Saturday, 9 to 5.",
+    loading: "Loading the calendar",
+    // Not "confirmed": bookingSuccessfulV2 can fire for a booking that still needs approval.
+    booked: "You're booked. Cal.com will email you the details.",
+    fallback: "Rather talk it through?",
+    slow: "Calendar not showing up?",
+    openCal: "Open it in a new tab",
+  },
+  notFit: {
+    area: {
+      title: "We don't serve your area yet",
+      body: (zip) =>
+        `ZIP ${zip} is outside the area we cover right now. We work across Charlotte, Gastonia and nearby towns in North Carolina.`,
+      aside: "If you think we got your ZIP wrong, call us and we'll check by hand.",
+    },
+    owner: {
+      title: "This one needs the homeowner",
+      body: () =>
+        "We book estimates with the homeowner, since they make the call on work to the house. If the owner wants a quote, they can book online or call us.",
+      aside: "Have a question in the meantime? We're glad to talk it through.",
+    },
+    timing: {
+      title: "No rush. We're here when you're ready",
+      body: () =>
+        "We won't push you to book while you're still looking around. Our cost guide covers what goes into a Charlotte-area insulation job.",
+      aside: "If your timing changes, call us and we'll set up a visit.",
+      guide: { label: "Read the cost guide", href: "/cost-guide" },
+    },
+    saved: "We've saved your details, so there's nothing else to fill in.",
+  },
+  callCta: "Call",
+  footer: "Carolux Insulation LLC · Insured · 2-year workmanship guarantee",
+  privacyLabel: "Privacy Policy",
+  // Legal/risk G2 (WI-153): a layered notice AT the form. Rendered only while the Meta
+  // pixel is actually on (same env check as MetaPixel.js), so it is never a false statement
+  // while the pixel is dark, and the two switch on in the same deploy.
+  pixelNotice: "We use cookies and the Meta pixel to measure our advertising. See our",
+};
+
 export const BEFORE_AFTER = {
   eyebrow: "See the Work",
   title: "Drag to see the difference",
