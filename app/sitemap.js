@@ -10,13 +10,14 @@ const BASE_URL = "https://caroluxinsulation.com";
 const MODIFIED = {
   home: "2026-10-23",        // booking window 9-5 Mon-Sat; booking copy resynced
   costGuide: "2026-12-08",   // "Who Does the Work" card (SETTLED 12, owner 2026-12-04)
-  services: "2026-08-13",    // new /services hub
+  services: "2026-12-08",    // hub: four services, SETTLED 12 wording (SERVICE_HUB)
   builders: "2026-10-01",    // cellulose both forms, no caveat (owner ruling)
   // Per page: each mirrors that page's LAST_UPDATED constant.
   servicePages: {
     "attic-insulation": "2026-12-08",       // card + FAQ to SETTLED 12 wording; blown-in/cellulose links
     "crawl-space-insulation": "2026-12-08", // real-job depth, barrier detail, inspection, removal, James Y.
     "air-sealing": "2026-06-13",
+    "blown-in-insulation": "2026-12-08",    // new page (SEO brief 2026-12 ②)
   },
   cities: "2026-06-12",      // app/[city]/page.js LAST_UPDATED
   privacy: "2026-11-23",     // §6 replaced: Meta pixel on /estimate only + GPC (WI-153)

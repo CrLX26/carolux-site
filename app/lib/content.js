@@ -165,7 +165,42 @@ export const SERVICE_LINKS = [
   { slug: "/services/attic-insulation", name: "Attic Insulation" },
   { slug: "/services/crawl-space-insulation", name: "Crawl Space Insulation" },
   { slug: "/services/air-sealing", name: "Air Sealing" },
+  { slug: "/services/blown-in-insulation", name: "Blown-In Insulation" },
 ];
+
+// /services hub copy, keyed by SERVICE_LINKS slug. Every SERVICE_LINKS entry MUST have
+// a row here, or the hub throws at build time (that is deliberate: a service page
+// can't ship without its hub entry).
+export const SERVICE_HUB = {
+  intro:
+    "Four ways we can help, with an owner, or a directly supervised team member, on every job. Tony is a former North Carolina home inspector, so every job starts with reading the house instead of guessing from the driveway. Fully insured, with a 2-year workmanship guarantee on the work we do.",
+  copy: {
+    "/services/attic-insulation": {
+      num: "01",
+      blurb:
+        "Blown-in fiberglass or cellulose installed to R-49, the level the U.S. Department of Energy recommends for North Carolina. Air sealing goes in first on every full install, at no extra charge.",
+      forYou: "Hot upstairs, high summer bills, or insulation you can see the joists through.",
+    },
+    "/services/crawl-space-insulation": {
+      num: "02",
+      blurb:
+        "A heavy-duty ground vapor barrier across the crawl space floor to block soil moisture, plus fiberglass batt fitted between the floor joists. Every visit includes a moisture and drainage inspection.",
+      forYou: "Cold floors, musty air, or a bare-dirt crawl space under the house.",
+    },
+    "/services/air-sealing": {
+      num: "03",
+      blurb:
+        "Sealing the air bypasses insulation can't stop: around recessed lights, the attic hatch, top plates, and penetrations. Included with every full insulation install, at no extra charge.",
+      forYou: "Drafts, uneven room temperatures, and insulation that never seemed to work.",
+    },
+    "/services/blown-in-insulation": {
+      num: "04",
+      blurb:
+        "Loose-fill fiberglass or cellulose blown across the attic floor, either on top of what is already there or after the old material comes out. Installed to the bag count and depth on the manufacturer's chart.",
+      forYou: "Thin or uneven attic insulation, or old material that has flattened over the years.",
+    },
+  },
+};
 
 export const WHY_US = [
   {
@@ -1107,4 +1142,119 @@ export const CRAWL_REVIEW = {
     "Tony and Juan are very professional, honest, thorough, and personable.  Communication throughout the project was excellent, and they answered all of my questions.  They went above and beyond to ensure everything was completed properly.",
     "I'm very happy with the results. Thank you, Tony and Juan!",
   ],
+};
+
+// ── /services/blown-in-insulation ─────────────────────────────────────────────────
+// About the METHOD and the MATERIAL. The attic page owns R-49, air sealing and baffles;
+// this page links there instead of repeating it (no cannibalising). Attic loose-fill only.
+export const BLOWN_IN_PAGE = {
+  slug: "/services/blown-in-insulation",
+  metaTitle: "Blown-In Insulation in Charlotte, NC | Carolux",
+  metaDescription:
+    "Blown-in attic insulation in Charlotte, NC: loose-fill fiberglass or cellulose, topped up or installed after removal. Owner-operated and insured. Free estimate.",
+  ogDescription:
+    "Loose-fill fiberglass or cellulose blown into Charlotte-area attics, topped up or installed after removal.",
+  serviceName: "Blown-In Insulation in Charlotte, NC",
+  serviceType: "Blown-In Insulation",
+  serviceDescription:
+    "Loose-fill fiberglass or cellulose blown onto attic floors across Charlotte, NC and surrounding communities, either over existing insulation or after removal. Fully insured, 2-year workmanship guarantee.",
+  breadcrumb: "Blown-In Insulation",
+  eyebrow: "Charlotte, NC · Blown-In Insulation",
+  h1: "Blown-In Insulation in Charlotte, NC",
+  quickAnswerLead: "Blown-in insulation is loose-fill fiberglass or cellulose, blown through a hose onto the attic floor until it reaches a target depth.",
+  quickAnswer:
+    "Carolux blows it into attics across Charlotte and the surrounding NC towns, either on top of what is already there or after the old material comes out. Loose-fill fills in around wiring, pipes and odd framing, where batts leave gaps unless every piece is cut exactly, which is why it is our standard for attic floors.",
+  trust: "Fully insured, 2-year workmanship guarantee, and a written quote the same day as the visit.",
+  sections: [
+    {
+      kind: "compare",
+      title: "Fiberglass or Cellulose?",
+      lede: "Both are loose-fill, both go in with a blowing machine, and both are installed to the same R-49 target.",
+      columns: [
+        {
+          title: "Loose-fill fiberglass",
+          body: "Spun glass fiber, light and fluffy. It is what we install most often, and it is light for its depth.",
+        },
+        {
+          title: "Loose-fill cellulose",
+          body: "Recycled paper fiber treated with a fire retardant. It is denser and heavier than fiberglass and packs tightly around obstructions. A natural fit for attics that already have cellulose in them, or for homeowners who simply prefer it.",
+          link: { href: "/services/cellulose-insulation", label: "More on cellulose" },
+        },
+      ],
+    },
+    {
+      kind: "items",
+      title: "Top It Up, or Take It Out First?",
+      lede: "The condition of what is already in your attic decides this, and we tell you which one applies at the visit.",
+      items: [
+        [
+          "Topping up",
+          "If the existing insulation is dry and simply too thin, new loose-fill can go right over it. We measure the depth that is there and add what it takes to reach the target, so you are not paying to start from zero. On a top-up, the old material stays over the top plates and penetrations, so full air sealing may not be possible. We tell you that before you agree to anything.",
+        ],
+        [
+          "Removing first",
+          "If the old insulation is wet, matted down, full of pest debris, or you want a clean start, it comes out first. We vacuum it into bags and haul it away, seal the air leaks while the attic floor is open, then blow in the new material.",
+        ],
+      ],
+    },
+    {
+      kind: "prose",
+      title: "Settling, Depth and Bag Count",
+      body: [
+        "Loose-fill settles a little after it goes in. That is expected, and manufacturers plan for it: the coverage chart on every bag lists how many bags it takes per 1,000 square feet and the minimum thickness for each R-value.",
+        "We install to both numbers, the bag count and the minimum thickness, not one or the other. Then we check the depth at several points across the attic before we leave.",
+      ],
+    },
+    {
+      kind: "prose",
+      title: "Where Blown-In Fits",
+      body: [
+        "We use blown-in insulation on attic floors. Under the house, between the crawl space floor joists, we fit batt instead, because loose-fill has nothing to sit on there.",
+        "Blown-in is the material. The attic job around it, including the R-49 target, the air sealing that goes in first, and the baffles that keep the eaves breathing, is laid out on our attic insulation page.",
+      ],
+      links: [
+        { href: "/services/attic-insulation", label: "Attic insulation in Charlotte" },
+        { href: "/services/crawl-space-insulation", label: "Crawl space insulation" },
+      ],
+    },
+    {
+      kind: "cost",
+      title: "What Blown-In Costs",
+      body: "Blown-in insulation is priced per square foot installed. The total depends on the attic's size, how much is already there, the target R-value, and whether old material comes out first. Our price guide lays out the Charlotte market ranges, and the visit gets you a firm number in writing.",
+    },
+  ],
+  faq: [
+    {
+      q: "What is blown-in insulation?",
+      a: "Blown-in insulation, also called loose-fill, is fiberglass or cellulose that is blown through a hose onto the attic floor by a machine. It fills around wiring, plumbing and irregular framing, and it can be added over existing insulation. Carolux installs both fiberglass and cellulose loose-fill in Charlotte-area attics.",
+    },
+    {
+      q: "Is blown-in insulation better than batts in an attic?",
+      a: "For most open attic floors, loose-fill is the better fit, because it fills around wires, pipes and framing where batts leave gaps unless every piece is cut exactly. Batts still have their place, for example between crawl space floor joists, which is where Carolux uses them.",
+    },
+    {
+      q: "Can you blow new insulation over old insulation?",
+      a: "Usually, yes, if the old insulation is dry and in reasonable shape. We measure what is there and add only the depth needed to reach the target. If it is wet, matted, or contaminated, it should come out first. On a top-up, full air sealing may not be possible, and we say so up front.",
+    },
+    {
+      q: "How long does it take to blow in attic insulation?",
+      a: "Most Charlotte-area attics are done in a single day. A job that includes removing the old insulation first, or a large or hard-to-reach attic, can run longer. You get a timeline at the visit.",
+    },
+    {
+      q: "How much does blown-in insulation cost in Charlotte?",
+      a: "It is priced per square foot installed, and the total depends on attic size, the insulation already there, the target R-value, and whether old material has to be removed. The Carolux price guide lists current Charlotte market ranges, and the free visit gets you a firm, all-in price.",
+      learnMore: true,
+    },
+  ],
+  relatedTitle: "Blown-In Insulation Across the Charlotte Area",
+  related:
+    "Carolux blows in attic insulation throughout Charlotte and the surrounding North Carolina communities.",
+  relatedLinks: [
+    { href: "/services/attic-insulation", label: "attic insulation" },
+    { href: "/services/cellulose-insulation", label: "cellulose insulation" },
+    { href: "/services/air-sealing", label: "air sealing" },
+  ],
+  ctaTitle: "Get a Free Attic Assessment",
+  ctaBody:
+    "We measure what is in your attic, tell you whether to top up or start over, and put a price in writing the same day as the visit.",
 };

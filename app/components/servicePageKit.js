@@ -710,3 +710,27 @@ export function servicePageSchema(page, baseUrl, lastUpdated) {
   };
 }
 
+// A whole content-driven service page (used by /services/blown-in-insulation and
+// /services/cellulose-insulation). Nav and Footer are rendered by the route file.
+export function ServiceContentPage({ page, updated, schema }) {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <KitStyles />
+      <Hero
+        eyebrow={page.eyebrow}
+        h1={page.h1}
+        lead={page.quickAnswerLead}
+        answer={page.quickAnswer}
+        trust={page.trust}
+        updated={updated}
+      />
+      {page.sections.map((s, i) => (
+        <ContentSection key={s.title} section={s} band={i % 2 === 0} />
+      ))}
+      <Faq title={`${page.breadcrumb} in Charlotte: Common Questions`} items={page.faq} />
+      <CityMesh title={page.relatedTitle} text={page.related} links={page.relatedLinks} />
+      <CtaBand title={page.ctaTitle} body={page.ctaBody} />
+    </>
+  );
+}

@@ -1,12 +1,12 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import { COMPANY, SERVICE_LINKS } from "../lib/content";
+import { COMPANY, SERVICE_LINKS, SERVICE_HUB } from "../lib/content";
 import { CITY_LINKS } from "../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
 // ISO date for schema freshness — keep in sync with app/sitemap.js MODIFIED.services.
-const LAST_UPDATED = "2026-08-13";
+const LAST_UPDATED = "2026-12-08";
 
 export const metadata = {
   title: "Insulation Services in Charlotte, NC | Carolux",
@@ -34,28 +34,10 @@ const C = {
   border: "rgba(26,43,60,0.1)",
 };
 
-// The three services, mapped to their dedicated pages. `slug`/`name` come from the
-// single-source SERVICE_LINKS in content.js so this hub can never drift from the footer.
-const SERVICE_COPY = {
-  "/services/attic-insulation": {
-    num: "01",
-    blurb:
-      "Blown-in fiberglass or cellulose installed to R-49, the level the U.S. Department of Energy recommends for North Carolina. Air sealing goes in first on every full install, at no extra charge.",
-    forYou: "Hot upstairs, high summer bills, or insulation you can see the joists through.",
-  },
-  "/services/crawl-space-insulation": {
-    num: "02",
-    blurb:
-      "A heavy-duty ground vapor barrier across the crawl space floor to block soil moisture, plus fiberglass batt fitted between the floor joists. Every visit includes a moisture and drainage inspection.",
-    forYou: "Cold floors, musty air, or a bare-dirt crawl space under the house.",
-  },
-  "/services/air-sealing": {
-    num: "03",
-    blurb:
-      "Sealing the air bypasses insulation can't stop: around recessed lights, the attic hatch, top plates, and penetrations. Included with every full insulation install, at no extra charge.",
-    forYou: "Drafts, uneven room temperatures, and insulation that never seemed to work.",
-  },
-};
+// Per-service hub copy lives in content.js (SERVICE_HUB), keyed by the single-source
+// SERVICE_LINKS slug so this hub can never drift from the footer. A missing key throws
+// at build time on purpose.
+const SERVICE_COPY = SERVICE_HUB.copy;
 
 const schema = {
   "@context": "https://schema.org",
@@ -149,9 +131,7 @@ export default function ServicesHubPage() {
                 color: C.ink,
               }}
             >
-              Three services, all of them done by the owners. Tony is a former North Carolina home
-              inspector, so every job starts with reading the house instead of guessing from the
-              driveway. Fully insured, with a 2-year workmanship guarantee on the work we do.
+              {SERVICE_HUB.intro}
             </p>
           </header>
 
