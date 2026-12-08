@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import { COMPANY, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
@@ -730,7 +731,15 @@ export default function AtticInsulationPage() {
           >
             Carolux installs attic insulation throughout Charlotte and the surrounding North
             Carolina communities, with an owner, or a directly supervised team member, on every job.
-            Many homes pair it with{" "}
+            For the material itself, see{" "}
+            <Link href="/services/blown-in-insulation" style={{ color: C.teal, textDecoration: "none", fontWeight: 500, borderBottom: `1px solid ${C.teal}` }}>
+              blown-in insulation
+            </Link>{" "}
+            and{" "}
+            <Link href="/services/cellulose-insulation" style={{ color: C.teal, textDecoration: "none", fontWeight: 500, borderBottom: `1px solid ${C.teal}` }}>
+              cellulose
+            </Link>
+            . Many homes pair it with{" "}
             <a href="/services/air-sealing" style={{ color: C.teal, textDecoration: "none", fontWeight: 500, borderBottom: `1px solid ${C.teal}` }}>
               air sealing
             </a>{" "}

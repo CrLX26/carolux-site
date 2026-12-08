@@ -166,6 +166,7 @@ export const SERVICE_LINKS = [
   { slug: "/services/crawl-space-insulation", name: "Crawl Space Insulation" },
   { slug: "/services/air-sealing", name: "Air Sealing" },
   { slug: "/services/blown-in-insulation", name: "Blown-In Insulation" },
+  { slug: "/services/cellulose-insulation", name: "Cellulose Insulation" },
 ];
 
 // /services hub copy, keyed by SERVICE_LINKS slug. Every SERVICE_LINKS entry MUST have
@@ -173,7 +174,7 @@ export const SERVICE_LINKS = [
 // can't ship without its hub entry).
 export const SERVICE_HUB = {
   intro:
-    "Four ways we can help, with an owner, or a directly supervised team member, on every job. Tony is a former North Carolina home inspector, so every job starts with reading the house instead of guessing from the driveway. Fully insured, with a 2-year workmanship guarantee on the work we do.",
+    "Five ways we can help, with an owner, or a directly supervised team member, on every job. Tony is a former North Carolina home inspector, so every job starts with reading the house instead of guessing from the driveway. Fully insured, with a 2-year workmanship guarantee on the work we do.",
   copy: {
     "/services/attic-insulation": {
       num: "01",
@@ -198,6 +199,12 @@ export const SERVICE_HUB = {
       blurb:
         "Loose-fill fiberglass or cellulose blown across the attic floor, either on top of what is already there or after the old material comes out. Installed to the bag count and depth on the manufacturer's chart.",
       forYou: "Thin or uneven attic insulation, or old material that has flattened over the years.",
+    },
+    "/services/cellulose-insulation": {
+      num: "05",
+      blurb:
+        "Loose-fill cellulose blown onto the attic floor of an occupied home, over existing insulation or after removal. Same R-49 target and the same air sealing on a full install as fiberglass.",
+      forYou: "Homeowners who prefer cellulose, or attics that already have cellulose in them.",
     },
   },
 };
@@ -1257,4 +1264,91 @@ export const BLOWN_IN_PAGE = {
   ctaTitle: "Get a Free Attic Assessment",
   ctaBody:
     "We measure what is in your attic, tell you whether to top up or start over, and put a price in writing the same day as the visit.",
+};
+
+// ── /services/cellulose-insulation ────────────────────────────────────────────────
+// SETTLED 1: "We install blown-in (loose-fill) fiberglass or cellulose." Loose-fill, ATTIC,
+// occupied homes. Nothing about walls or dense-pack (SETTLED 2), and no "we can't".
+// Short on purpose: the smallest of the three clusters, and honest beats padded.
+export const CELLULOSE_PAGE = {
+  slug: "/services/cellulose-insulation",
+  metaTitle: "Cellulose Insulation in Charlotte, NC | Carolux",
+  metaDescription:
+    "Blown-in cellulose attic insulation in Charlotte, NC, installed over existing insulation or after removal. Owner-operated and insured. Free in-home estimate.",
+  ogDescription:
+    "Loose-fill cellulose blown into Charlotte-area attics, over existing insulation or after removal.",
+  serviceName: "Cellulose Insulation in Charlotte, NC",
+  serviceType: "Cellulose Insulation",
+  serviceDescription:
+    "Loose-fill cellulose blown onto attic floors in occupied homes across Charlotte, NC and surrounding communities, over existing insulation or after removal. Fully insured, 2-year workmanship guarantee.",
+  breadcrumb: "Cellulose Insulation",
+  eyebrow: "Charlotte, NC · Cellulose Insulation",
+  h1: "Cellulose Insulation in Charlotte, NC",
+  quickAnswerLead: "Yes, Carolux installs cellulose.",
+  quickAnswer:
+    "We blow loose-fill cellulose onto attic floors in occupied homes across Charlotte and the surrounding NC towns, either over the insulation that is already there or after the old material comes out.",
+  trust: "Fully insured, with a 2-year workmanship guarantee.",
+  sections: [
+    {
+      kind: "prose",
+      title: "What Cellulose Is",
+      body: [
+        "Cellulose is mostly recycled paper fiber, treated with a fire retardant and blown in loose. If you look in your attic and see gray or brown fill that looks like shredded newspaper, that is cellulose.",
+      ],
+    },
+    {
+      kind: "prose",
+      title: "Cellulose or Fiberglass?",
+      body: [
+        "Both are installed to the same R-49 target in a North Carolina attic, and both get the same air sealing first on a full install. Cellulose is denser and heavier and packs tightly around obstructions. Fiberglass is lighter, and it is what we install most often.",
+        "If your attic already has cellulose, or you simply prefer it, we blow cellulose. If anything about your attic points one way or the other, we tell you at the visit.",
+      ],
+      links: [{ href: "/services/blown-in-insulation", label: "Compare blown-in fiberglass and cellulose" }],
+    },
+    {
+      kind: "steps",
+      title: "How a Cellulose Job Goes",
+      items: [
+        ["Inspect and measure", "Tony reads the attic the way a home inspector would: what is up there now, how deep, whether it is dry, and where air is getting through the ceiling."],
+        ["Remove, if needed", "Wet, matted or contaminated insulation comes out first. Dry insulation that is just too thin can usually stay, and the cellulose goes over it."],
+        ["Air-seal the bypasses", "On a full install, we seal the gaps around lights, pipes and top plates before any cellulose goes in, at no extra charge. On a top-up over existing insulation, full air sealing may not be possible, and we say so up front."],
+        ["Blow to depth and clean up", "We install to the bag count and minimum thickness on the manufacturer's coverage chart, check the depth across the attic, and bag and haul out the mess."],
+      ],
+    },
+    {
+      kind: "cost",
+      title: "What Cellulose Costs",
+      body: "Cellulose is priced per square foot installed, like any blown-in job. Attic size, what is already there, the target R-value, and whether old material comes out all move the number. See the price guide for Charlotte market ranges, then get a firm price in writing at the visit.",
+    },
+  ],
+  faq: [
+    {
+      q: "Do you install cellulose insulation in Charlotte?",
+      a: "Yes. Carolux installs loose-fill cellulose in attics across Charlotte and the surrounding North Carolina communities, in occupied homes, either over existing insulation or after the old material is removed. Air sealing is included on every full install, at no extra charge.",
+    },
+    {
+      q: "Is cellulose or fiberglass better for an attic in North Carolina?",
+      a: "Both reach the DOE-recommended R-49 for North Carolina attics when installed to the manufacturer's coverage chart. Cellulose is denser and packs tightly around obstructions; fiberglass is lighter. Either can be the right call, and Carolux installs both, so the recommendation follows what is in your attic now and what you prefer.",
+    },
+    {
+      q: "Can cellulose be blown over existing insulation?",
+      a: "Yes, as long as the existing insulation is dry and in reasonable shape. Cellulose can go over old fiberglass or old cellulose. If what is there now is wet, matted, or contaminated, it should be removed first. We check during the free visit and tell you which applies.",
+    },
+    {
+      q: "How much does cellulose insulation cost?",
+      a: "Cellulose is priced per square foot installed. Attic size, the insulation already there, the target R-value, and any removal all affect the total. The Carolux price guide lists Charlotte market ranges, and the free visit gets you a firm price in writing.",
+      learnMore: true,
+    },
+  ],
+  relatedTitle: "Cellulose Insulation Across the Charlotte Area",
+  related:
+    "Carolux installs cellulose and fiberglass attic insulation throughout Charlotte and the surrounding North Carolina communities.",
+  relatedLinks: [
+    { href: "/services/blown-in-insulation", label: "blown-in insulation" },
+    { href: "/services/attic-insulation", label: "attic insulation" },
+    { href: "/services/air-sealing", label: "air sealing" },
+  ],
+  ctaTitle: "Get a Free Attic Assessment",
+  ctaBody:
+    "We check what is in your attic, tell you whether it can stay, and put a firm price in writing.",
 };
