@@ -1,6 +1,6 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import { COMPANY, SERVICE_AREA } from "../lib/content";
+import { COMPANY, SERVICE_AREA, WHO_DOES_THE_WORK_CARD } from "../lib/content";
 
 export const metadata = {
   title: "Insulation Cost in Charlotte, NC: What to Expect | Carolux",
@@ -157,10 +157,8 @@ const INCLUDED = [
     "2-Year Guarantee",
     "Labor and materials covered for two years. No asterisks.",
   ],
-  [
-    "Both Owners on Every Job",
-    "Tony and Juan do the work themselves — no subcontractors. Tony is a former NC home inspector; Juan runs the schedule and the follow-through.",
-  ],
+  // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
+  WHO_DOES_THE_WORK_CARD,
   [
     "No Upsells on Arrival",
     "The audit is a diagnostic. We tell you what we found and what it costs. You decide.",
@@ -205,7 +203,7 @@ export default function CostGuidePage() {
             }}
           >
             By <strong>Tony Kermis</strong>, former NC Home Inspector &amp; co-owner, Carolux Insulation ·{" "}
-            <span>Last updated June 2026</span>
+            <span>Last updated December 2026</span>
           </p>
           <h1
             style={{

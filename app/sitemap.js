@@ -9,10 +9,15 @@ const BASE_URL = "https://caroluxinsulation.com";
 // when a page's content actually changes.
 const MODIFIED = {
   home: "2026-10-23",        // booking window 9-5 Mon-Sat; booking copy resynced
-  costGuide: "2026-10-01",   // vapor barrier row renamed; Americover named
+  costGuide: "2026-12-08",   // "Who Does the Work" card (SETTLED 12, owner 2026-12-04)
   services: "2026-08-13",    // new /services hub
   builders: "2026-10-01",    // cellulose both forms, no caveat (owner ruling)
-  servicePages: "2026-06-13", // app/services/*/page.js LAST_UPDATED
+  // Per page: each mirrors that page's LAST_UPDATED constant.
+  servicePages: {
+    "attic-insulation": "2026-12-08",       // card + FAQ to SETTLED 12 wording; blown-in/cellulose links
+    "crawl-space-insulation": "2026-12-08", // real-job depth, barrier detail, inspection, removal, James Y.
+    "air-sealing": "2026-06-13",
+  },
   cities: "2026-06-12",      // app/[city]/page.js LAST_UPDATED
   privacy: "2026-11-23",     // §6 replaced: Meta pixel on /estimate only + GPC (WI-153)
   terms: "2026-06-15",       // TERMS_OF_SERVICE.lastUpdated
@@ -26,13 +31,9 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  const servicePages = [
-    "attic-insulation",
-    "crawl-space-insulation",
-    "air-sealing",
-  ].map((slug) => ({
+  const servicePages = Object.entries(MODIFIED.servicePages).map(([slug, lastModified]) => ({
     url: `${BASE_URL}/services/${slug}`,
-    lastModified: MODIFIED.servicePages,
+    lastModified,
     changeFrequency: "monthly",
     priority: 0.8,
   }));

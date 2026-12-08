@@ -952,3 +952,142 @@ export const TERMS_OF_SERVICE = {
   disclaimer:
     "These Terms of Use govern your use of this website. They are separate from, and do not replace, the written Service Agreement that governs any insulation work Carolux performs for you.",
 };
+
+// ─── SERVICE-PAGE DEPTH, December 2026 (SEO lane brief: Carolux - GBP\handoff\site-organic-brief-2026-12.md) ───
+// Guardrails for everything below (brief §5 + AGENTS.md SETTLED):
+//   · insured, never "licensed"; Tony = FORMER NC home inspector, past tense only
+//   · "an owner, or a directly supervised team member, on every job" (SETTLED 12). Never
+//     "both owners do the work" / "no subcontractors" as copy.
+//   · loose-fill ATTIC only for blown-in and cellulose. Nothing about walls or dense-pack
+//     on these homeowner pages (SETTLED 2), and never "we can't" either.
+//   · no savings numbers, no R-value-per-inch figures (FTC 16 CFR 460), no "mold", no spray
+//     foam, no encapsulation offering, no competitor knocks, no SC towns, no capacity claims.
+//   · never a bare "same-day quote": "a written quote the same day as the visit".
+// Job facts below come from the Pineville crawl job (Nov 2026, owner-cleared job photos in
+// H:\Documents\-- Carolux\Images\Jobs\) and from carolux-tools PRODUCTS.md (laps, run-up,
+// tapes, stakes, kraft-faced batt paper-side-up). Change the facts there first, then here.
+
+// Shared byline for the service pages. Keep the visible month in step with each page's
+// LAST_UPDATED and the matching app/sitemap.js entry (WI-073).
+export const SERVICE_BYLINE = {
+  author: "Tony Kermis",
+  role: "former NC Home Inspector & co-owner, Carolux Insulation",
+};
+
+// The approved replacement for the old "Both Owners on Every Job" card (owner ruling
+// 2026-12-04, "use approved wording"). Used on the crawl, attic and cost-guide pages.
+export const WHO_DOES_THE_WORK_CARD = [
+  "Who Does the Work",
+  "An owner, or a directly supervised team member, on every job. Tony is a former NC home inspector; Juan runs the schedule and the follow-through.",
+];
+
+// ── Crawl space page: new depth sections ─────────────────────────────────────────
+export const CRAWL_DEPTH = {
+  job: {
+    eyebrow: "From a real job · Pineville, November 2026",
+    title: "What We Found Under a Pineville Crawl Space",
+    intro: [
+      "This is a vented crawl space under a home in Pineville, with a brick foundation wall and block piers. We lined and insulated it in November 2026. The photos are from that job, not a catalogue.",
+      "An old plastic liner was already on the ground, but it was thin, stained, and littered with debris. Between the joists, some of the old batt had darkened and was sagging away from the subfloor, and batt that has pulled away does little for the floor above it.",
+      "We laid a new liner across the whole floor, lapped the seams, and carried it up around the block piers. New kraft-faced fiberglass batt went between the joists, paper side up against the subfloor.",
+    ],
+    photos: [
+      {
+        src: "/images/jobs/crawl-old-vs-new-liner.webp",
+        width: 1600,
+        height: 1200,
+        alt: "Crawl space mid-job: stained old plastic ground liner on the left, new white vapor barrier going down on the right, block piers and ductwork overhead",
+        caption: "Old liner on the left, new liner going down on the right. Same crawl space, same afternoon.",
+      },
+      {
+        src: "/images/jobs/crawl-old-batt.webp",
+        width: 1200,
+        height: 1600,
+        alt: "Underside of a floor showing pink fiberglass batt in one joist bay and darkened, sagging old batt in the next",
+        caption: "Old batt in some joist bays had darkened and sagged away from the subfloor.",
+      },
+      {
+        src: "/images/jobs/crawl-finished-liner.webp",
+        width: 1200,
+        height: 1600,
+        alt: "Finished white vapor barrier running the length of a crawl space between block piers, seams lapped down the middle",
+        caption: "The finished floor: sheets lapped down the run and carried up the block piers.",
+      },
+    ],
+  },
+
+  barrier: {
+    title: "The Vapor Barrier, in Detail",
+    lede: "Most of what decides whether a liner works happens at the seams and the edges.",
+    items: [
+      [
+        "Thickness is chosen, not defaulted",
+        "We install Americover barriers in a reinforced 6-mil grade and a 10-mil grade. For most crawl spaces we recommend the 10-mil, because a liner gets crawled over for decades by plumbers, HVAC techs and anyone chasing a wire, and the heavier sheet stands up to knees and tools. A crawl space that sees little traffic can be well served by the 6-mil. We explain the choice on site.",
+      ],
+      [
+        "Seams lapped about a foot, then taped",
+        "Sheets overlap by roughly 12 inches and every lap is sealed with seam tape. An open lap is a path for ground moisture straight into the crawl space air.",
+      ],
+      [
+        "Run up the walls and around the piers",
+        "At the foundation wall the liner turns up about a foot and is bonded with two-sided butyl tape. Each pier is wrapped and taped the same way, so the edges are closed instead of stopping short.",
+      ],
+      [
+        "Held down without holes",
+        "Capped ground stakes keep the sheet in place without tearing it.",
+      ],
+    ],
+  },
+
+  inspection: {
+    title: "What the Inspection Actually Looks For",
+    lede: "Tony is a former NC home inspector, and he still looks at a crawl space the way he did then. These are the things we check before anything gets quoted.",
+    items: [
+      [
+        "Fallen or sagging batt",
+        "Batt that has dropped out of the joists, or hangs away from the subfloor, is not insulating the floor. We note where and how much.",
+      ],
+      [
+        "Wet, compressed or darkened insulation",
+        "Batt in that condition is usually a removal, not something to leave in place.",
+      ],
+      [
+        "Standing water and grading",
+        "Puddles, wet soil, or water lines on the foundation point to grading or drainage outside the house. A liner does not fix water that runs in, and we tell you when drainage has to come first.",
+      ],
+      [
+        "Vents and openings",
+        "Blocked, broken or missing vent covers, and gaps where outside air or pests get in.",
+      ],
+      [
+        "The wood itself",
+        "Joists and subfloor checked for soft spots and wood rot, so you know what is under the house before it is covered up.",
+      ],
+      [
+        "Any existing liner",
+        "Whether there is one, how much of the floor it covers, and what condition it is in.",
+      ],
+    ],
+  },
+
+  removal: {
+    title: "Removing Old Crawl Space Insulation",
+    body: [
+      "When the old batt is wet, fallen, or past saving, it comes out before anything new goes in. Crawl batt is pulled out by hand, bagged, and hauled away. Then the joists are clear for new batt, fitted to the joist depth with the kraft paper facing up against the subfloor, never left exposed facing the crawl.",
+      "If the existing batt is dry and still tight to the subfloor, it may not need to come out. You will know which applies before you agree to anything.",
+    ],
+  },
+
+  // Extra crawl FAQs, appended to the page's own CRAWL_FAQ (rendered visibly AND in FAQPage).
+  faqExtra: [
+    {
+      q: "How thick should a crawl space vapor barrier be?",
+      a: "There is no single right thickness. Carolux installs Americover barriers in a reinforced 6-mil grade and a 10-mil grade, and recommends the 10-mil for most Charlotte-area crawl spaces because it holds up better to the foot traffic of future plumbing and HVAC work. The seams and edges matter as much as the thickness: laps are taped, and the liner runs up the walls and piers.",
+    },
+    {
+      q: "Do you remove old crawl space insulation?",
+      a: "Yes. If the existing batt is wet, fallen, compressed, or darkened, Carolux pulls it out by hand, bags it, and hauls it away before fitting new batt between the floor joists. If the old batt is dry and still tight to the subfloor, it may be able to stay. The inspection tells you which applies before you commit.",
+      learnMore: true,
+    },
+  ],
+};

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import { COMPANY } from "../../lib/content";
+import { COMPANY, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
 import { CITY_LINKS } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
 // ISO date for schema freshness — keep in sync with the visible "Last updated"
 // byline in the hero. Bump when the page copy is revised.
-const LAST_UPDATED = "2026-06-13";
+const LAST_UPDATED = "2026-12-08";
 
 // NOTE (WI-072): geo/sameAs for the business entity live ONLY in
 // app/lib/schema.js (the single `#business` node). Don't re-declare them here.
@@ -47,7 +47,7 @@ const ATTIC_FAQ = [
   },
   {
     q: "How long does attic insulation take to install?",
-    a: "Most Charlotte attic insulation jobs finish in a single day. Air sealing the ceiling bypasses comes first, then the blown-in material goes in to the R-49 target. Larger or harder-to-access attics can run longer. Both owners, Tony and Juan, are on site start to finish and walk the finished work with you before leaving.",
+    a: "Most Charlotte attic insulation jobs finish in a single day. Air sealing the ceiling bypasses comes first, then the blown-in material goes in to the R-49 target. Larger or harder-to-access attics can run longer. An owner, or a directly supervised team member, is on every job, and we walk the finished work with you before leaving.",
   },
   {
     q: "Do I need to remove old attic insulation before adding new?",
@@ -152,10 +152,8 @@ const INCLUDED = [
     "2-Year Workmanship Guarantee",
     "If anything we installed isn't performing within two years, the owners come back and make it right. No fine print.",
   ],
-  [
-    "Both Owners on Every Job",
-    "Tony and Juan do the work themselves, no subcontractors. Tony is a former NC home inspector; Juan runs the schedule and the follow-through.",
-  ],
+  // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
+  WHO_DOES_THE_WORK_CARD,
 ];
 
 export default function AtticInsulationPage() {
@@ -209,7 +207,7 @@ export default function AtticInsulationPage() {
             }}
           >
             By <strong>Tony Kermis</strong>, former NC Home Inspector &amp; co-owner, Carolux
-            Insulation · <span>Last updated June 2026</span>
+            Insulation · <span>Last updated December 2026</span>
           </p>
           <h1
             style={{
@@ -731,8 +729,8 @@ export default function AtticInsulationPage() {
             }}
           >
             Carolux installs attic insulation throughout Charlotte and the surrounding North
-            Carolina communities. Both owners are on every job, wherever it is. Many homes pair it
-            with{" "}
+            Carolina communities, with an owner, or a directly supervised team member, on every job.
+            Many homes pair it with{" "}
             <a href="/services/air-sealing" style={{ color: C.teal, textDecoration: "none", fontWeight: 500, borderBottom: `1px solid ${C.teal}` }}>
               air sealing
             </a>{" "}

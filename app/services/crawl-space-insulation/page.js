@@ -1,14 +1,22 @@
 import Image from "next/image";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import { COMPANY } from "../../lib/content";
+import { COMPANY, CRAWL_DEPTH, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
+import {
+  Section,
+  H2,
+  Lede,
+  Body,
+  ItemList,
+  PhotoGrid,
+} from "../../components/servicePageKit";
 import { CITY_LINKS } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
 // ISO date for schema freshness — keep in sync with the visible "Last updated"
 // byline in the hero. Bump when the page copy is revised.
-const LAST_UPDATED = "2026-06-13";
+const LAST_UPDATED = "2026-12-08";
 
 // NOTE (WI-072): geo/sameAs for the business entity live ONLY in
 // app/lib/schema.js (the single `#business` node). Don't re-declare them here.
@@ -59,6 +67,9 @@ const CRAWL_FAQ = [
   },
 ];
 
+// Page FAQ = the original five + the December 2026 depth additions (content.js).
+const FAQ = [...CRAWL_FAQ, ...CRAWL_DEPTH.faqExtra];
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -78,7 +89,7 @@ const schema = {
     {
       "@type": "FAQPage",
       dateModified: LAST_UPDATED,
-      mainEntity: CRAWL_FAQ.map(({ q, a }) => ({
+      mainEntity: FAQ.map(({ q, a }) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -149,10 +160,8 @@ const INCLUDED = [
     "2-Year Workmanship Guarantee",
     "If anything we installed isn't performing within two years, the owners come back and make it right. No fine print.",
   ],
-  [
-    "Both Owners on Every Job",
-    "Tony and Juan do the work themselves, no subcontractors. Tony is a former NC home inspector; Juan runs the schedule and the follow-through.",
-  ],
+  // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
+  WHO_DOES_THE_WORK_CARD,
 ];
 
 export default function CrawlSpaceInsulationPage() {
@@ -204,7 +213,7 @@ export default function CrawlSpaceInsulationPage() {
             }}
           >
             By <strong>Tony Kermis</strong>, former NC Home Inspector &amp; co-owner, Carolux
-            Insulation · <span>Last updated June 2026</span>
+            Insulation · <span>Last updated December 2026</span>
           </p>
           <h1
             style={{
@@ -243,7 +252,7 @@ export default function CrawlSpaceInsulationPage() {
               ground to block rising moisture, and fits fiberglass batt between the floor joists.
               North Carolina's humid summers push ground moisture up into the wood above, driving
               up energy bills and causing wood rot. Every home is different and results vary. Free
-              assessment with a same-day written quote.
+              assessment, with a written quote the same day as the visit.
             </p>
           </div>
           <p
@@ -287,7 +296,7 @@ export default function CrawlSpaceInsulationPage() {
                 marginBottom: "2rem",
               }}
             >
-              Four steps, every one done by the owners.
+              Four steps, with an owner, or a directly supervised team member, on every job.
             </p>
             <div style={{ borderTop: `1px solid ${C.border}` }}>
               {PROCESS.map(([title, desc], i) => (
@@ -398,6 +407,47 @@ export default function CrawlSpaceInsulationPage() {
             </p>
           </div>
         </section>
+
+        {/* ── December 2026 depth: real job, barrier detail, inspection, removal ── */}
+        <Section>
+          <p
+            style={{
+              fontFamily: "var(--font-label)",
+              fontSize: "0.72rem",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: C.teal,
+              marginBottom: "0.9rem",
+            }}
+          >
+            {CRAWL_DEPTH.job.eyebrow}
+          </p>
+          <H2>{CRAWL_DEPTH.job.title}</H2>
+          <div style={{ margin: "1rem 0 2.2rem" }}>
+            <Body paragraphs={CRAWL_DEPTH.job.intro} />
+          </div>
+          <PhotoGrid photos={CRAWL_DEPTH.job.photos} />
+        </Section>
+
+        <Section band>
+          <H2>{CRAWL_DEPTH.barrier.title}</H2>
+          <Lede>{CRAWL_DEPTH.barrier.lede}</Lede>
+          <ItemList items={CRAWL_DEPTH.barrier.items} />
+        </Section>
+
+        <Section>
+          <H2>{CRAWL_DEPTH.inspection.title}</H2>
+          <Lede>{CRAWL_DEPTH.inspection.lede}</Lede>
+          <ItemList items={CRAWL_DEPTH.inspection.items} />
+        </Section>
+
+        <Section band>
+          <H2>{CRAWL_DEPTH.removal.title}</H2>
+          <div style={{ marginTop: "1rem" }}>
+            <Body paragraphs={CRAWL_DEPTH.removal.body} />
+          </div>
+        </Section>
 
         {/* ── What's included ──────────────────────────────────────────── */}
         <section style={{ maxWidth: 760, margin: "0 auto", padding: "5rem 1.5rem" }}>
@@ -618,7 +668,7 @@ export default function CrawlSpaceInsulationPage() {
               Charlotte Crawl Space Insulation: Common Questions
             </h2>
             <div className="carolux-crawl-faq" style={{ borderTop: `1px solid ${C.border}` }}>
-              {CRAWL_FAQ.map(({ q, a, learnMore }, i) => (
+              {FAQ.map(({ q, a, learnMore }, i) => (
                 <details key={i} open={i === 0} style={{ borderBottom: `1px solid ${C.border}` }}>
                   <summary
                     style={{
