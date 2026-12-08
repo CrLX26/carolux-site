@@ -9,6 +9,7 @@ import {
   Body,
   ItemList,
   PhotoGrid,
+  ReviewQuote,
 } from "../../components/servicePageKit";
 import { CITY_LINKS } from "../../lib/cities";
 
@@ -604,8 +605,20 @@ export default function CrawlSpaceInsulationPage() {
           </div>
         </section>
 
+        {/* ── Customer review (James Y., owner-approved 2026-12-04, verbatim) ── */}
+        <Section>
+          <ReviewQuote linkLabel="Read every review on Google" />
+        </Section>
+
         {/* ── What it costs (link to the price guide) ──────────────────── */}
-        <section style={{ maxWidth: 760, margin: "0 auto", padding: "5rem 1.5rem" }}>
+        <section
+          style={{
+            maxWidth: 760,
+            margin: "0 auto",
+            padding: "5rem 1.5rem",
+            borderTop: `1px solid ${C.border}`,
+          }}
+        >
           <h2
             style={{
               fontFamily: "var(--font-cormorant)",

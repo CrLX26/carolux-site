@@ -10,7 +10,7 @@
 // No copy lives here. Every string comes from app/lib/content.js.
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY, SERVICE_BYLINE } from "../lib/content";
+import { COMPANY, CRAWL_REVIEW, SERVICE_BYLINE } from "../lib/content";
 import { CITY_LINKS } from "../lib/cities";
 
 export const C = {
@@ -318,6 +318,82 @@ export function PhotoGrid({ photos }) {
         </figure>
       ))}
     </div>
+  );
+}
+
+// A single verbatim Google review. Deliberately NO Review/AggregateRating markup
+// (Google self-serving review policy) — see the REVIEWS block in content.js.
+export function ReviewQuote({ review = CRAWL_REVIEW, linkLabel }) {
+  return (
+    <figure style={{ margin: 0 }}>
+      <span
+        aria-hidden="true"
+        style={{
+          display: "block",
+          fontFamily: "var(--font-cormorant)",
+          fontSize: "clamp(56px, 7vw, 76px)",
+          lineHeight: 0.7,
+          height: "0.45em",
+          color: C.teal,
+        }}
+      >
+        &ldquo;
+      </span>
+      <blockquote style={{ margin: "1rem 0 0" }}>
+        {review.paragraphs.map((p, i) => (
+          <p
+            key={i}
+            style={{
+              fontFamily: "var(--font-cormorant)",
+              fontStyle: "italic",
+              fontSize: "clamp(1.15rem, 1.6vw, 1.35rem)",
+              lineHeight: 1.55,
+              letterSpacing: "-0.01em",
+              color: C.navy,
+              margin: i === 0 ? 0 : "0.9rem 0 0",
+            }}
+          >
+            {p}
+          </p>
+        ))}
+      </blockquote>
+      <figcaption style={{ marginTop: "1.4rem" }}>
+        <span
+          style={{
+            display: "block",
+            fontFamily: "var(--font-label)",
+            fontSize: "13px",
+            fontWeight: 600,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: C.navy,
+          }}
+        >
+          {review.name}
+        </span>
+        <span
+          style={{
+            display: "block",
+            marginTop: "4px",
+            fontFamily: "var(--font-dm-sans)",
+            fontSize: "0.9rem",
+            color: C.inkSoft,
+          }}
+        >
+          {review.source}
+        </span>
+      </figcaption>
+      {linkLabel && (
+        <a
+          href={COMPANY.googleBusiness}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ ...arrowLink, marginTop: "1.4rem", fontSize: "0.86rem" }}
+        >
+          {linkLabel} →
+        </a>
+      )}
+    </figure>
   );
 }
 

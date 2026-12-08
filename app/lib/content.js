@@ -1091,3 +1091,20 @@ export const CRAWL_DEPTH = {
     },
   ],
 };
+
+// James Y., Google review, 2026-11-22. OWNER-APPROVED FOR THE WEBSITE 2026-12-04 ("add james").
+// VERBATIM from Carolux - GBP\REVIEWS-VERBATIM.md §10, paragraph breaks kept as separate
+// strings. The DOUBLE SPACES after "personable." and "questions." are the reviewer's own:
+// do not "fix" them (16 CFR 255). First name + last initial, per the REVIEWS convention.
+// 🔴 NO Review / AggregateRating markup for this either (see the REVIEWS block above).
+// Used on the crawl space page only; it is a crawl + vapor barrier job.
+export const CRAWL_REVIEW = {
+  name: "James Y.",
+  source: "Google review",
+  rating: 5,
+  paragraphs: [
+    "I highly recommend Tony and Juan at Carolux Insulation. I needed new crawlspace Insulation and vapor barrier for my home. They provided me a detailed inspection, very reasonable pricing, and high-quality work.",
+    "Tony and Juan are very professional, honest, thorough, and personable.  Communication throughout the project was excellent, and they answered all of my questions.  They went above and beyond to ensure everything was completed properly.",
+    "I'm very happy with the results. Thank you, Tony and Juan!",
+  ],
+};
