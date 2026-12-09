@@ -41,7 +41,7 @@ export const HERO = {
   eyebrow: "Hot Upstairs? High Bills? · Greater Charlotte",
   headline: ["The owners", "do the work.", "Every job."],
   subheading:
-    "Two owners on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through. The person who reads your attic is the one who fixes it.",
+    "An owner, or a directly supervised team member, on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through.",
   primaryCta: "Book Your Free In-Home Estimate",
   secondaryCta: "Call (704) 228-2729",
   secondaryPre:  "Your attic could be",
@@ -50,7 +50,7 @@ export const HERO = {
 };
 
 export const TRUST_BADGES = [
-  "Both owners on every job",
+  "An owner, or a directly supervised team member, on every job",
   "Air sealing on every full install",
   "Fully insured",
   "2-Year workmanship guarantee",
@@ -150,7 +150,7 @@ export const SERVICES = [
     number: "03",
     title: "Fiberglass Batt Insulation",
     description:
-      "Hand-fitted fiberglass batt set snug between your crawl space floor joists — no gaps, no slumping, no air slipping through. It steadies the floors above, softens sound between levels, and keeps conditioned air where it belongs. Tony and Juan cut and place every piece themselves.",
+      "Hand-fitted fiberglass batt set snug between your crawl space floor joists — no gaps, no slumping, no air slipping through. It steadies the floors above, softens sound between levels, and keeps conditioned air where it belongs. Every piece is cut to fit its bay.",
     cta: "Get a Batt Quote",
     learnMore: "/services/crawl-space-insulation",
     learnMoreLabel: "See crawl space insulation details",
@@ -214,7 +214,7 @@ export const WHY_US = [
     roman: "I",
     title: "Owner-Operated",
     description:
-      "Tony and Juan are on the job site for every project — not a crew you've never met. You get the owners' cell numbers, and they pick up the phone.",
+      "An owner, or a directly supervised team member, is on every job. You get the owners' cell numbers, and they pick up the phone.",
   },
   {
     roman: "II",
@@ -258,7 +258,7 @@ export const PACKAGES = [
       "Complete attic insulation + air seal",
       "Crawl space vapor barrier + batt",
       "Priority scheduling",
-      "Both owners on every job",
+      "An owner, or a directly supervised team member, on every job",
       "2-year workmanship guarantee",
     ],
     cta: "Get a Bundle Quote",
@@ -399,9 +399,9 @@ export const PROCESS = {
 
 export const OWNERS = {
   eyebrow: "Owner-Operated",
-  title: "The two people doing the work",
+  title: "The two people behind the work",
   intro:
-    "Hire Carolux and you get the owners, not a rotating crew you have never met. The person who walked your home is the person standing in your attic, and the one who picks up when you call.",
+    "Hire Carolux and you get an owner-run company, not a rotating crew you have never met. An owner, or a directly supervised team member, is on every job, and an owner is the one who picks up when you call.",
   people: [
     {
       name: "Tony Kermis",

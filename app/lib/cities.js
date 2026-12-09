@@ -26,7 +26,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve all of Charlotte?",
-        a: "Yes — Carolux works throughout Charlotte, from South End and Ballantyne to NoDa, Plaza Midwood, Steele Creek, University City, and every neighborhood in between. Both owners are present on every job, regardless of which part of the city. Call (704) 228-2729 to confirm availability for your specific address.",
+        a: "Yes — Carolux works throughout Charlotte, from South End and Ballantyne to NoDa, Plaza Midwood, Steele Creek, University City, and every neighborhood in between. An owner, or a directly supervised team member, is on every job, in every part of the city. Call (704) 228-2729 to confirm availability for your specific address.",
       },
       {
         q: "Does air sealing make a real difference, or is it just an upsell?",
@@ -51,7 +51,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Huntersville and the Lake Norman area?",
-        a: "Yes — Carolux serves Huntersville, Cornelius, Davidson, and the Lake Norman corridor as part of its regular Mecklenburg County service area. Both owners are present on every job in the area. Call (704) 228-2729 for scheduling or to confirm coverage for your specific address near the lake.",
+        a: "Yes — Carolux serves Huntersville, Cornelius, Davidson, and the Lake Norman corridor as part of its regular Mecklenburg County service area. An owner, or a directly supervised team member, is on every job in the area. Call (704) 228-2729 for scheduling or to confirm coverage for your specific address near the lake.",
       },
       {
         q: "Is crawl space encapsulation worth it in Huntersville?",
@@ -76,7 +76,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Pineville and South Charlotte?",
-        a: "Yes — Pineville is part of Carolux's regular Mecklenburg County service area. Both owners work the South Charlotte and Pineville corridor regularly. Call (704) 228-2729 or fill out the estimate form and an owner will get back to you, usually within a few hours of your request.",
+        a: "Yes — Pineville is part of Carolux's regular Mecklenburg County service area. Carolux works the South Charlotte and Pineville corridor regularly. Call (704) 228-2729 or fill out the estimate form and an owner will get back to you, usually within a few hours of your request.",
       },
       {
         q: "Do I need a vapor barrier in a Pineville crawl space?",
@@ -101,7 +101,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Matthews and the southeast Charlotte suburbs?",
-        a: "Yes — Matthews is part of Carolux's regular service area. Both owners work the Matthews, Stallings, and southeast Charlotte corridor regularly. Call (704) 228-2729 for scheduling or to confirm availability for your specific address in the area.",
+        a: "Yes — Matthews is part of Carolux's regular service area. Carolux works the Matthews, Stallings, and southeast Charlotte corridor regularly. Call (704) 228-2729 for scheduling or to confirm availability for your specific address in the area.",
       },
       {
         q: "What R-value does a Matthews, NC attic need?",
@@ -126,7 +126,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Mint Hill, NC?",
-        a: "Yes — Mint Hill is part of Carolux's eastern Mecklenburg service area. Both owners are on every job in Mint Hill. Call (704) 228-2729 or submit an estimate request online and an owner will follow up, usually within a few hours of your request.",
+        a: "Yes — Mint Hill is part of Carolux's eastern Mecklenburg service area. An owner, or a directly supervised team member, is on every job in Mint Hill. Call (704) 228-2729 or submit an estimate request online and an owner will follow up, usually within a few hours of your request.",
       },
       {
         q: "What causes high energy bills in Mint Hill homes?",
@@ -147,7 +147,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Concord and Cabarrus County?",
-        a: "Yes — Concord and Harrisburg are part of Carolux's regular Cabarrus County service area. Both owners travel to Concord for jobs regularly. Call (704) 228-2729 to confirm scheduling or submit an estimate request online and an owner will follow up within a few hours.",
+        a: "Yes — Concord and Harrisburg are part of Carolux's regular Cabarrus County service area. Carolux travels to Concord for jobs regularly. Call (704) 228-2729 to confirm scheduling or submit an estimate request online and an owner will follow up within a few hours.",
       },
       {
         q: "What R-value should a Concord, NC attic have?",
@@ -172,7 +172,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Harrisburg, NC?",
-        a: "Yes — Harrisburg is part of Carolux's Cabarrus County service area alongside Concord. Both owners service the Harrisburg area regularly. Call (704) 228-2729 or submit an estimate request online and an owner will respond within a few hours.",
+        a: "Yes — Harrisburg is part of Carolux's Cabarrus County service area alongside Concord. Carolux serves the Harrisburg area regularly. Call (704) 228-2729 or submit an estimate request online and an owner will respond within a few hours.",
       },
       {
         q: "Do newer Harrisburg homes have adequate insulation?",
@@ -201,7 +201,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Belmont and western Gaston County?",
-        a: "Yes — Belmont is part of Carolux's regular Gaston County service area. Both owners work the Belmont and Mount Holly corridor. Cramerton and Lowell are also in the regular service area. Call (704) 228-2729 to confirm scheduling for your specific Belmont address.",
+        a: "Yes — Belmont is part of Carolux's regular Gaston County service area. Carolux works the Belmont and Mount Holly corridor regularly. Cramerton and Lowell are also in the regular service area. Call (704) 228-2729 to confirm scheduling for your specific Belmont address.",
       },
       {
         q: "Why is my Belmont home cold in winter even with the heat on?",
@@ -222,7 +222,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Cramerton and the greater Gastonia area?",
-        a: "Yes — Cramerton is part of Carolux's Gaston County service area. Both owners serve Cramerton, Lowell, Belmont, Gastonia, and the surrounding Gaston County communities. Call (704) 228-2729 for scheduling or submit an estimate request and an owner will get back to you within a few hours.",
+        a: "Yes — Cramerton is part of Carolux's Gaston County service area. Carolux serves Cramerton, Lowell, Belmont, Gastonia, and the surrounding Gaston County communities. Call (704) 228-2729 for scheduling or submit an estimate request and an owner will get back to you within a few hours.",
       },
       {
         q: "Do older Cramerton homes need full insulation replacement?",
@@ -251,7 +251,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve all of Gastonia and Gaston County?",
-        a: "Yes — Gastonia is one of Carolux's core service cities in Gaston County, alongside Belmont, Cramerton, Lowell, and Mount Holly. Both owners service Gastonia regularly. Call (704) 228-2729 or submit an estimate request online and an owner will follow up within a few hours.",
+        a: "Yes — Gastonia is one of Carolux's core service cities in Gaston County, alongside Belmont, Cramerton, Lowell, and Mount Holly. Carolux serves Gastonia regularly. Call (704) 228-2729 or submit an estimate request online and an owner will follow up within a few hours.",
       },
       {
         q: "What causes high energy bills in Gastonia homes?",
@@ -272,7 +272,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Lowell and surrounding Gaston County?",
-        a: "Yes — Lowell is part of Carolux's regular Gaston County service area alongside Gastonia, Cramerton, Belmont, and Mount Holly. Both owners work the western Gaston County area regularly. Call (704) 228-2729 to confirm scheduling or submit an estimate request online.",
+        a: "Yes — Lowell is part of Carolux's regular Gaston County service area alongside Gastonia, Cramerton, Belmont, and Mount Holly. Carolux works the western Gaston County area regularly. Call (704) 228-2729 to confirm scheduling or submit an estimate request online.",
       },
       {
         q: "Do Lowell's older homes have insulation problems?",
@@ -297,7 +297,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Mount Holly and Gaston County?",
-        a: "Yes — Mount Holly is part of Carolux's Gaston County service area, alongside Belmont, Cramerton, Lowell, and Gastonia. Both owners work the Mount Holly and eastern Gaston area regularly. Call (704) 228-2729 for scheduling or submit an estimate request and an owner will respond within a few hours.",
+        a: "Yes — Mount Holly is part of Carolux's Gaston County service area, alongside Belmont, Cramerton, Lowell, and Gastonia. Carolux works the Mount Holly and eastern Gaston area regularly. Call (704) 228-2729 for scheduling or submit an estimate request and an owner will respond within a few hours.",
       },
       {
         q: "What are typical insulation problems in Mount Holly homes?",
@@ -322,7 +322,7 @@ export const CITIES = {
       },
       {
         q: "Does Carolux serve Stanley and Lincoln County?",
-        a: "Yes — Stanley is at the edge of Carolux's regular service area in Lincoln County. Both owners travel to Stanley for jobs. Call (704) 228-2729 to confirm availability for your specific address, or submit an estimate request online and an owner will follow up within a few hours.",
+        a: "Yes — Stanley is at the edge of Carolux's regular service area in Lincoln County. Carolux travels to Stanley for jobs. Call (704) 228-2729 to confirm availability for your specific address, or submit an estimate request online and an owner will follow up within a few hours.",
       },
       {
         q: "Do rural Stanley homes have different insulation needs?",

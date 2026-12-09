@@ -121,7 +121,7 @@ const SERVICES = [
     num: "03",
     title: "Fiberglass Batt Insulation",
     getDesc: () =>
-      `Hand-fitted batt between crawl space floor joists — no gaps, no shortcuts. Tony and Juan cut and place every piece themselves; that's what separates properly-fitted work from a hurried crew install.`,
+      `Hand-fitted batt between crawl space floor joists — no gaps, no shortcuts. Every piece is cut to fit its bay; that's what separates properly-fitted work from a hurried install.`,
   },
 ];
 
@@ -219,7 +219,7 @@ export default async function CityPage({ params }) {
             >
               <strong>Carolux Insulation serves {city.displayName}, NC</strong> —
               owner-operated attic blown-in insulation, crawl space fiberglass batt, and vapor
-              barrier installation. Both owners on every job. Air sealing included on every full
+              barrier installation. An owner, or a directly supervised team member, on every job. Air sealing included on every full
               install at no extra charge. Free energy audit with same-day written quote.{" "}
               Call{" "}
               <a href={COMPANY.phoneHref} style={{ color: C.teal, textDecoration: "none" }}>

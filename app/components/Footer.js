@@ -134,7 +134,7 @@ export default function Footer() {
               color: "rgba(250,248,245,0.7)",
             }}
           >
-            Owner-operated insulation for Charlotte-area homeowners. {COMPANY.owners} on every job.
+            Owner-operated insulation for Charlotte-area homeowners. An owner, or a directly supervised team member, on every job.
           </p>
 
           {/* Social profiles */}
