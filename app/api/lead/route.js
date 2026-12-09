@@ -356,7 +356,7 @@ async function funnelStep2(body) {
 
   // The verdict line is written for Tony and Juan, so they can catch a bad reject.
   const VERDICT = {
-    area: `OUT: ZIP ${zip} is not on our service-area list. That list is not fully USPS-verified yet, so check this one before letting it go. They were shown the phone number.`,
+    area: `OUT: ZIP ${zip} is not on our service-area list. The list was checked against USPS (51 of 51, 2026-12-04), but give this one a look before letting it go. They were shown the phone number.`,
     owner: "OUT: they don't own the home. They were shown the phone number.",
     timing: "OUT: just researching. Not shown the calendar; shown the phone number.",
   };

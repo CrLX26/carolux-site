@@ -421,3 +421,28 @@
   color: var(--ink-faint);
   text-align: center;
 }
+
+/* ── phones: get step 1's Continue onto the first screen ───────────────────
+   At 375x812 the button started at y=780, and an in-app browser (Instagram,
+   Facebook) shows less than that. This block only tightens spacing and sizes;
+   no copy moves and the consent text is untouched (Legal-approved wording and
+   size). Touch targets stay at or above 48px. */
+@media (max-width: 959px) {
+  .ef-main { padding-top: 12px; gap: 16px; }
+  .ef-eyebrow { margin-bottom: 6px; }
+  .ef-h1 { font-size: clamp(28px, 7.6vw, 40px); }
+  .ef-sub { margin-top: 8px; font-size: 15.5px; line-height: 1.5; }
+  .ef-owners { margin-top: 12px; gap: 12px; }
+  .ef-faces img { width: 40px; height: 40px; border-width: 2px; }
+  .ef-faces img + img { margin-left: -10px; }
+  .ef-owners p { font-size: 13.5px; line-height: 1.35; }
+  .ef-owners strong { display: inline; font-size: 13.5px; }
+  .ef-owners strong::after { content: " · "; font-weight: 400; color: var(--ink-faint); }
+  .ef-progress { margin-bottom: 12px; }
+  .ef-progress p { margin-bottom: 6px; }
+  .ef-field + .ef-field { margin-top: 10px; }
+  .ef-label { margin-bottom: 5px; }
+  .ef-input { min-height: 50px; }
+  .ef-consent { margin-top: 14px; }
+  .ef-btn { margin-top: 14px; }
+}

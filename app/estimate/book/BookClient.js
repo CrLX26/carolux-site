@@ -86,7 +86,7 @@ export default function BookClient() {
           </p>
         )}
 
-        <Calendar name={funnel.name} submissionId={funnel.submissionId} eventId={result.eventId} />
+        <Calendar name={funnel.name} phone={funnel.phone} submissionId={funnel.submissionId} eventId={result.eventId} />
 
         <p className="ef-talk">
           {F.book.fallback}
@@ -98,7 +98,7 @@ export default function BookClient() {
   );
 }
 
-function Calendar({ name, submissionId, eventId }) {
+function Calendar({ name, phone, submissionId, eventId }) {
   const hostRef = useRef(null);
   const eventRef = useRef(eventId);
   const [ready, setReady] = useState(false);
@@ -123,6 +123,10 @@ function Calendar({ name, submissionId, eventId }) {
       layout: "month_view",
       config: {
         name: name || "",
+        // Prefills the event's required phone field so a qualified visitor does not
+        // type it twice. Cal.com wants E.164; anything that isn't a clean US number
+        // is left blank and the visitor types it as before.
+        attendeePhoneNumber: toE164(phone),
         // Rides along on the booking so a phase-2 Cal.com webhook can join it to
         // the lead row. Unverified on our plan; harmless if Cal.com ignores it.
         "metadata[submissionId]": submissionId || "",
@@ -167,4 +171,11 @@ function Calendar({ name, submissionId, eventId }) {
       </div>
     </div>
   );
+}
+
+// "(704) 555-0100" -> "+17045550100". US only; returns "" for anything else.
+function toE164(phone) {
+  let d = String(phone || "").replace(/\D/g, "");
+  if (d.length === 11 && d.startsWith("1")) d = d.slice(1);
+  return d.length === 10 ? `+1${d}` : "";
 }

@@ -7,13 +7,11 @@
 // it there first, then mirror it here. Keep it ONE array so a correction is a
 // one-line change.
 //
-// ⚠️ NOT FULLY VERIFIED. Only the four Union County towns (Waxhaw, Monroe,
-// Indian Trail, Stallings) were checked against a ZIP register. The other 47 were
-// assembled from the town list and are NOT yet USPS-verified; Marketing owns that
-// check (brief, 2026-11-23). A wrong entry fails silently: a real customer is told
-// we don't serve them and their Lead event is suppressed. That is why the
-// not-a-fit page keeps the phone number and the team@ email states the ZIP and
-// the OUT verdict, so a person can catch a bad reject.
+// VERIFIED 2026-12-04: Marketing checked all 51 against USPS, 51 of 51, all NC.
+// A wrong entry would still fail silently (a real customer told we don't serve
+// them, their Lead event suppressed), so the not-a-fit page keeps the phone number
+// and the team@ email states the ZIP and the OUT verdict, so a person can catch a
+// bad reject.
 //
 // Deliberately ABSENT: Dallas 28034 and Monroe PO Box 28111 (owner calls, still
 // out) and every South Carolina ZIP. SC is not customer-facing yet; Fort Mill

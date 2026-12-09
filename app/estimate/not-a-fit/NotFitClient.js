@@ -6,8 +6,8 @@
 // tracked on route change.
 //
 // Not a closed door (brief S6): the phone number is the main action, and an
-// out-of-area visitor is told to call if we got the ZIP wrong. The ZIP list is
-// not fully USPS-verified yet, and team@ gets the ZIP + verdict to catch misses.
+// out-of-area visitor is told to call if we got the ZIP wrong. The ZIP list was
+// USPS-checked 2026-12-04 (51/51); team@ still gets the ZIP + verdict to catch misses.
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
