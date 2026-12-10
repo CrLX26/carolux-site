@@ -95,7 +95,7 @@ export default async function Image() {
             <div style={{ height: 1, background: "rgba(74,144,164,0.32)", marginBottom: 18 }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 18, color: "rgba(250,248,245,0.52)" }}>
-                Owner-operated · Insured · 2-Year Workmanship Guarantee
+                Owner-operated · Insured · 5-Year Workmanship Guarantee
               </div>
               <div style={{ fontSize: 18, color: "rgba(250,248,245,0.42)" }}>
                 caroluxinsulation.com

@@ -156,8 +156,8 @@ const INCLUDED = [
     "We bag and haul everything. The attic or crawl space is cleaner when we leave than when we arrived.",
   ],
   [
-    "2-Year Workmanship Guarantee",
-    "Your installation carries a 2-year workmanship guarantee; insulation materials carry their manufacturer's warranty.",
+    "5-Year Workmanship Guarantee",
+    "Your installation carries a 5-year workmanship guarantee; insulation materials carry their manufacturer's warranty.",
   ],
   // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
   WHO_DOES_THE_WORK_CARD,

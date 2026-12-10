@@ -152,7 +152,7 @@ const PAPERWORK = [
   ["Insurance", "General liability. Certificate of insurance sent on request, or with the bid."],
   ["W-9", "On request, or with the bid."],
   ["Entity", "Carolux Insulation LLC, a North Carolina limited liability company."],
-  ["Guarantee", "2-year workmanship guarantee on the work we perform."],
+  ["Guarantee", "5-year workmanship guarantee on the work we perform."],
 ];
 
 const schema = {

@@ -88,7 +88,7 @@ export default async function Image() {
               }}
             >
               <div style={{ fontSize: 18, color: "rgba(250,248,245,0.52)" }}>
-                Air sealing included · Insured · 2-Year Guarantee
+                Air sealing included · Insured · 5-Year Guarantee
               </div>
               <div style={{ fontSize: 18, color: "rgba(250,248,245,0.42)" }}>
                 caroluxinsulation.com

@@ -83,7 +83,7 @@ const schema = {
       name: "Crawl Space Insulation & Vapor Barrier in Charlotte, NC",
       serviceType: "Crawl Space Insulation",
       description:
-        "Crawl space fiberglass batt insulation and professional-grade vapor barrier installation across Charlotte, NC and surrounding counties. Full moisture and drainage inspection included. Owner-operated, fully insured, 2-year workmanship guarantee.",
+        "Crawl space fiberglass batt insulation and professional-grade vapor barrier installation across Charlotte, NC and surrounding counties. Full moisture and drainage inspection included. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
       areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
     },
@@ -160,8 +160,8 @@ const INCLUDED = [
     "Overlapped and taped at the seams and the foundation wall, so moisture can't find a way around the liner.",
   ],
   [
-    "2-Year Workmanship Guarantee",
-    "If anything we installed isn't performing within two years, the owners come back and make it right. No fine print.",
+    "5-Year Workmanship Guarantee",
+    "If anything we installed isn't performing within five years, the owners come back and make it right. No fine print.",
   ],
   // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
   WHO_DOES_THE_WORK_CARD,
@@ -266,7 +266,7 @@ export default function CrawlSpaceInsulationPage() {
               lineHeight: 1.6,
             }}
           >
-            Owner-operated, fully insured, 2-year workmanship guarantee. Serving Charlotte and{" "}
+            Owner-operated, fully insured, 5-year workmanship guarantee. Serving Charlotte and{" "}
             {cityCount - 1} surrounding NC communities.
           </p>
         </section>
