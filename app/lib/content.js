@@ -39,7 +39,7 @@ export const NAV_LINKS = [
 
 export const HERO = {
   eyebrow: "Hot Upstairs? High Bills? · Greater Charlotte",
-  headline: ["The owners", "do the work.", "Every job."],
+  headline: ["Owner-run.", "Owner-checked.", "Every job."],
   subheading:
     "An owner, or a directly supervised team member, on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through.",
   primaryCta: "Book Your Free In-Home Estimate",

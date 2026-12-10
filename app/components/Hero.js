@@ -617,10 +617,10 @@ export default function Hero() {
   // existing, already-tuned values. Used by BOTH the base copy and the thermal
   // replica so they stay perfectly overlaid.
   const FS = isMobile
-    ? { eyebrow: "12px", head: "clamp(3rem, 7vw, 7.5rem)", sub: "clamp(1rem, 1.3vw, 1.125rem)", cta: "13px", ctaAlt: "14px", badgeNum: "14px", badge: "13px" }
+    ? { eyebrow: "12px", head: "min(clamp(3rem, 7vw, 7.5rem), 11.6vw)", sub: "clamp(1rem, 1.3vw, 1.125rem)", cta: "13px", ctaAlt: "14px", badgeNum: "14px", badge: "13px" }
     : {
         eyebrow: "clamp(11px, min(0.95vw, 1.5vh), 15px)",
-        head:    "clamp(2.5rem, min(6.4vw, 9.2vh), 10rem)",
+        head:    "clamp(2.5rem, min(6.1vw, 9.2vh), 10rem)",
         sub:     "clamp(0.95rem, min(1.3vw, 2.1vh), 1.6rem)",
         cta:     "clamp(12px, min(0.95vw, 1.6vh), 16px)",
         ctaAlt:  "clamp(12px, min(1vw, 1.7vh), 16px)",
