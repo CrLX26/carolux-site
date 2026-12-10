@@ -69,7 +69,7 @@ const schema = {
       name: "Attic Air Sealing in Charlotte, NC",
       serviceType: "Air Sealing",
       description:
-        "Attic air sealing across Charlotte, NC and surrounding counties: sealing the air bypasses around recessed lights, the attic hatch, top plates, and penetrations before insulation. Included with every full insulation install at no extra charge. Owner-operated, fully insured, 2-year workmanship guarantee.",
+        "Attic air sealing across Charlotte, NC and surrounding counties: sealing the air bypasses around recessed lights, the attic hatch, top plates, and penetrations before insulation. Included with every full insulation install at no extra charge. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
       areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
     },
@@ -266,7 +266,7 @@ export default function AirSealingPage() {
               lineHeight: 1.6,
             }}
           >
-            Owner-operated, fully insured, 2-year workmanship guarantee. Serving Charlotte and{" "}
+            Owner-operated, fully insured, 5-year workmanship guarantee. Serving Charlotte and{" "}
             {cityCount - 1} surrounding NC communities.
           </p>
         </section>

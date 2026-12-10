@@ -75,7 +75,7 @@ const schema = {
       name: "Attic Insulation in Charlotte, NC",
       serviceType: "Attic Insulation",
       description:
-        "Blown-in attic insulation (fiberglass or cellulose) installed to the DOE-recommended R-49 across Charlotte, NC and surrounding counties. Air sealing included on every full install at no extra charge. Owner-operated, fully insured, 2-year workmanship guarantee.",
+        "Blown-in attic insulation (fiberglass or cellulose) installed to the DOE-recommended R-49 across Charlotte, NC and surrounding counties. Air sealing included on every full install at no extra charge. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
       areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
     },
@@ -150,8 +150,8 @@ const INCLUDED = [
     "We bag and remove old material and debris. Nothing left behind in the attic or on the driveway.",
   ],
   [
-    "2-Year Workmanship Guarantee",
-    "If anything we installed isn't performing within two years, the owners come back and make it right. No fine print.",
+    "5-Year Workmanship Guarantee",
+    "If anything we installed isn't performing within five years, the owners come back and make it right. No fine print.",
   ],
   // Owner ruling 2026-12-04 ("use approved wording"): SETTLED 12 copy, single-sourced.
   WHO_DOES_THE_WORK_CARD,
@@ -272,7 +272,7 @@ export default function AtticInsulationPage() {
               lineHeight: 1.6,
             }}
           >
-            Owner-operated, fully insured, 2-year workmanship guarantee. Serving Charlotte and{" "}
+            Owner-operated, fully insured, 5-year workmanship guarantee. Serving Charlotte and{" "}
             {cityCount - 1} surrounding NC communities.
           </p>
         </section>

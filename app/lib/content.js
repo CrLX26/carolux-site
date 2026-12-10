@@ -53,7 +53,7 @@ export const TRUST_BADGES = [
   "An owner, or a directly supervised team member, on every job",
   "Air sealing on every full install",
   "Fully insured",
-  "2-Year workmanship guarantee",
+  "5-Year workmanship guarantee",
 ];
 
 // One dominant figure, two supporting facts. Index 0 is the hero stat (the
@@ -174,7 +174,7 @@ export const SERVICE_LINKS = [
 // can't ship without its hub entry).
 export const SERVICE_HUB = {
   intro:
-    "Five ways we can help, with an owner, or a directly supervised team member, on every job. Tony is a former North Carolina home inspector, so every job starts with reading the house instead of guessing from the driveway. Fully insured, with a 2-year workmanship guarantee on the work we do.",
+    "Five ways we can help, with an owner, or a directly supervised team member, on every job. Tony is a former North Carolina home inspector, so every job starts with reading the house instead of guessing from the driveway. Fully insured, with a 5-year workmanship guarantee on the work we do.",
   copy: {
     "/services/attic-insulation": {
       num: "01",
@@ -225,9 +225,9 @@ export const WHY_US = [
   {
     roman: "III",
     // WI-035: "Workmanship Guarantee" (not a broad performance guarantee) per NC consult #14/#24.
-    title: "2-Year Workmanship Guarantee",
+    title: "5-Year Workmanship Guarantee",
     description:
-      "We stand behind our workmanship. If something we installed isn't done right within two years, we come back and make it right. No questions, no hassle. This covers our work, not pre-existing conditions in your home.",
+      "We stand behind our workmanship. If something we installed isn't done right within five years, we come back and make it right. No questions, no hassle. This covers our work, not pre-existing conditions in your home.",
   },
   {
     roman: "IV",
@@ -246,7 +246,7 @@ export const PACKAGES = [
       "Pre-job air leak sealing included",
       "R-49 DOE target for NC",
       "Post-install performance check",
-      "2-year workmanship guarantee",
+      "5-year workmanship guarantee",
     ],
     cta: "Get an Attic Quote",
     featured: false,
@@ -259,7 +259,7 @@ export const PACKAGES = [
       "Crawl space vapor barrier + batt",
       "Priority scheduling",
       "An owner, or a directly supervised team member, on every job",
-      "2-year workmanship guarantee",
+      "5-year workmanship guarantee",
     ],
     cta: "Get a Bundle Quote",
     featured: true,
@@ -272,7 +272,7 @@ export const PACKAGES = [
       "Fiberglass batt between floor joists",
       "Full moisture & drainage inspection",
       "Code-compliant installation",
-      "2-year workmanship guarantee",
+      "5-year workmanship guarantee",
     ],
     cta: "Get a Crawl Space Quote",
     featured: false,
@@ -544,7 +544,7 @@ export const CONTACT = {
   },
   // Risk-reversal, repeated right at the ask. "Fully insured" never "licensed".
   reassurance: [
-    "2-Year workmanship guarantee",
+    "5-Year workmanship guarantee",
     "No-pressure, same-day written quote",
     "An owner replies, usually within hours",
     "Fully insured",
@@ -613,7 +613,7 @@ export const ESTIMATE_FUNNEL = {
     submitting: "Checking",
     failed: "That didn't go through. Try again, or call us.",
   },
-  reassurance: ["2-year workmanship guarantee", "Fully insured", "Written quote the same day"],
+  reassurance: ["5-year workmanship guarantee", "Fully insured", "Written quote the same day"],
   book: {
     eyebrow: "Last step",
     title: "Pick a time for your free estimate",
@@ -649,7 +649,7 @@ export const ESTIMATE_FUNNEL = {
     saved: "We've saved your details, so there's nothing else to fill in.",
   },
   callCta: "Call",
-  footer: "Carolux Insulation LLC · Insured · 2-year workmanship guarantee",
+  footer: "Carolux Insulation LLC · Insured · 5-year workmanship guarantee",
   privacyLabel: "Privacy Policy",
   // Legal/risk G2 (WI-153): a layered notice AT the form. Rendered only while the Meta
   // pixel is actually on (same env check as MetaPixel.js), so it is never a false statement
@@ -1164,14 +1164,14 @@ export const BLOWN_IN_PAGE = {
   serviceName: "Blown-In Insulation in Charlotte, NC",
   serviceType: "Blown-In Insulation",
   serviceDescription:
-    "Loose-fill fiberglass or cellulose blown onto attic floors across Charlotte, NC and surrounding communities, either over existing insulation or after removal. Fully insured, 2-year workmanship guarantee.",
+    "Loose-fill fiberglass or cellulose blown onto attic floors across Charlotte, NC and surrounding communities, either over existing insulation or after removal. Fully insured, 5-year workmanship guarantee.",
   breadcrumb: "Blown-In Insulation",
   eyebrow: "Charlotte, NC · Blown-In Insulation",
   h1: "Blown-In Insulation in Charlotte, NC",
   quickAnswerLead: "Blown-in insulation is loose-fill fiberglass or cellulose, blown through a hose onto the attic floor until it reaches a target depth.",
   quickAnswer:
     "Carolux blows it into attics across Charlotte and the surrounding NC towns, either on top of what is already there or after the old material comes out. Loose-fill fills in around wiring, pipes and odd framing, where batts leave gaps unless every piece is cut exactly, which is why it is our standard for attic floors.",
-  trust: "Fully insured, 2-year workmanship guarantee, and a written quote the same day as the visit.",
+  trust: "Fully insured, 5-year workmanship guarantee, and a written quote the same day as the visit.",
   sections: [
     {
       kind: "compare",
@@ -1280,14 +1280,14 @@ export const CELLULOSE_PAGE = {
   serviceName: "Cellulose Insulation in Charlotte, NC",
   serviceType: "Cellulose Insulation",
   serviceDescription:
-    "Loose-fill cellulose blown onto attic floors in occupied homes across Charlotte, NC and surrounding communities, over existing insulation or after removal. Fully insured, 2-year workmanship guarantee.",
+    "Loose-fill cellulose blown onto attic floors in occupied homes across Charlotte, NC and surrounding communities, over existing insulation or after removal. Fully insured, 5-year workmanship guarantee.",
   breadcrumb: "Cellulose Insulation",
   eyebrow: "Charlotte, NC · Cellulose Insulation",
   h1: "Cellulose Insulation in Charlotte, NC",
   quickAnswerLead: "Yes, Carolux installs cellulose.",
   quickAnswer:
     "We blow loose-fill cellulose onto attic floors in occupied homes across Charlotte and the surrounding NC towns, either over the insulation that is already there or after the old material comes out.",
-  trust: "Fully insured, with a 2-year workmanship guarantee.",
+  trust: "Fully insured, with a 5-year workmanship guarantee.",
   sections: [
     {
       kind: "prose",
