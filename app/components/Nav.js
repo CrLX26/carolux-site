@@ -108,7 +108,7 @@ export default function Nav() {
                 whiteSpace: "nowrap",
                 transition: "color 150ms ease",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#4a90a4")}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#367488")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "#374151")}
             >
               {COMPANY.phone}
@@ -123,7 +123,7 @@ export default function Nav() {
                 letterSpacing: "0.03em",
                 padding: "10px 22px",
                 borderRadius: "5px",
-                background: "#4a90a4",
+                background: "#367488",
                 color: "#ffffff",
                 textDecoration: "none",
                 whiteSpace: "nowrap",
@@ -131,11 +131,11 @@ export default function Nav() {
                 transition: "background 150ms ease, transform 150ms ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "#3d7d90";
+                e.currentTarget.style.background = "#2f6577";
                 e.currentTarget.style.transform = "translateY(-1px)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "#4a90a4";
+                e.currentTarget.style.background = "#367488";
                 e.currentTarget.style.transform = "translateY(0)";
               }}
             >
@@ -281,7 +281,7 @@ export default function Nav() {
                     fontWeight: 600,
                     padding: "14px",
                     borderRadius: "6px",
-                    background: "#4a90a4",
+                    background: "#367488",
                     color: "#ffffff",
                     textDecoration: "none",
                     textAlign: "center",
@@ -323,7 +323,7 @@ export default function Nav() {
             fontFamily: "var(--font-dm-sans)",
             fontSize: "16px",
             fontWeight: 600,
-            color: "#4a90a4",
+            color: "#367488",
             textDecoration: "none",
             borderRight: "1px solid rgba(74,144,164,0.15)",
             letterSpacing: "0.02em",
@@ -344,7 +344,7 @@ export default function Nav() {
             fontWeight: 600,
             color: "#ffffff",
             textDecoration: "none",
-            background: "#4a90a4",
+            background: "#367488",
             letterSpacing: "0.02em",
           }}
         >
@@ -368,7 +368,7 @@ function NavLink({ href, children }) {
         fontSize: "15px",
         fontWeight: 500,
         letterSpacing: "0.04em",
-        color: hovered ? "#4a90a4" : "#374151",
+        color: hovered ? "#367488" : "#374151",
         textDecoration: "none",
         paddingBottom: "4px",
         display: "inline-block",
