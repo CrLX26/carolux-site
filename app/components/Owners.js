@@ -96,7 +96,7 @@ export default function Owners() {
                       fontWeight: 500,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
-                      color: C.teal,
+                      color: C.tealOnDark,
                     }}
                   >
                     {person.role}

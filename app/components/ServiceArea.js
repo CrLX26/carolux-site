@@ -16,7 +16,7 @@ const cityLinkStyles = `
   }
   .carolux-city-link:hover,
   .carolux-city-link:focus-visible {
-    color: ${C.teal};
+    color: ${C.tealText};
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1px;
@@ -63,7 +63,7 @@ export default function ServiceArea() {
             <span key={c.slug} style={{ display: "inline-flex", alignItems: "center", gap: "clamp(14px, 1.6vw, 22px)" }}>
               <CityLink slug={c.slug} name={c.name} />
               {i < CITY_LINKS.length - 1 && (
-                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: C.teal, opacity: 0.7 }} />
+                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: C.tealText, opacity: 0.7 }} />
               )}
             </span>
           ))}

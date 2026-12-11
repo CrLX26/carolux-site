@@ -45,7 +45,7 @@ export default function Services() {
                     fontFamily: "var(--font-cormorant)",
                     fontSize: "clamp(40px, 5vw, 60px)",
                     lineHeight: 1,
-                    color: C.teal,
+                    color: C.tealText,
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -69,7 +69,7 @@ export default function Services() {
                 {/* Teal hairline divider */}
                 <span
                   aria-hidden="true"
-                  style={{ display: "block", width: "40px", height: "2px", background: C.teal, margin: "20px 0 0" }}
+                  style={{ display: "block", width: "40px", height: "2px", background: C.tealText, margin: "20px 0 0" }}
                 />
 
                 <p
@@ -98,7 +98,7 @@ export default function Services() {
                         fontFamily: "var(--font-dm-sans)",
                         fontSize: "0.9rem",
                         fontWeight: 500,
-                        color: C.teal,
+                        color: C.tealText,
                         textDecoration: "none",
                         borderBottom: `1px solid ${C.teal}`,
                         lineHeight: 1,

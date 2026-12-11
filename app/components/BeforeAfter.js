@@ -120,7 +120,7 @@ function Slider({ before, after, label }) {
       <span style={{ position: "absolute", bottom: "1rem", left: "1.1rem", fontFamily: "var(--font-label)", fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(250,248,245,0.78)", pointerEvents: "none" }}>
         Before
       </span>
-      <span style={{ position: "absolute", bottom: "1rem", right: "1.1rem", fontFamily: "var(--font-label)", fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: C.teal, pointerEvents: "none" }}>
+      <span style={{ position: "absolute", bottom: "1rem", right: "1.1rem", fontFamily: "var(--font-label)", fontSize: "11px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: C.tealText, pointerEvents: "none" }}>
         After
       </span>
 
@@ -241,10 +241,10 @@ export default function BeforeAfter() {
                       fontWeight: 600,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
-                      color: C.teal,
+                      color: C.tealOnDark,
                     }}
                   >
-                    <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: C.teal }} />
+                    <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: C.tealOnDark }} />
                     {p.location}
                   </p>
                 )}

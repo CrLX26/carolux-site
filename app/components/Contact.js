@@ -148,7 +148,7 @@ export default function Contact() {
             fontWeight: 500,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: C.teal,
+            color: C.tealOnDark,
           }}
         >
           {eyebrow}
@@ -209,7 +209,7 @@ export default function Contact() {
               fontWeight: 500,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "rgba(250,248,245,0.4)",
+              color: "rgba(250,248,245,0.62)",
             }}
           >
             {formOr}
@@ -363,7 +363,7 @@ export default function Contact() {
                   about my estimate, scheduling, and appointment updates. Consent is not a condition of any
                   purchase. Message frequency varies; message &amp; data rates may apply. Reply STOP to opt
                   out or HELP for help. See our{" "}
-                  <a href="/privacy-policy" style={{ color: C.teal, textDecoration: "underline" }}>Privacy Policy</a>.
+                  <a href="/privacy-policy" style={{ color: C.tealOnDark, textDecoration: "underline" }}>Privacy Policy</a>.
                 </span>
               </label>
 
@@ -386,7 +386,7 @@ export default function Contact() {
                   minHeight: "54px",
                   border: "1.5px solid transparent",
                   borderRadius: "3px",
-                  background: C.teal,
+                  background: C.tealText,
                   color: "#ffffff",
                   cursor: lead.busy ? "wait" : "pointer",
                   opacity: lead.busy ? 0.9 : 1,
@@ -399,7 +399,7 @@ export default function Contact() {
                   e.currentTarget.style.boxShadow = "0 12px 26px rgba(74,144,164,0.30)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = C.teal;
+                  e.currentTarget.style.background = C.tealText;
                   e.currentTarget.style.transform = "none";
                   e.currentTarget.style.boxShadow = "none";
                 }}
@@ -503,7 +503,7 @@ export default function Contact() {
                 color: "rgba(250,248,245,0.82)",
               }}
             >
-              <span style={{ color: C.teal, display: "inline-flex" }} aria-hidden="true">
+              <span style={{ color: C.tealOnDark, display: "inline-flex" }} aria-hidden="true">
                 <CheckIcon size={15} />
               </span>
               {item}

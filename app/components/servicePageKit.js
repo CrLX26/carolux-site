@@ -18,6 +18,8 @@ export const C = {
   surface: "#fefdfb",
   navy: "#1a2b3c",
   teal: "#4a90a4",
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
   ink: "#2c2c2c",
   inkSoft: "rgba(26,43,60,0.65)",
   border: "rgba(26,43,60,0.1)",
@@ -44,7 +46,7 @@ const bodyStyle = {
   margin: "0 0 1rem",
 };
 const inlineLink = {
-  color: C.teal,
+  color: C.tealText,
   textDecoration: "none",
   fontWeight: 500,
   borderBottom: `1px solid ${C.teal}`,
@@ -54,7 +56,7 @@ const arrowLink = {
   fontFamily: "var(--font-dm-sans)",
   fontSize: "0.92rem",
   fontWeight: 500,
-  color: C.teal,
+  color: C.tealText,
   textDecoration: "none",
   borderBottom: `1px solid ${C.teal}`,
   lineHeight: 1,
@@ -182,7 +184,7 @@ export function Steps({ items }) {
               fontSize: "0.72rem",
               fontWeight: 700,
               letterSpacing: "0.14em",
-              color: C.teal,
+              color: C.tealText,
               paddingTop: "3px",
             }}
           >
@@ -334,7 +336,7 @@ export function ReviewQuote({ review = CRAWL_REVIEW, linkLabel }) {
           fontSize: "clamp(56px, 7vw, 76px)",
           lineHeight: 0.7,
           height: "0.45em",
-          color: C.teal,
+          color: C.tealText,
         }}
       >
         &ldquo;
@@ -423,7 +425,7 @@ export function Hero({ eyebrow, h1, lead, answer, trust, updated }) {
           fontWeight: 700,
           letterSpacing: "0.14em",
           textTransform: "uppercase",
-          color: C.teal,
+          color: C.tealText,
           marginBottom: "1.2rem",
         }}
       >
@@ -503,7 +505,7 @@ export function Faq({ title, items }) {
               <span
                 className="faq-indicator"
                 aria-hidden="true"
-                style={{ color: C.teal, flexShrink: 0, fontSize: "1.4rem", lineHeight: 1, fontWeight: 400 }}
+                style={{ color: C.tealText, flexShrink: 0, fontSize: "1.4rem", lineHeight: 1, fontWeight: 400 }}
               >
                 +
               </span>
@@ -557,7 +559,7 @@ export function CityMesh({ title, text, links }) {
             <a
               href={`/${c.slug}`}
               className="carolux-city-link"
-              style={{ color: C.teal, textDecoration: "none", fontWeight: 500 }}
+              style={{ color: C.tealText, textDecoration: "none", fontWeight: 500 }}
             >
               {c.name}
             </a>
@@ -601,7 +603,7 @@ export function CtaBand({ title, body }) {
           className="carolux-cta-btn"
           style={{
             display: "inline-block",
-            backgroundColor: C.teal,
+            backgroundColor: C.tealText,
             color: C.cream,
             fontFamily: "var(--font-label)",
             fontWeight: 700,
@@ -619,7 +621,7 @@ export function CtaBand({ title, body }) {
           style={{
             fontFamily: "var(--font-dm-sans)",
             fontSize: "0.82rem",
-            color: "rgba(250,248,245,0.45)",
+            color: "rgba(250,248,245,0.62)",
             marginTop: "1.2rem",
           }}
         >
@@ -629,7 +631,7 @@ export function CtaBand({ title, body }) {
           style={{
             fontFamily: "var(--font-dm-sans)",
             fontSize: "0.78rem",
-            color: "rgba(250,248,245,0.3)",
+            color: "rgba(250,248,245,0.62)",
             marginTop: "0.75rem",
           }}
         >

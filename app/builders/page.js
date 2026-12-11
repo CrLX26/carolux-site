@@ -89,6 +89,8 @@ const C = {
   surface: "#fefdfb",
   navy: "#1a2b3c",
   teal: "#4a90a4",
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
   ink: "#2c2c2c",
   inkSoft: "rgba(26,43,60,0.65)",
   border: "rgba(26,43,60,0.1)",
@@ -255,10 +257,10 @@ export default function BuildersPage() {
               fontWeight: 500,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: C.teal,
+              color: C.tealText,
             }}
           >
-            <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.teal, opacity: 0.8 }} />
+            <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.tealText, opacity: 0.8 }} />
             For Builders · Gaston &amp; Mecklenburg
           </p>
           <h1
@@ -382,7 +384,7 @@ export default function BuildersPage() {
         {/* ── 4. Grade I. GATED to programme builders: NC code does not grade insulation. ── */}
         <section style={{ ...band, marginTop: "clamp(64px, 9vh, 104px)" }}>
           <div style={bandInner}>
-            <p style={{ ...bandLabel, margin: "0 0 clamp(16px, 2.4vh, 22px)", color: C.teal }}>
+            <p style={{ ...bandLabel, margin: "0 0 clamp(16px, 2.4vh, 22px)", color: C.tealOnDark }}>
               If you build to a programme
             </p>
             <h2
@@ -423,10 +425,10 @@ export default function BuildersPage() {
               }}
             >
               <div style={{ borderTop: `1.5px solid ${C.teal}`, paddingTop: "clamp(18px, 2.6vh, 24px)" }}>
-                <p style={{ ...bandLabel, margin: "0 0 clamp(14px, 2vh, 20px)", color: C.teal }}>
+                <p style={{ ...bandLabel, margin: "0 0 clamp(14px, 2vh, 20px)", color: C.tealOnDark }}>
                   Grade I · what we install to
                 </p>
-                <div style={{ ...numeral, color: C.teal }}>2%</div>
+                <div style={{ ...numeral, color: C.tealOnDark }}>2%</div>
                 <p
                   style={{
                     margin: "clamp(14px, 2vh, 18px) 0 0",
@@ -506,7 +508,7 @@ export default function BuildersPage() {
                 fontSize: "0.8rem",
                 fontStyle: "italic",
                 lineHeight: 1.6,
-                color: "rgba(250,248,245,0.38)",
+                color: "rgba(250,248,245,0.62)",
               }}
             >
               Wall figure from the Pacific Northwest National Laboratory North Carolina Residential
@@ -695,7 +697,7 @@ export default function BuildersPage() {
             >
               <a
                 href="/carolux-capability-statement.pdf"
-                style={{ color: C.teal, textDecoration: "none", fontWeight: 500 }}
+                style={{ color: C.tealText, textDecoration: "none", fontWeight: 500 }}
               >
                 Download the capability statement (PDF, one page)
               </a>
@@ -754,7 +756,7 @@ export default function BuildersPage() {
             <p style={{ margin: 0, lineHeight: 2, fontFamily: "var(--font-dm-sans)", fontSize: "0.95rem" }}>
               {CITY_LINKS.map((c, i) => (
                 <span key={c.slug}>
-                  <a href={`/${c.slug}`} style={{ color: C.teal, textDecoration: "none" }}>
+                  <a href={`/${c.slug}`} style={{ color: C.tealText, textDecoration: "none" }}>
                     {c.name}
                   </a>
                   {i < CITY_LINKS.length - 1 ? " · " : ""}
@@ -772,7 +774,7 @@ export default function BuildersPage() {
         {/* ── Close on the second navy band. Send plans, not a comfort survey. ──── */}
         <section style={band}>
           <div style={bandInner}>
-            <p style={{ ...bandLabel, margin: "0 0 clamp(14px, 2vh, 20px)", color: C.teal }}>
+            <p style={{ ...bandLabel, margin: "0 0 clamp(14px, 2vh, 20px)", color: C.tealOnDark }}>
               Next step
             </p>
             <h2
@@ -818,7 +820,7 @@ export default function BuildersPage() {
                   padding: "18px 34px",
                   minHeight: "56px",
                   borderRadius: "3px",
-                  background: C.teal,
+                  background: C.tealText,
                   color: "#ffffff",
                   textDecoration: "none",
                 }}
@@ -862,7 +864,7 @@ export default function BuildersPage() {
         >
           <p style={{ margin: 0, fontFamily: "var(--font-dm-sans)", fontSize: "12px", color: C.inkSoft }}>
             Last updated {LAST_UPDATED} · Homeowner, not a builder?{" "}
-            <a href="/services" style={{ color: C.teal, textDecoration: "none" }}>
+            <a href="/services" style={{ color: C.tealText, textDecoration: "none" }}>
               See our residential services
             </a>
             .

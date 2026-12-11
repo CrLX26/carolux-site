@@ -23,7 +23,9 @@ export const C = {
   navy:     "#1a2b3c", // headings, body, dark bands
   navyDeep: "#0d1d2b", // footer / deepest navy
   teal:     "#4a90a4", // primary accent + CTA
-  tealDeep: "#3d7d90", // CTA hover (matches Nav.js)
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
+  tealDeep: "#2f6577", // CTA hover: one step deeper than tealText (Nav.js keeps its own #3d7d90)
   ink:      "#2C2C2C", // body text on light (never pure black)
   inkSoft:  "rgba(26,43,60,0.72)",
   border:   "#d0cec8", // soft hairline border
@@ -78,10 +80,10 @@ export function SectionHeading({ eyebrow, title, dark = false, align = "center",
             fontWeight: 500,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: C.teal,
+            color: dark ? C.tealOnDark : C.tealText,
           }}
         >
-          <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.teal, opacity: 0.8 }} />
+          <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: dark ? C.tealOnDark : C.tealText, opacity: 0.8 }} />
           {eyebrow}
         </Reveal>
       )}
@@ -146,8 +148,8 @@ export function Cta({
 
   // Colours resolved so contrast holds in BOTH rest and active states.
   // (Layout overrides from `style` are spread first; visual props win after.)
-  const restColor = onDark ? C.cream : C.teal;
-  const restBorder = onDark ? "rgba(250,248,245,0.45)" : C.teal;
+  const restColor = onDark ? C.cream : C.tealText;
+  const restBorder = onDark ? "rgba(250,248,245,0.45)" : C.tealText;
 
   return (
     <a
@@ -181,8 +183,8 @@ export function Cta({
           "background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
         ...style,
         // Visual state — declared after ...style so contrast can't be broken by callers.
-        border: `1.5px solid ${solid ? "transparent" : active ? C.teal : restBorder}`,
-        background: solid ? (active ? C.tealDeep : C.teal) : active ? C.teal : "transparent",
+        border: `1.5px solid ${solid ? "transparent" : active ? C.tealText : restBorder}`,
+        background: solid ? (active ? C.tealDeep : C.tealText) : active ? C.tealText : "transparent",
         color: solid ? "#ffffff" : active ? "#ffffff" : restColor,
         transform: active ? "translateY(-1px)" : "none",
         boxShadow: active && solid ? "0 12px 26px rgba(74,144,164,0.30)" : "none",

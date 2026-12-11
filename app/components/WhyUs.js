@@ -54,7 +54,7 @@ function Pillar({ item, index, isNarrow, isLast }) {
           fontFamily: "var(--font-cormorant)",
           fontSize: "clamp(34px, 3.6vw, 50px)",
           lineHeight: 1,
-          color: C.teal,
+          color: C.tealOnDark,
           letterSpacing: "0.03em",
           opacity: 0.9,
         }}

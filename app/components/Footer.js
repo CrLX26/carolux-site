@@ -284,7 +284,7 @@ function FooterColTitle({ children }) {
         fontWeight: 600,
         letterSpacing: "0.14em",
         textTransform: "uppercase",
-        color: C.teal,
+        color: C.tealOnDark,
       }}
     >
       {children}

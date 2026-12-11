@@ -68,7 +68,7 @@ export default function Reviews() {
                     fontFamily: "var(--font-cormorant)",
                     fontSize: "clamp(56px, 7vw, 84px)",
                     lineHeight: 0.7,
-                    color: C.teal,
+                    color: C.tealText,
                     height: "0.5em",
                     overflow: "visible",
                   }}
@@ -95,7 +95,7 @@ export default function Reviews() {
                   <div
                     role="img"
                     aria-label="Rated 5 out of 5 stars"
-                    style={{ display: "flex", gap: "3px", color: C.teal, marginBottom: "12px" }}
+                    style={{ display: "flex", gap: "3px", color: C.tealText, marginBottom: "12px" }}
                   >
                     {/* the review's OWN rating, never hardcoded */}
                     {Array.from({ length: review.rating }).map((_, s) => (
@@ -139,7 +139,7 @@ export default function Reviews() {
             <p style={{ maxWidth: "62ch", margin: "clamp(28px, 4vh, 44px) auto 0", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: "0.95rem", lineHeight: 1.75, color: C.inkSoft }}>
               Every review above is real, quoted word for word.{" "}
               <a href={COMPANY.googleBusiness} target="_blank" rel="noopener noreferrer"
-                 style={{ color: C.teal, textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                 style={{ color: C.tealText, textDecoration: "underline", textUnderlineOffset: "3px" }}>
                 Read them on our Google profile
               </a>, where you can see who wrote them.
             </p>
@@ -150,7 +150,7 @@ export default function Reviews() {
               TYPICAL results, so the 460.19 disclaimer belongs here exactly as on any page
               carrying a savings figure. */}
           <Reveal delay={0.35}>
-            <p style={{ maxWidth: "70ch", margin: "clamp(14px, 2vh, 20px) auto 0", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: "0.8rem", lineHeight: 1.6, color: C.inkSoft, opacity: 0.85 }}>
+            <p style={{ maxWidth: "70ch", margin: "clamp(14px, 2vh, 20px) auto 0", textAlign: "center", fontFamily: "var(--font-dm-sans)", fontSize: "0.8rem", lineHeight: 1.6, color: C.inkSoft }}>
               Individual results depend on the home. {FTC_SAVINGS_DISCLAIMER}
             </p>
           </Reveal>

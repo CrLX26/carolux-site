@@ -32,7 +32,7 @@ export default function Process() {
                   fontFamily: "var(--font-cormorant)",
                   fontSize: "clamp(40px, 4.5vw, 58px)",
                   lineHeight: 1,
-                  color: C.teal,
+                  color: C.tealText,
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -42,7 +42,7 @@ export default function Process() {
               {/* Teal hairline */}
               <span
                 aria-hidden="true"
-                style={{ display: "block", width: "40px", height: "2px", background: C.teal, margin: "20px 0 0" }}
+                style={{ display: "block", width: "40px", height: "2px", background: C.tealText, margin: "20px 0 0" }}
               />
 
               <h3

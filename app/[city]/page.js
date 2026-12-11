@@ -19,6 +19,8 @@ const C = {
   surface: "#fefdfb",
   navy: "#1a2b3c",
   teal: "#4a90a4",
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
   ink: "#2c2c2c",
   inkSoft: "rgba(26,43,60,0.65)",
   border: "rgba(26,43,60,0.1)",
@@ -169,7 +171,7 @@ export default async function CityPage({ params }) {
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: C.teal,
+              color: C.tealText,
               marginBottom: "1.2rem",
             }}
           >
@@ -222,7 +224,7 @@ export default async function CityPage({ params }) {
               barrier installation. An owner, or a directly supervised team member, on every job. Air sealing included on every full
               install at no extra charge. Free energy audit with same-day written quote.{" "}
               Call{" "}
-              <a href={COMPANY.phoneHref} style={{ color: C.teal, textDecoration: "none" }}>
+              <a href={COMPANY.phoneHref} style={{ color: C.tealText, textDecoration: "none" }}>
                 {COMPANY.phone}
               </a>
               .
@@ -289,7 +291,7 @@ export default async function CityPage({ params }) {
                       fontSize: "0.72rem",
                       fontWeight: 700,
                       letterSpacing: "0.14em",
-                      color: C.teal,
+                      color: C.tealText,
                       paddingTop: "3px",
                     }}
                   >
@@ -327,7 +329,7 @@ export default async function CityPage({ params }) {
                           fontFamily: "var(--font-dm-sans)",
                           fontSize: "0.85rem",
                           fontWeight: 500,
-                          color: C.teal,
+                          color: C.tealText,
                           textDecoration: "none",
                           borderBottom: `1px solid ${C.teal}`,
                           lineHeight: 1,
@@ -386,7 +388,7 @@ export default async function CityPage({ params }) {
                     fontSize: "0.72rem",
                     fontWeight: 700,
                     letterSpacing: "0.14em",
-                    color: C.teal,
+                    color: C.tealText,
                     paddingTop: "3px",
                   }}
                 >
@@ -467,7 +469,7 @@ export default async function CityPage({ params }) {
                     <span
                       className="faq-indicator"
                       style={{
-                        color: C.teal,
+                        color: C.tealText,
                         flexShrink: 0,
                         fontSize: "1.4rem",
                         lineHeight: 1,
@@ -502,7 +504,7 @@ export default async function CityPage({ params }) {
                           fontFamily: "var(--font-dm-sans)",
                           fontSize: "0.88rem",
                           fontWeight: 500,
-                          color: C.teal,
+                          color: C.tealText,
                           textDecoration: "none",
                           borderBottom: `1px solid ${C.teal}`,
                           lineHeight: 1,
@@ -553,7 +555,7 @@ export default async function CityPage({ params }) {
               className="carolux-cta-btn"
               style={{
                 display: "inline-block",
-                backgroundColor: C.teal,
+                backgroundColor: C.tealText,
                 color: C.cream,
                 fontFamily: "var(--font-label)",
                 fontWeight: 700,
@@ -571,7 +573,7 @@ export default async function CityPage({ params }) {
               style={{
                 fontFamily: "var(--font-dm-sans)",
                 fontSize: "0.82rem",
-                color: "rgba(250,248,245,0.45)",
+                color: "rgba(250,248,245,0.62)",
                 marginTop: "1.2rem",
               }}
             >
@@ -581,7 +583,7 @@ export default async function CityPage({ params }) {
               style={{
                 fontFamily: "var(--font-dm-sans)",
                 fontSize: "0.78rem",
-                color: "rgba(250,248,245,0.3)",
+                color: "rgba(250,248,245,0.62)",
                 marginTop: "0.75rem",
               }}
             >

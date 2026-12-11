@@ -69,7 +69,7 @@ function FaqItem({ q, a, learnMoreHref, learnMoreLabel, defaultOpen }) {
             border: "none",
             cursor: "pointer",
             textAlign: "left",
-            color: open ? C.teal : C.navy,
+            color: open ? C.tealText : C.navy,
             transition: "color 220ms ease",
           }}
         >
@@ -121,7 +121,7 @@ function FaqItem({ q, a, learnMoreHref, learnMoreLabel, defaultOpen }) {
                   fontFamily: "var(--font-dm-sans)",
                   fontSize: "0.88rem",
                   fontWeight: 500,
-                  color: C.teal,
+                  color: C.tealText,
                   textDecoration: "none",
                   borderBottom: `1px solid ${C.teal}`,
                   lineHeight: 1,
@@ -165,7 +165,7 @@ export default function Faq() {
               fontWeight: 500,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: C.teal,
+              color: C.tealText,
             }}
           >
             {eyebrow}

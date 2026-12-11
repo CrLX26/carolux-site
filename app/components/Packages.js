@@ -53,7 +53,7 @@ export default function Packages() {
                         top: "-13px",
                         left: "50%",
                         transform: "translateX(-50%)",
-                        background: C.teal,
+                        background: C.tealText,
                         color: "#ffffff",
                         fontFamily: "var(--font-label)",
                         fontSize: "11px",
@@ -89,7 +89,7 @@ export default function Packages() {
                       fontStyle: "italic",
                       fontSize: "clamp(1rem, 1.3vw, 1.15rem)",
                       lineHeight: 1.4,
-                      color: C.teal,
+                      color: C.tealText,
                     }}
                   >
                     {pkg.tagline}
@@ -113,7 +113,7 @@ export default function Packages() {
                   >
                     {pkg.features.map((f) => (
                       <li key={f} style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                        <span style={{ color: C.teal, marginTop: "1px" }}>
+                        <span style={{ color: C.tealText, marginTop: "1px" }}>
                           <CheckIcon />
                         </span>
                         <span

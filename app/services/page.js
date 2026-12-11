@@ -29,6 +29,8 @@ const C = {
   surface: "#fefdfb",
   navy: "#1a2b3c",
   teal: "#4a90a4",
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
   ink: "#2c2c2c",
   inkSoft: "rgba(26,43,60,0.65)",
   border: "rgba(26,43,60,0.1)",
@@ -102,10 +104,10 @@ export default function ServicesHubPage() {
                 fontWeight: 500,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
-                color: C.teal,
+                color: C.tealText,
               }}
             >
-              <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.teal, opacity: 0.8 }} />
+              <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.tealText, opacity: 0.8 }} />
               Services
             </p>
             <h1
@@ -147,7 +149,7 @@ export default function ServicesHubPage() {
                     fontSize: "11px",
                     fontWeight: 600,
                     letterSpacing: "0.14em",
-                    color: C.teal,
+                    color: C.tealText,
                     marginBottom: "10px",
                   }}
                 >
@@ -199,7 +201,7 @@ export default function ServicesHubPage() {
                     fontWeight: 600,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
-                    color: C.teal,
+                    color: C.tealText,
                     textDecoration: "none",
                   }}
                 >
@@ -262,7 +264,7 @@ export default function ServicesHubPage() {
                   padding: "16px 30px",
                   minHeight: "52px",
                   borderRadius: "3px",
-                  background: C.teal,
+                  background: C.tealText,
                   color: "#ffffff",
                   textDecoration: "none",
                 }}
@@ -301,7 +303,7 @@ export default function ServicesHubPage() {
             <p style={{ margin: 0, lineHeight: 2, fontFamily: "var(--font-dm-sans)", fontSize: "0.95rem" }}>
               {CITY_LINKS.map((c, i) => (
                 <span key={c.slug}>
-                  <a href={`/${c.slug}`} style={{ color: C.teal, textDecoration: "none" }}>
+                  <a href={`/${c.slug}`} style={{ color: C.tealText, textDecoration: "none" }}>
                     {c.name}
                   </a>
                   {i < CITY_LINKS.length - 1 ? " · " : ""}
@@ -317,7 +319,7 @@ export default function ServicesHubPage() {
               }}
             >
               Planning a budget first? See the{" "}
-              <a href="/cost-guide" style={{ color: C.teal, textDecoration: "none" }}>
+              <a href="/cost-guide" style={{ color: C.tealText, textDecoration: "none" }}>
                 Charlotte insulation cost guide
               </a>
               .
@@ -331,7 +333,7 @@ export default function ServicesHubPage() {
               }}
             >
               Building new?{" "}
-              <a href="/builders" style={{ color: C.teal, textDecoration: "none" }}>
+              <a href="/builders" style={{ color: C.tealText, textDecoration: "none" }}>
                 Insulation for builders and new construction
               </a>
               .

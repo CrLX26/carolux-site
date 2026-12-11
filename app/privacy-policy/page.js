@@ -25,6 +25,8 @@ const C = {
   cream: "#faf8f5",
   navy: "#1a2b3c",
   teal: "#4a90a4",
+  tealText: "#367488", // teal for text + white-text fills (WCAG AA 4.9:1 on cream)
+  tealOnDark: "#7fb3c3", // teal for small text on navy bands (6.3:1 on #1a2b3c)
   ink: "#2c2c2c",
   inkSoft: "rgba(26,43,60,0.72)",
   border: "#d0cec8",
@@ -73,7 +75,7 @@ function Section({ heading, body = [], list, after = [] }) {
                 color: C.ink,
               }}
             >
-              <span aria-hidden="true" style={{ position: "absolute", left: 0, top: "0.62em", width: "6px", height: "6px", borderRadius: "50%", background: C.teal }} />
+              <span aria-hidden="true" style={{ position: "absolute", left: 0, top: "0.62em", width: "6px", height: "6px", borderRadius: "50%", background: C.tealText }} />
               {item}
             </li>
           ))}
@@ -115,10 +117,10 @@ export default function PrivacyPolicyPage() {
                 fontWeight: 500,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
-                color: C.teal,
+                color: C.tealText,
               }}
             >
-              <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.teal, opacity: 0.8 }} />
+              <span aria-hidden="true" style={{ width: "26px", height: "1.5px", background: C.tealText, opacity: 0.8 }} />
               Legal
             </p>
             <h1
@@ -188,7 +190,7 @@ export default function PrivacyPolicyPage() {
                       fontFamily: "var(--font-cormorant)",
                       fontSize: "1.15rem",
                       lineHeight: 1.5,
-                      color: C.teal,
+                      color: C.tealText,
                     }}
                   >
                     {i + 1}.
@@ -225,7 +227,7 @@ export default function PrivacyPolicyPage() {
                 fontWeight: 600,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: C.teal,
+                color: C.tealText,
                 textDecoration: "none",
               }}
             >

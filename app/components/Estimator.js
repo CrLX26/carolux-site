@@ -113,7 +113,7 @@ export default function Estimator() {
                   fontWeight: 600,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
-                  color: C.teal,
+                  color: C.tealOnDark,
                   marginBottom: "14px",
                 }}>
                   Charlotte, NC
@@ -136,7 +136,7 @@ export default function Estimator() {
                       fontSize: "10px",
                       letterSpacing: "0.02em",
                       lineHeight: 1.5,
-                      color: "rgba(250,248,245,0.38)",
+                      color: "rgba(250,248,245,0.62)",
                     }}>
                       Attic temperatures vary with season and sun exposure · U.S. DOE
                     </p>
@@ -205,7 +205,7 @@ export default function Estimator() {
                       fontSize: "10px",
                       letterSpacing: "0.02em",
                       lineHeight: 1.5,
-                      color: "rgba(250,248,245,0.38)",
+                      color: "rgba(250,248,245,0.62)",
                     }}>
                       {showAttic
                         ? "Attics run 40–60°F hotter than outside in direct summer sun · U.S. DOE"
@@ -232,7 +232,7 @@ export default function Estimator() {
                 fontWeight: 600,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: C.teal,
+                color: C.tealOnDark,
               }}>
                 Charlotte Today
               </span>
@@ -296,7 +296,7 @@ export default function Estimator() {
                 margin: "8px 0 0",
                 fontFamily: "var(--font-dm-sans)",
                 fontSize: "10px",
-                color: "rgba(250,248,245,0.35)",
+                color: "rgba(250,248,245,0.62)",
                 letterSpacing: "0.02em",
               }}>
                 Attics run 40–60°F hotter in summer sun · U.S. DOE
@@ -331,7 +331,7 @@ export default function Estimator() {
                   fontWeight: 600,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: C.teal,
+                  color: C.tealText,
                   marginBottom: "10px",
                 }}
               >
@@ -368,7 +368,6 @@ export default function Estimator() {
                     fontSize: "11px",
                     letterSpacing: "0.03em",
                     color: C.inkSoft,
-                    opacity: 0.8,
                   }}
                 >
                   {item.source}
@@ -486,8 +485,8 @@ export default function Estimator() {
                         padding: "11px 18px",
                         borderRadius: "3px",
                         cursor: "pointer",
-                        border: `1.5px solid ${active ? C.teal : C.border}`,
-                        background: active ? C.teal : C.surface,
+                        border: `1.5px solid ${active ? C.tealText : C.border}`,
+                        background: active ? C.tealText : C.surface,
                         color: active ? "#ffffff" : C.ink,
                         transition: "background 150ms ease, border-color 150ms ease, color 150ms ease",
                       }}
@@ -538,7 +537,7 @@ export default function Estimator() {
                   fontWeight: 600,
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: C.teal,
+                  color: C.tealOnDark,
                 }}
               >
                 {resultLabel}
@@ -681,9 +680,9 @@ export default function Estimator() {
               {lead.status === "error" && (
                 <p style={{ margin: "8px 0 0", fontFamily: "var(--font-dm-sans)", fontSize: "12px", color: C.inkSoft }}>
                   Or reach us directly:{" "}
-                  <a href="tel:+17042282729" style={{ color: C.teal, textDecoration: "none" }}>(704) 228-2729</a>
+                  <a href="tel:+17042282729" style={{ color: C.tealText, textDecoration: "none" }}>(704) 228-2729</a>
                   {" · "}
-                  <a href="mailto:team@caroluxinsulation.com" style={{ color: C.teal, textDecoration: "none" }}>team@caroluxinsulation.com</a>
+                  <a href="mailto:team@caroluxinsulation.com" style={{ color: C.tealText, textDecoration: "none" }}>team@caroluxinsulation.com</a>
                 </p>
               )}
             </form>
