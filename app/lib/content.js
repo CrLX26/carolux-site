@@ -1352,3 +1352,20 @@ export const CELLULOSE_PAGE = {
   ctaBody:
     "We check what is in your attic, tell you whether it can stay, and put a firm price in writing.",
 };
+
+// ─── 404 page (app/not-found.js) ─────────────────────────────────────────────
+// The estimate button goes to the homepage contact form, NOT /estimate: /estimate
+// is the Meta-ad funnel and fires the pixel Lead event, so organic 404 traffic is
+// kept out of it.
+export const NOT_FOUND = {
+  eyebrow: "Page not found",
+  title: "That page isn't here.",
+  body: "The link may be old or mistyped. Here's where most people are headed:",
+  estimateCta: { label: "Book a free in-home estimate", href: "/#contact" },
+  callLabel: "Call (704) 228-2729",
+  links: [
+    { label: "Attic insulation", href: "/services/attic-insulation" },
+    { label: "Crawl space insulation", href: "/services/crawl-space-insulation" },
+    { label: "What insulation costs in Charlotte", href: "/cost-guide" },
+  ],
+};

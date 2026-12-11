@@ -115,6 +115,10 @@ export default function Stats() {
   // / low-memory → plain autoplay-loop (no seeking). Stat reveals stay
   // scroll-driven in BOTH paths, so the section reads the same either way.
   useEffect(() => {
+    // During hydration isTouch is the SERVER snapshot (false) even on a phone; the
+    // real value lands one render later. Skip that stale pass so phones never start
+    // the 6.3 MB desktop scrub download (this effect re-runs once isTouch updates).
+    if (isTouch !== getPointerSnapshot()) return;
     const video = videoRef.current;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
