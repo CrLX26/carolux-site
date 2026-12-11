@@ -444,12 +444,12 @@ export const ESTIMATOR = {
   // WI-002: honest copy. The form notifies the owners (team@); it does NOT send the
   // homeowner an automated email. (Option B = build an outbound homeowner email — still open.)
   emailPrompt:
-    "Want us to follow up? Leave your email and an owner will reach out, usually within 24 hours, to set up your free in-home assessment.",
+    "Want us to follow up? Leave your email and an owner will reach out, usually within a few hours, to set up your free in-home assessment.",
   emailPlaceholder: "you@email.com",
   emailCta: "Send my estimate",
   emailSending: "Sending",
   emailDone: "Got it. We'll be in touch.",
-  emailDoneSub: "An owner will reach out within 24 hours to set up your free assessment, usually by phone or email.",
+  emailDoneSub: "An owner will reach out within a few hours to set up your free assessment, usually by phone or email.",
   emailRetry: "Try again",
   // NC-honest rates [low, high] applied to the TOTAL annual bill (ENERGY STAR CZ3 methodology).
   rates: { under: [0.06, 0.08], unsure: [0.05, 0.07], good: [0.02, 0.04] },

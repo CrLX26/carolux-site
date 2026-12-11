@@ -66,7 +66,7 @@ function autoReplyHtml(name) {
       </div>
       <div style="padding:28px;color:#1a2b3c;font:400 15px/1.7 Arial,sans-serif;">
         <p style="margin:0 0 16px;">${hi}</p>
-        <p style="margin:0 0 16px;">Thanks for reaching out. We've got your request, and an owner (Tony or Juan) will get back to you personally, usually within a few hours and no later than the next business day, to set up your free in-home assessment.</p>
+        <p style="margin:0 0 16px;">Thanks for reaching out. We've got your request, and an owner (Tony or Juan) will get back to you personally, usually within a few hours, to set up your free in-home assessment.</p>
         <p style="margin:0 0 16px;">Want to talk sooner? Call or text us anytime at <a href="tel:+17042282729" style="color:#4a90a4;text-decoration:none;">(704) 228-2729</a>.</p>
         <p style="margin:0 0 20px;color:#6b7a86;font-size:13px;line-height:1.6;">Owner-operated and fully insured, with a 5-year workmanship guarantee on every job. Serving the greater Charlotte and Gastonia area.</p>
         <p style="margin:0;color:#6b7a86;font-size:13px;">— The Carolux Insulation team</p>
