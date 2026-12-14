@@ -26,10 +26,14 @@ const SOCIALS = [
   { key: "instagram", label: "Instagram",               href: COMPANY.instagram },
   { key: "facebook",  label: "Facebook",                href: COMPANY.facebook },
   { key: "nextdoor",  label: "Nextdoor",                href: COMPANY.nextdoor },
+  // Yelp is the one full-colour mark: Yelp's brand rules forbid altering its logo, so it
+  // is the official favicon file as-is, not a currentColor glyph. Icon only, no words,
+  // and never beside a review ask (Yelp bans soliciting reviews).
+  { key: "yelp",      label: COMPANY.yelpLabel,         href: COMPANY.yelp, img: "/images/yelp-favicon.svg" },
 ].filter((s) => s.href);
 
 // Square icon button — cream glyph, tints teal + lifts the border on hover/focus.
-function SocialButton({ icon, label, href }) {
+function SocialButton({ icon, img, label, href }) {
   const [active, setActive] = useState(false);
   return (
     <a
@@ -56,9 +60,14 @@ function SocialButton({ icon, label, href }) {
         transform: active ? "translateY(-1px)" : "none",
       }}
     >
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d={icon} />
-      </svg>
+      {img ? (
+        // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG; next/image adds nothing here
+        <img src={img} alt="" width="22" height="22" loading="lazy" style={{ display: "block" }} />
+      ) : (
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={icon} />
+        </svg>
+      )}
     </a>
   );
 }
@@ -140,7 +149,7 @@ export default function Footer() {
           {/* Social profiles */}
           <div style={{ display: "flex", gap: "10px", marginTop: "clamp(20px, 3vh, 28px)" }}>
             {SOCIALS.map((s) => (
-              <SocialButton key={s.key} icon={ICON[s.key]} label={s.label} href={s.href} />
+              <SocialButton key={s.key} icon={ICON[s.key]} img={s.img} label={s.label} href={s.href} />
             ))}
           </div>
 
