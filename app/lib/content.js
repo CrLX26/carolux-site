@@ -1,5 +1,8 @@
 export const COMPANY = {
   name: "Carolux Insulation LLC",
+  // Header wordmark (owner-approved 2026-12-14, option A: INSULATION stacked under CAROLUX).
+  wordmark: "Carolux",
+  wordmarkSub: "Insulation",
   phone: "(704) 228-2729",
   phoneHref: "tel:7042282729",
   email: "team@caroluxinsulation.com",

@@ -55,21 +55,46 @@ export default function Nav() {
             paddingRight: "clamp(1.25rem, 5vw, 4rem)",
           }}
         >
-          {/* Wordmark */}
+          {/* Wordmark: CAROLUX with INSULATION stacked underneath (owner-approved
+              2026-12-14). Same footprint width as before; fits inside the 68px bar. */}
           <a
             href="/"
+            aria-label={`${COMPANY.wordmark} ${COMPANY.wordmarkSub}, home`}
             style={{
-              fontFamily: "var(--font-cormorant)",
-              fontWeight: 400,
-              fontSize: "25px",
-              letterSpacing: "0.2em",
+              display: "inline-flex",
+              flexDirection: "column",
+              alignItems: "stretch",
               textTransform: "uppercase",
-              color: "#1a1a1a",
               textDecoration: "none",
               flexShrink: 0,
+              lineHeight: 1,
             }}
           >
-            Carolux
+            <span
+              style={{
+                fontFamily: "var(--font-cormorant)",
+                fontWeight: 400,
+                fontSize: "25px",
+                letterSpacing: "0.2em",
+                color: "#1a1a1a",
+              }}
+            >
+              {COMPANY.wordmark}
+            </span>
+            <span
+              style={{
+                fontFamily: "var(--font-label)",
+                fontWeight: 500,
+                fontSize: "9.5px",
+                letterSpacing: "0.56em",
+                marginRight: "-0.56em",
+                marginTop: "5px",
+                textAlign: "center",
+                color: "#367488",
+              }}
+            >
+              {COMPANY.wordmarkSub}
+            </span>
           </a>
 
           {/* Nav links — desktop, centered */}
