@@ -75,6 +75,7 @@ const business = {
     COMPANY.facebook,
     COMPANY.googleBusiness,
     COMPANY.nextdoor,
+    COMPANY.yelp,
   ],
   // WI-074(a): real business hours, owner-confirmed 2026-08-13. These are the hours the
   // BUSINESS is reachable and operating (the line is answered and installs run with advance
