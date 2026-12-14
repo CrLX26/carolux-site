@@ -134,7 +134,7 @@ export async function POST(req) {
     const maybeEmail = clip(body?.email, 200).trim();
     replyTo = EMAIL_RE.test(maybeEmail) ? maybeEmail : undefined;
     leadName = name;
-    subject = `Free estimate request: ${name}`;
+    subject = `${textFlag(body?.smsConsent === true)} · Free estimate request: ${name}`;
 
     // WI-041: TCPA consent record. Capture the boolean (incl. false), the exact versioned text shown,
     // and server-side proof (timestamp, IP, user-agent, source URL). This email IS the record until a
@@ -221,6 +221,12 @@ function funnelSource(raw) {
   return out;
 }
 const sourceText = (src) => Object.entries(src).map(([k, v]) => `${k}: ${v}`).join("\n");
+
+// WI-155: texting status goes FIRST in every lead-email subject so it shows in the
+// phone notification preview. "Do not text" is the loud state. The subject is a
+// convenience flag only; the consent RECORD stays in the body, unchanged.
+const TEXT_FLAG = { yes: "✅ Text OK", no: "📵 DO NOT TEXT (call/email only)", unknown: "Texting: see step-1 email" };
+const textFlag = (c) => (c === true ? TEXT_FLAG.yes : c === false ? TEXT_FLAG.no : TEXT_FLAG.unknown);
 
 // WI-041 consent record for the funnel. Mirrors the contact branch's record
 // field-for-field (same boolean, versioned text, server timestamp, IP, UA,
@@ -316,7 +322,7 @@ async function funnelStep1(body, req, ip) {
   );
 
   try {
-    await sendTeam(`Web lead (step 1 of 2): ${name}`, html);
+    await sendTeam(`${textFlag(consent.smsConsent)} · Web lead (step 1 of 2): ${name}`, html);
   } catch {
     // Step 1 IS the lead. If it didn't reach team@, the visitor has to know.
     return Response.json({ error: "We couldn't send that right now." }, { status: 502 });
@@ -348,6 +354,9 @@ async function funnelStep2(body) {
   const name = clip(body?.name, 120).trim();
   const phone = clip(body?.phone, 40).trim();
   const service = funnelService(body?.service);
+  // Texting status relayed by the browser from step 1 (WI-155). Display only: the
+  // consent RECORD is the step-1 email. Unknown (older session) stays null.
+  const smsConsent = body?.smsConsent === true ? true : body?.smsConsent === false ? false : null;
   const source = funnelSource(body?.source);
   // event_id for Meta's browser Lead event (S8): phase-2 Conversions API sends the
   // same ID from the server so Meta can deduplicate the pair. Only qualified
@@ -363,8 +372,8 @@ async function funnelStep2(body) {
   const REASON_LABEL = { area: "out of area", owner: "not the owner", timing: "just researching" };
   const who = name || "name in the step-1 email";
   const subject = qualified
-    ? `Qualified web lead: ${who} · ${zip}`
-    : `Web lead, not a fit (${REASON_LABEL[reason]}): ${who} · ${zip}`;
+    ? `${textFlag(smsConsent)} · Qualified web lead: ${who} · ${zip}`
+    : `${textFlag(smsConsent)} · Web lead, not a fit (${REASON_LABEL[reason]}): ${who} · ${zip}`;
 
   const html = shell(
     qualified ? "Qualified web lead · step 2 of 2" : "Web lead · not a fit · step 2 of 2",
@@ -375,6 +384,7 @@ async function funnelStep2(body) {
       row("Interested in", SERVICE_LABEL[service]) +
       row("Name", name) +
       row("Phone", phone) +
+      row("Texting", `${textFlag(smsConsent)} (as chosen at step 1; the step-1 email holds the consent record)`) +
       row("Ad", sourceText(source)) +
       row("Submission", submissionId) +
       // Fires only if the pixel is live and the visitor hasn't sent GPC.

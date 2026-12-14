@@ -116,7 +116,7 @@ function StepOne({ service, source, onDone }) {
         company: trap,
       });
       if (!data?.submissionId) return; // honeypot path: the server stays quiet, so do we
-      startFunnel({ submissionId: data.submissionId, name: n, phone: phone.trim(), service, source });
+      startFunnel({ submissionId: data.submissionId, name: n, phone: phone.trim(), service, source, sms: sms === true });
       onDone();
     } catch {
       setError(F.step1.failed);
@@ -239,6 +239,8 @@ function StepTwo({ funnel, arrive, reduce }) {
         phone: funnel.phone,
         service: funnel.service,
         source: funnel.source,
+        // WI-155: relays the step-1 texting choice so the step-2 email subject can flag it.
+        smsConsent: typeof funnel.sms === "boolean" ? funnel.sms : undefined,
         zip: z,
         owns,
         timing,
