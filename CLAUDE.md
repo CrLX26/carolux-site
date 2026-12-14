@@ -6,7 +6,31 @@
 
 ---
 
-## 🟢 CURRENT HANDOFF — 2026-10-01 (latest). Read this first.
+## 🟢 LATEST — 2026-12-14. Read this, then the 2026-10-01 block below.
+
+`main` = **`ab2cbd3`**, live. Shipped since 2026-10-01 (all owner-approved in-session, all checked on prod):
+- **5-YEAR workmanship guarantee sitewide** (Legal-cleared). ⚠️ Every "2-year" line further down this
+  file and in `AGENTS.md` is **STALE**. Prod has 0 "2-year" strings; keep it that way.
+- **WCAG contrast:** text/button teal is `tealText #367488`, teal on navy is `tealOnDark #7fb3c3`, and
+  `#4a90a4` is kept for decorative lines only. `Nav.js` got the color fix only (owner-approved
+  2026-12-10); otherwise Nav stays locked.
+- **Perf:** a Stats.js hydration fix stops phones loading the 6.3MB scrub video (mobile first load 15MB → 2.4MB).
+- **Custom 404:** `app/not-found.js` + `NOT_FOUND` in content.js. Its CTA goes to `/#contact`, NOT
+  `/estimate`, which keeps the pixel Lead clean.
+- **Reply time:** unified to "usually within a few hours" (/builders keeps "next business day").
+- **WI-155:** every lead email subject starts with the texting status (`textFlag` in `app/api/lead/route.js`).
+- **Yelp footer icon:** Yelp's official favicon, byte-identical from the yelp.com/brand kit, linking to
+  `/biz/carolux-gastonia-2`. Icon only. **NEVER add review wording near it** (Yelp bans asking for
+  reviews). The "Find us on Yelp" badge is not in Yelp's public kit; team@ emailed trademarks@yelp.com
+  on 2026-12-14 to request it, and if it arrives, swap it in. Schema `sameAs` does not include Yelp;
+  that is the seo lane's call.
+- **Hours (owner, 2026-12-14):** schema `openingHours` Mon–Sat 7–18 = business/phone hours, CORRECT.
+  Cal.com self-booking is deliberately narrower (Mon–Sat 9–5, 60-min visits). Do not conflate them.
+
+Left alone on purpose: Hero headline CLS ≈0.13 (the hero is protected), and alert-sky.mp4 downloading
+twice (crossfade loop). Do NOT merge `privacy-policy-service-providers` (40f928a).
+
+## 🟢 HANDOFF — 2026-10-01.
 
 **You are the `site-dev` session.** `main` = **`22137dc`**, live in production on Vercel.
 `caroluxinsulation.com` serves this Next.js site; Wix is retired. Every push to `main` is a real
