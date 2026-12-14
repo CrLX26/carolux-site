@@ -99,7 +99,7 @@ export default function Nav() {
 
           {/* Nav links — desktop, centered */}
           <ul
-            className="hidden md:flex"
+            className="hidden lg:flex"
             style={{
               flex: 1,
               justifyContent: "center",
@@ -118,7 +118,7 @@ export default function Nav() {
 
           {/* Phone + CTA — desktop right */}
           <div
-            className="hidden md:flex"
+            className="hidden lg:flex"
             style={{ alignItems: "center", gap: "1.5rem", flexShrink: 0 }}
           >
             <a
@@ -170,7 +170,7 @@ export default function Nav() {
 
           {/* Hamburger — mobile only */}
           <button
-            className="flex md:hidden"
+            className="flex lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -232,7 +232,7 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="md:hidden"
+            className="lg:hidden"
             style={{
               position: "fixed",
               top: "68px",
