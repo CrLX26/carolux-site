@@ -30,8 +30,8 @@ export const COMPANY = {
   // Yelp: footer icon link ONLY (owner-approved 2026-12-14, spec from the seo lane).
   // Official Yelp favicon, unaltered (yelp.com/brand: "Use the Yelp 'favicon' as a
   // footer..."). NEVER pair it with review wording: Yelp bans asking for reviews.
-  yelp: "https://www.yelp.com/biz/carolux-gastonia-2",
-  yelpLabel: "Carolux on Yelp",
+  yelp: "https://www.yelp.com/biz/carolux-insulation-gastonia-3",
+  yelpLabel: "Carolux Insulation on Yelp",
   serviceArea: "Charlotte & Gastonia, NC",
   owners: "Tony Kermis and Juan Gonzalez",
   year: "2026",
