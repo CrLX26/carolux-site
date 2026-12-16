@@ -8,7 +8,7 @@
 
 ## 🟢 LATEST — 2026-12-14. Read this, then the 2026-10-01 block below.
 
-`main` = **`7bcfd0e`** (code) + a docs commit, live. Shipped since 2026-10-01 (all owner-approved in-session, all checked on prod):
+`main` = **`9329d42`** (code) + a docs commit, live. Shipped since 2026-10-01 (all owner-approved in-session, all checked on prod):
 - **5-YEAR workmanship guarantee sitewide** (Legal-cleared). ⚠️ Every "2-year" line further down this
   file and in `AGENTS.md` is **STALE**. Prod has 0 "2-year" strings; keep it that way.
 - **WCAG contrast:** text/button teal is `tealText #367488`, teal on navy is `tealOnDark #7fb3c3`, and
@@ -20,10 +20,10 @@
 - **Reply time:** unified to "usually within a few hours" (/builders keeps "next business day").
 - **WI-155:** every lead email subject starts with the texting status (`textFlag` in `app/api/lead/route.js`).
 - **Yelp footer icon:** Yelp's official favicon, byte-identical from the yelp.com/brand kit, linking to
-  `/biz/carolux-gastonia-2`. Icon only. **NEVER add review wording near it** (Yelp bans asking for
+  `/biz/carolux-insulation-gastonia-3` (Yelp renamed the listing; switched `9329d42`, owner go 2026-12-16). Icon only. **NEVER add review wording near it** (Yelp bans asking for
   reviews). The "Find us on Yelp" badge is not in Yelp's public kit; team@ emailed trademarks@yelp.com
-  on 2026-12-14 to request it, and if it arrives, swap it in. Schema `sameAs` does not include Yelp;
-  that is the seo lane's call.
+  on 2026-12-14 to request it, and if it arrives, swap it in. Schema `sameAs` includes Yelp (same
+  `COMPANY.yelp` source).
 - **Header wordmark + tablet nav (owner-approved 2026-12-14, `5a17d6c` + `7bcfd0e`):** CAROLUX with
   INSULATION stacked under it in small teal Jost (text in `COMPANY.wordmark/wordmarkSub`). Header uses
   the menu-button layout below 1024px (`lg:`) because 768-1023 overflowed; the phone bottom bar is
