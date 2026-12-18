@@ -33,26 +33,75 @@ const esc = (s = "") =>
   );
 const clip = (s = "", n = 2000) => String(s ?? "").slice(0, n);
 
+// Lead emails are read on a phone (owner, 2026-12-17). Each label sits on its
+// own line ABOVE its value, values are 16px, and every value wraps, so nothing
+// can widen the email and make the phone shrink it.
+const WRAP = "word-break:break-word;overflow-wrap:anywhere;";
 function row(label, value) {
   if (!value) return "";
-  return `<tr>
-    <td style="padding:6px 16px 6px 0;color:#6b7a86;font:500 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;vertical-align:top;white-space:nowrap;">${esc(label)}</td>
-    <td style="padding:6px 0;color:#1a2b3c;font:400 15px/1.5 Arial,sans-serif;">${esc(value).replace(/\n/g, "<br>")}</td>
-  </tr>`;
+  return `<div style="padding:10px 0;border-bottom:1px solid #efebe3;">
+    <div style="color:#6b7a86;font:600 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 3px;">${esc(label)}</div>
+    <div style="color:#1a2b3c;font:400 16px/1.5 Arial,sans-serif;${WRAP}">${esc(value).replace(/\n/g, "<br>")}</div>
+  </div>`;
 }
 
-function shell(kicker, rows) {
-  return `<div style="background:#faf8f5;padding:28px;">
+// The consent record (WI-041 / WI-155) goes at the BOTTOM in small type. Its
+// content is unchanged and never trimmed: only the size and the wrapping differ,
+// so a long user-agent string wraps instead of widening the email.
+function proofRow(label, value) {
+  if (!value) return "";
+  return `<div style="padding:6px 0;">
+    <div style="color:#8a96a0;font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 2px;">${esc(label)}</div>
+    <div style="color:#5a6873;font:400 13px/1.5 Arial,sans-serif;${WRAP}">${esc(value).replace(/\n/g, "<br>")}</div>
+  </div>`;
+}
+
+function shell(kicker, rows, proof = "") {
+  const proofBlock = proof
+    ? `<div style="margin:14px 0 0;padding:10px 0 0;border-top:2px solid #e7e3da;">
+        <div style="color:#8a96a0;font:600 11px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2px;">Consent record</div>
+        ${proof}
+      </div>`
+    : "";
+  return `<div style="background:#faf8f5;padding:12px;">
     <div style="max-width:560px;margin:0 auto;background:#fefdfb;border:1px solid #e7e3da;border-radius:6px;overflow:hidden;">
-      <div style="background:#1a2b3c;padding:18px 24px;">
-        <span style="color:#4a90a4;font:600 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;">${esc(kicker)}</span>
+      <div style="background:#1a2b3c;padding:16px 18px;">
+        <span style="color:#7fb3c3;font:600 12px/1.3 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;">${esc(kicker)}</span>
       </div>
-      <table style="width:100%;border-collapse:collapse;padding:8px;margin:8px 0;">
-        <tbody>${rows}</tbody>
-      </table>
+      <div style="padding:6px 18px 16px;">${rows}${proofBlock}</div>
     </div>
   </div>`;
 }
+
+// "Source" line: which form, plus the ad tag in plain words. The raw tag is
+// always shown in brackets, so a name mapping can never hide what came in.
+const META_SOURCES = new Set(["facebook", "fb", "instagram", "ig", "meta", "an", "msg"]);
+function sourceLabel(where, src = {}) {
+  const s = src.utm_source;
+  if (!s) return `${where}, no ad tag`;
+  const lower = s.toLowerCase();
+  const name = META_SOURCES.has(lower) ? "Meta ad" : lower === "yelp" ? "Yelp" : lower === "google" ? "Google" : s;
+  const raw = Object.entries(src).map(([k, v]) => `${k}=${v}`).join(", ");
+  return `${where}, ${name}${src.utm_content ? ` ${src.utm_content}` : ""} (${raw})`;
+}
+
+// Where a homepage-style form was sent from, read off the referer the browser
+// already sends. Its query string also carries any UTM tag the page was opened with.
+function refererInfo(req) {
+  try {
+    const u = new URL(req.headers.get("referer") || "");
+    const src = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const v = clip(u.searchParams.get(k) || "", 120).trim();
+      if (v) src[k] = v;
+    }
+    return { path: u.pathname, src };
+  } catch {
+    return { path: "", src: {} };
+  }
+}
+const pageLabel = (path, form) =>
+  path === "/" ? `Homepage ${form}` : path ? `${form[0].toUpperCase()}${form.slice(1)} on ${path}` : `${form[0].toUpperCase()}${form.slice(1)} (page unknown)`;
 
 // Homeowner auto-reply — an instant, honest confirmation to the LEAD's own inbox so a
 // visitor (especially from paid ads) knows the form worked. Brand-safe copy: owner-operated,
@@ -118,9 +167,11 @@ export async function POST(req) {
     }
     replyTo = email;
     subject = `Estimate request: ${email}`;
+    const ref = refererInfo(req);
     html = shell(
       "New estimate request",
-      row("Email", email) +
+      row("Source", sourceLabel(pageLabel(ref.path, "savings calculator"), ref.src)) +
+        row("Email", email) +
         row("Monthly bill", body?.bill ? `$${clip(body.bill, 20)}/mo` : "") +
         row("Attic now", clip(body?.insulation, 60)) +
         row("Est. savings", clip(body?.estimateRange, 80)),
@@ -148,15 +199,17 @@ export async function POST(req) {
       : "No — not opted in (do not text)";
     const consentProof = `${new Date().toISOString()} · IP ${ip} · ${sourceUrl || "no-referer"} · ${ua || "no-ua"}`;
 
+    const ref = refererInfo(req);
     html = shell(
       "New estimate request",
-      row("Name", name) +
+      row("Source", sourceLabel(pageLabel(ref.path, "form"), ref.src)) +
+        row("Name", name) +
         row("Phone", phone) +
         row("Address", clip(body?.address, 200)) +
         row("Details", clip(body?.message, 4000)) +
-        row("SMS consent", consentLine) +
-        (smsConsent ? row("Consent text", clip(body?.consentText, 1000)) : "") +
-        row("Consent proof", consentProof),
+        row("SMS consent", consentLine),
+      (smsConsent ? proofRow("Consent text", clip(body?.consentText, 1000)) : "") +
+        proofRow("Consent proof", consentProof),
     );
   }
 
@@ -220,7 +273,6 @@ function funnelSource(raw) {
   }
   return out;
 }
-const sourceText = (src) => Object.entries(src).map(([k, v]) => `${k}: ${v}`).join("\n");
 
 // WI-155: texting status goes FIRST in every lead-email subject so it shows in the
 // phone notification preview. "Do not text" is the loud state. The subject is a
@@ -243,10 +295,10 @@ function consentRows(body, req, ip) {
   const consentProof = `${new Date().toISOString()} · IP ${ip} · ${sourceUrl || "no-referer"} · ${ua || "no-ua"}`;
   return {
     smsConsent,
-    rows:
-      row("SMS consent", consentLine) +
-      (smsConsent ? row("Consent text", clip(body?.consentText, 1000)) : "") +
-      row("Consent proof", consentProof),
+    rows: row("SMS consent", consentLine),
+    proof:
+      (smsConsent ? proofRow("Consent text", clip(body?.consentText, 1000)) : "") +
+      proofRow("Consent proof", consentProof),
   };
 }
 
@@ -312,13 +364,14 @@ async function funnelStep1(body, req, ip) {
 
   const html = shell(
     "New web lead · step 1 of 2",
-    row("Name", name) +
+    row("Source", sourceLabel("Estimate page", source)) +
+      row("Name", name) +
       row("Phone", phone) +
       row("Interested in", SERVICE_LABEL[service]) +
-      row("Ad", sourceText(source)) +
       consent.rows +
       row("Next", "If they finish step 2, a second email follows with their ZIP, whether they own the home, their timing, and the IN/OUT verdict.") +
       row("Submission", submissionId),
+    consent.proof,
   );
 
   try {
@@ -377,7 +430,8 @@ async function funnelStep2(body) {
 
   const html = shell(
     qualified ? "Qualified web lead · step 2 of 2" : "Web lead · not a fit · step 2 of 2",
-    row("Verdict", qualified ? "IN. Shown the booking calendar." : VERDICT[reason]) +
+    row("Source", sourceLabel("Estimate page", source)) +
+      row("Verdict", qualified ? "IN. Shown the booking calendar." : VERDICT[reason]) +
       row("ZIP", zip) +
       row("Owns the home", OWNS_LABEL[owns]) +
       row("Timing", TIMING_LABEL[timing]) +
@@ -385,7 +439,6 @@ async function funnelStep2(body) {
       row("Name", name) +
       row("Phone", phone) +
       row("Texting", `${textFlag(smsConsent)} (as chosen at step 1; the step-1 email holds the consent record)`) +
-      row("Ad", sourceText(source)) +
       row("Submission", submissionId) +
       // Fires only if the pixel is live and the visitor hasn't sent GPC.
       row("Meta event ID", eventId || ""),
