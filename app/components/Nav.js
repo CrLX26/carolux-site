@@ -140,7 +140,7 @@ export default function Nav() {
             </a>
 
             <a
-              href="#contact"
+              href="/estimate"
               style={{
                 fontFamily: "var(--font-dm-sans)",
                 fontSize: "15px",
@@ -298,7 +298,7 @@ export default function Nav() {
                 </a>
 
                 <a
-                  href="#contact"
+                  href="/estimate"
                   onClick={() => setOpen(false)}
                   style={{
                     fontFamily: "var(--font-dm-sans)",
@@ -358,7 +358,7 @@ export default function Nav() {
           Call Us
         </a>
         <a
-          href="#contact"
+          href="/estimate"
           style={{
             flex: 1,
             display: "flex",

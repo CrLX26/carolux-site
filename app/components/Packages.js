@@ -132,7 +132,7 @@ export default function Packages() {
 
                   <div style={{ marginTop: "clamp(28px, 4vh, 40px)" }}>
                     <Cta
-                      href="#contact"
+                      href="/estimate"
                       variant={featured ? "solid" : "outline"}
                       style={{ width: "100%" }}
                     >

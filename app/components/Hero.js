@@ -1383,7 +1383,7 @@ export default function Hero() {
             }}
           >
             <a
-              href="#contact"
+              href="/estimate"
               className="transition-all hover:opacity-80 hover:scale-[1.015]"
               style={{
                 display:        "inline-flex",

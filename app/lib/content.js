@@ -1369,7 +1369,7 @@ export const NOT_FOUND = {
   eyebrow: "Page not found",
   title: "That page isn't here.",
   body: "The link may be old or mistyped. Here's where most people are headed:",
-  estimateCta: { label: "Book a free in-home estimate", href: "/#contact" },
+  estimateCta: { label: "Book a free in-home estimate", href: "/estimate" },
   callLabel: "Call (704) 228-2729",
   links: [
     { label: "Attic insulation", href: "/services/attic-insulation" },

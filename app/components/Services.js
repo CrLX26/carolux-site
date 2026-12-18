@@ -86,7 +86,7 @@ export default function Services() {
                 </p>
 
                 <div style={{ marginTop: "auto", paddingTop: "clamp(28px, 4vh, 40px)" }}>
-                  <Cta href="#contact" variant="outline">
+                  <Cta href="/estimate" variant="outline">
                     {service.cta}
                   </Cta>
                   {service.learnMore && (
