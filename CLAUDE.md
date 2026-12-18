@@ -8,7 +8,8 @@
 
 ## 🟢 LATEST — 2026-12-14. Read this, then the 2026-10-01 block below.
 
-`main` = **`fc5e3a1`** (code) + a docs commit, live. Shipped since 2026-10-01 (all owner-approved in-session, all checked on prod):
+`main` = **`321c073`** (code) + a docs commit, live. Shipped since 2026-10-01 (all owner-approved in-session, all checked on prod):
+- **Homepage estimate buttons open /estimate** (`321c073`, owner go 2026-12-18): hero, nav x3, services, packages, 404 CTA. `CarryUtm` copies utm_* from the landing URL onto /estimate links on click. "Contact" links + the #contact form still use the old email-only path.
 - **Lead emails phone-readable** (`fc5e3a1`, owner go 2026-12-18): labels stacked over values, 16px values, no sideways scroll; plain-words **Source** line first (form + ad tag, raw utm in brackets); consent record moved to the bottom in small wrapping text, content byte-unchanged. Subjects and webhook payload unchanged.
 - **5-YEAR workmanship guarantee sitewide** (Legal-cleared). ⚠️ Every "2-year" line further down this
   file and in `AGENTS.md` is **STALE**. Prod has 0 "2-year" strings; keep it that way.
