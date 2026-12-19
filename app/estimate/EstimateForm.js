@@ -212,9 +212,13 @@ function StepTwo({ funnel, arrive, reduce }) {
   const [zipIn, setZip] = useState(null);
   const [ownsIn, setOwns] = useState(null);
   const [timingIn, setTiming] = useState(null);
+  const [serviceIn, setService] = useState(null);
+  // Ask attic/crawl only when the link that brought them here did not say.
+  const askService = funnel?.service !== "attic" && funnel?.service !== "crawl";
   const zip = zipIn ?? saved.zip ?? "";
   const owns = ownsIn ?? saved.owns ?? "";
   const timing = timingIn ?? saved.timing ?? "";
+  const service = askService ? (serviceIn ?? saved.service ?? "") : funnel.service;
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -225,7 +229,7 @@ function StepTwo({ funnel, arrive, reduce }) {
     if (busy) return;
     const z = zip5(zip);
     setZipError(z ? "" : F.step2.zipError);
-    if (!z || !owns || !timing) {
+    if (!z || !owns || !timing || !service) {
       setError(z ? F.step2.missing : "");
       return;
     }
@@ -237,7 +241,7 @@ function StepTwo({ funnel, arrive, reduce }) {
         submissionId: funnel.submissionId,
         name: funnel.name,
         phone: funnel.phone,
-        service: funnel.service,
+        service,
         source: funnel.source,
         // WI-155: relays the step-1 texting choice so the step-2 email subject can flag it.
         smsConsent: typeof funnel.sms === "boolean" ? funnel.sms : undefined,
@@ -246,7 +250,7 @@ function StepTwo({ funnel, arrive, reduce }) {
         timing,
       });
       updateFunnel({
-        answers: { zip: z, owns, timing },
+        answers: { zip: z, owns, timing, ...(askService ? { service } : {}) },
         result: { qualified: data.qualified === true, reason: data.reason ?? null, eventId: data.eventId ?? null },
       });
       router.push(data.qualified === true ? "/estimate/book" : "/estimate/not-a-fit");
@@ -264,6 +268,10 @@ function StepTwo({ funnel, arrive, reduce }) {
         {F.step2.title}
       </h2>
       <p className="ef-sub" style={{ marginTop: 8, fontSize: 15.5 }}>{F.step2.sub}</p>
+
+      {askService && (
+        <Choices legend={F.step2.serviceLegend} name="service" options={F.step2.service} value={service} onChange={setService} disabled={busy} />
+      )}
 
       <div className="ef-field" style={{ marginTop: 22 }}>
         <label className="ef-label" htmlFor="ef-zip">{F.step2.zipLabel}</label>

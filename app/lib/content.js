@@ -598,8 +598,16 @@ export const ESTIMATE_FUNNEL = {
   },
   step2: {
     label: "Step 2 of 2",
-    title: "Three quick questions",
+    title: "A few quick questions",
     sub: "So we can tell you right away whether we can help.",
+    // Only shown when the link did not already say attic or crawl (/estimate?service=...).
+    // Values feed the webhook `service` field: attic | crawl | unsure (NorthKeep, 2026-12-19).
+    serviceLegend: "What do you need insulated?",
+    service: [
+      { value: "attic", label: "Attic" },
+      { value: "crawl", label: "Crawl space" },
+      { value: "unsure", label: "Not sure yet" },
+    ],
     zipLabel: "ZIP code of the home",
     zipHint: "So we know we can get to you.",
     zipError: "Please enter the 5-digit ZIP code.",
@@ -614,7 +622,7 @@ export const ESTIMATE_FUNNEL = {
       { value: "1to3months", label: "In 1 to 3 months" },
       { value: "researching", label: "Just researching for now" },
     ],
-    missing: "Please answer all three.",
+    missing: "Please answer every question.",
     restart: (name) => `Not ${name}? Start over`,
     // Neutral on purpose: out-of-area visitors press it too, so it must not promise a calendar.
     submit: "Continue",

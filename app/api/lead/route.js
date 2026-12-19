@@ -252,7 +252,7 @@ export async function POST(req) {
 // can only fire Meta's Lead event for a lead this server called qualified.
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SERVICE_LABEL = { attic: "Attic insulation", crawl: "Crawl space" };
+const SERVICE_LABEL = { attic: "Attic insulation", crawl: "Crawl space", unsure: "Not sure yet" };
 const OWNS_LABEL = { yes: "Yes", no: "No" };
 const TIMING_LABEL = {
   "30days": "Within 30 days",
@@ -261,7 +261,7 @@ const TIMING_LABEL = {
 };
 const SOURCE_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
-const funnelService = (s) => (s === "attic" || s === "crawl" ? s : "");
+const funnelService = (s) => (s === "attic" || s === "crawl" || s === "unsure" ? s : "");
 
 // Only the known UTM keys survive, each clipped. Ads tag the URL; we never read
 // anything else off it.
