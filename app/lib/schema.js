@@ -24,7 +24,10 @@ const areaServed = SERVICE_AREA.cities.map((city) => ({
 const business = {
   "@type": "LocalBusiness",
   "@id": `${BASE_URL}/#business`,
-  name: COMPANY.name,
+  // Public name matches the citation canon (GBP, Yelp, Bing): "Carolux Insulation". The
+  // registered entity stays in legalName. SEO lane handoff 2026-12-24, item 3.
+  name: "Carolux Insulation",
+  legalName: COMPANY.name,
   description:
     "Owner-operated insulation company serving Charlotte, Gastonia, and the surrounding North Carolina Piedmont. Blown-in attic insulation, fiberglass batt, crawl space insulation and vapor barriers, plus air sealing on every full install. Fully insured; 5-year workmanship guarantee.",
   url: BASE_URL,
@@ -142,15 +145,19 @@ const faqPage = {
   })),
 };
 
-// Single JSON-LD graph injected once in layout.js.
+// Sitewide JSON-LD graph, injected once in layout.js on EVERY page: the business entity
+// and its services only. Page-specific nodes live with their page.
 export const schemaGraph = {
   "@context": "https://schema.org",
-  "@graph": [
-    business,
-    ...serviceSchemas,
-    howToSchema,
-    ...(FAQ_SECTION_LIVE ? [faqPage] : []),
-  ],
+  "@graph": [business, ...serviceSchemas],
+};
+
+// Homepage-only graph (app/page.js). The HowTo and FAQPage mirror sections only the
+// homepage renders; in the sitewide graph they put a second, non-visible FAQPage on every
+// city and service page (SEO lane handoff 2026-12-24, item 2).
+export const homeSchemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [howToSchema, ...(FAQ_SECTION_LIVE ? [faqPage] : [])],
 };
 
 // Kept for back-compat / standalone use.

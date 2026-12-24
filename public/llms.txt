@@ -1,8 +1,18 @@
-# Carolux Insulation LLC
+# Carolux Insulation
 
 > Owner-operated residential insulation contractor serving Charlotte, Gastonia, and the surrounding North Carolina Piedmont. Blown-in attic insulation, fiberglass batt, crawl space vapor barriers, and air sealing.
 
 Carolux is run by its two owners, Tony Kermis, a former North Carolina home inspector, and Juan Gonzalez, who runs scheduling and customer care. An owner, or a directly supervised team member, is on every job. Air sealing is included on every full insulation install at no extra charge. The company is fully insured and backs its work with a 5-year workmanship guarantee. The in-home estimate is free, with a written quote the same day as the visit.
+
+## Facts
+
+- Legal name: Carolux Insulation LLC, a North Carolina limited liability company, registered in Gastonia, NC.
+- Owners: Tony Kermis (a former North Carolina home inspector) and Juan Gonzalez.
+- Staffing: an owner, or a directly supervised team member, on every job.
+- Insurance: fully insured.
+- Guarantee: 5-year workmanship guarantee.
+- Area: North Carolina only.
+- Not offered: spray foam insulation; crawl space encapsulation.
 
 ## Services
 
@@ -12,7 +22,7 @@ Carolux is run by its two owners, Tony Kermis, a former North Carolina home insp
 
 ## Service Area
 
-Charlotte, Huntersville, Pineville, Matthews, Mint Hill, Concord, Harrisburg, Belmont, Cramerton, Gastonia, Lowell, Mount Holly, and Stanley, NC — plus the surrounding Piedmont. Carolux is a service-area business that travels to the customer; there is no public storefront.
+Charlotte, Huntersville, Pineville, Matthews, Mint Hill, Concord, Harrisburg, Belmont, Cramerton, Gastonia, Lowell, Mount Holly, Stanley, Mooresville, Cornelius, Davidson, Monroe, Stallings, Indian Trail, and Waxhaw, NC — plus the surrounding Piedmont. Carolux is a service-area business that travels to the customer; there is no public storefront.
 
 ## Contact
 
@@ -40,7 +50,7 @@ Dedicated pages for each service, with process, cost factors, and FAQs:
 
 ## For Builders
 
-- [New Construction Insulation for Builders](https://caroluxinsulation.com/builders): insulation for new single-family construction in Gaston and Mecklenburg County. Written scope within two business days of receiving plans. Fiberglass batt and blown-in, mineral wool, rigid board at rim and band joists, Americover vapor barrier, air sealing. Assemblies and the R-value ranges commonly installed: attic and ceiling R-30 to R-60, 2x4 exterior wall R-13 to R-15, 2x6 exterior wall R-19 to R-21, floor over crawl space R-19 to R-30. Installed to the RESNET Grade I standard and photographed before drywall; a HERS rater assigns the grade. Carolux does not install spray foam, multifamily, or commercial work.
+- [New Construction Insulation for Builders](https://caroluxinsulation.com/builders): insulation subcontractor for new construction, renovation and tenant work. Written scope and a number back by the next business day. Fiberglass batt and blown-in, cellulose, mineral wool, rigid board at rim and band joists, Americover vapor barrier, air sealing. Assemblies and the R-value ranges commonly installed: attic and ceiling R-30 to R-60, 2x4 exterior wall R-13 to R-15, 2x6 exterior wall R-19 to R-21, floor over crawl space R-19 to R-30. Installed to the RESNET Grade I standard and photographed before drywall; a HERS rater assigns the grade. Carolux does not install spray foam.
 - [Builder Capability Statement (PDF)](https://caroluxinsulation.com/carolux-capability-statement.pdf): one-page line card with scope, materials, assemblies and R-value ranges, documentation, insurance and paperwork, and service area.
 
 ## Booking

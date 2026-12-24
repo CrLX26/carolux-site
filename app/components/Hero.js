@@ -717,7 +717,7 @@ export default function Hero() {
           >
             <Image
               src="/images/house-normal6.webp"
-              alt=""
+              alt={HERO.houseAlt}
               fill
               priority={true}
               quality={65}
@@ -802,7 +802,7 @@ export default function Hero() {
               >
                 <Image
                   src="/images/house-thermal4.webp"
-                  alt=""
+                  alt={HERO.thermalAlt}
                   fill
                   loading="lazy"
                   quality={65}

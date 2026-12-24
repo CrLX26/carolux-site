@@ -51,6 +51,10 @@ export const HERO = {
   subheading:
     "An owner, or a directly supervised team member, on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through.",
   primaryCta: "Book Your Free In-Home Estimate",
+  // Hero image alt text (SEO lane handoff 2026-12-24, item 9). Illustrative house, not a
+  // Carolux job, so no town is named.
+  houseAlt: "Two-story home with a front porch on a wooded lot",
+  thermalAlt: "Thermal camera view of the same home, with heat showing through the roof and windows",
   secondaryCta: "Call (704) 228-2729",
   secondaryPre:  "Your attic could be",
   secondaryMain: "Quietly Costing You",
@@ -721,6 +725,15 @@ export const SERVICE_AREA = {
     // digit impressions each (GSC, 3 months), so a 14th would be effort against a query
     // shape nobody searches.
     "Mooresville",
+    // Added 2026-12-24 (SEO lane handoff, item 1): the six remaining towns on the owner-approved
+    // Business Profile list (live 2026-12-10). Every ZIP is already in serviceZips.js, so the
+    // /estimate verdict agrees. No city pages yet.
+    "Cornelius",
+    "Davidson",
+    "Monroe",
+    "Stallings",
+    "Indian Trail",
+    "Waxhaw",
   ],
 };
 

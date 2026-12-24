@@ -14,6 +14,7 @@ import ServiceArea from "./components/ServiceArea";
 import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { homeSchemaGraph } from "./lib/schema";
 import CarryUtm from "./components/CarryUtm";
 
 export default function Home() {
@@ -39,6 +40,10 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchemaGraph) }}
+      />
     </>
   );
 }
