@@ -21,6 +21,24 @@ const SPOTLIGHT_RAMP   = 300; // px — distance from any edge where shrinking b
 
 const GRAIN_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E")`;
 
+// Calls start() on the visitor's first scroll / touch / click / key press.
+// Returns a cancel fn. Keeps the 1.2MB sky video off the first screen: the sky
+// only appears after scrolling, and a video that loads before the first
+// interaction gets picked by Chrome as the page's Largest Contentful Paint.
+function whenVideoMayLoad(start) {
+  let done = false;
+  const EVENTS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"];
+  const go = () => {
+    if (done) return;
+    done = true;
+    cleanup();
+    start();
+  };
+  const cleanup = () => EVENTS.forEach((e) => window.removeEventListener(e, go));
+  EVENTS.forEach((e) => window.addEventListener(e, go, { passive: true }));
+  return () => { done = true; cleanup(); };
+}
+
 export default function Hero() {
   const heroRef        = useRef(null); // outer scroll tunnel
   const stickyRef      = useRef(null); // inner sticky panel (mouse-coord anchor)
@@ -43,7 +61,7 @@ export default function Hero() {
     () => window.matchMedia("(max-width: 767px)").matches,
     () => false,
   );
-  const [navHeight,      setNavHeight]      = useState(0);
+  const [navHeight,      setNavHeight]      = useState(68); // Nav bar is a fixed 68px; re-measured below
   // MotionValue holding the alarm card's starting offset (computed after mount).
   // Using useMotionValue + .set() instead of state so that the multi-input
   // useTransform below re-evaluates reactively when the measurement changes.
@@ -362,8 +380,17 @@ export default function Hero() {
     [a, b].forEach((v) => { v.muted = true; v.playsInline = true; });
     a.style.opacity = "1";
     b.style.opacity = "0";
-    a.currentTime = 0;
-    a.play().catch(() => {});
+    // preload="none" in the markup: the sky only shows after some scrolling, so
+    // it must not compete with the first screen. Start buffering + playing on
+    // the first scroll / touch / click / key press (see whenVideoMayLoad).
+    const stopWaiting = whenVideoMayLoad(() => {
+      a.preload = "auto";
+      a.currentTime = 0;
+      a.play().catch(() => {});
+      // Copy B is only needed at the first loop seam (~4s in). Buffer it once A
+      // can play through, so the two downloads don't split the bandwidth.
+      a.addEventListener("canplaythrough", () => { b.preload = "auto"; }, { once: true });
+    });
 
     const onTime = () => {
       if (crossing || !active.duration) return;
@@ -387,6 +414,7 @@ export default function Hero() {
       v.addEventListener("ended", onEnded);
     });
     return () => {
+      stopWaiting();
       [a, b].forEach((v) => {
         v.removeEventListener("timeupdate", onTime);
         v.removeEventListener("ended", onEnded);
@@ -409,8 +437,17 @@ export default function Hero() {
     [a, b].forEach((v) => { v.muted = true; v.playsInline = true; });
     a.style.opacity = "1";
     b.style.opacity = "0";
-    a.currentTime = 0;
-    a.play().catch(() => {});
+    // preload="none" in the markup: the sky only shows after some scrolling, so
+    // it must not compete with the first screen. Start buffering + playing on
+    // the first scroll / touch / click / key press (see whenVideoMayLoad).
+    const stopWaiting = whenVideoMayLoad(() => {
+      a.preload = "auto";
+      a.currentTime = 0;
+      a.play().catch(() => {});
+      // Copy B is only needed at the first loop seam (~4s in). Buffer it once A
+      // can play through, so the two downloads don't split the bandwidth.
+      a.addEventListener("canplaythrough", () => { b.preload = "auto"; }, { once: true });
+    });
     const onTime = () => {
       if (crossing || !active.duration) return;
       if (active.duration - active.currentTime <= FADE) {
@@ -433,6 +470,7 @@ export default function Hero() {
       v.addEventListener("ended", onEnded);
     });
     return () => {
+      stopWaiting();
       [a, b].forEach((v) => {
         v.removeEventListener("timeupdate", onTime);
         v.removeEventListener("ended", onEnded);
@@ -569,44 +607,19 @@ export default function Hero() {
   //    so it borders glyphs without thinning even thin body strokes.
   const MGLOW = "0 0 1px rgba(8,6,4,1), 0 0 2px rgba(8,6,4,1), 0 0 4px rgba(8,6,4,0.95), 0 0 8px rgba(8,6,4,0.88), 0 1px 10px rgba(8,6,4,0.8), 0 0 22px rgba(8,6,4,0.65), 0 0 44px rgba(8,6,4,0.48), 0 0 70px rgba(8,6,4,0.34)";
   const MSTROKE = "0.6px rgba(8,6,4,0.92)";
-  const T = isMobile
-    ? {
-        eyebrow:          "#ffd9a0",
-        line:             "#ffd9a0",
-        head1:            "#faf8f5",
-        head2:            "#faf8f5",
-        subtext:          "#fff4ea",
-        secondary:        "#fff4ea",
-        badge:            "#ffd9a0",
-        alarmLabel:       "#ffd9a0",
-        alarmMain:        "#faf8f5",
-        headShadow:       MGLOW,
-        copyShadow:       MGLOW,
-        subShadow:        MGLOW,
-        subStroke:        MSTROKE,
-        alarmLabelShadow: MGLOW,
-        alarmMainShadow:  MGLOW,
-        alarmStroke:      MSTROKE,
-      }
-    : {
-        eyebrow:          "#ff6644",
-        line:             "#ff4400",
-        head1:            "#ff4400",
-        head2:            "#ff8800",
-        subtext:          "#ffd9a8",
-        secondary:        "#ffe0b8",
-        badge:            "#ff8833",
-        alarmLabel:       "#cc7733",
-        alarmMain:        "#ff4400",
-        headShadow:       undefined,
-        copyShadow:       undefined,
-        subShadow:        undefined,
-        subStroke:        undefined,
-        // Desktop alert keeps its original dark glow, byte-identical, no stroke.
-        alarmLabelShadow: "0 0 20px rgba(13,13,13,0.7), 0 0 50px rgba(13,13,13,0.4)",
-        alarmMainShadow:  "0 0 32px rgba(13,13,13,0.8), 0 0 80px rgba(13,13,13,0.5)",
-        alarmStroke:      undefined,
-      };
+  // Values live in globals.css (.hero-root, phone overrides in a max-width:767px
+  // media query) so the server HTML already carries the right colours on phones.
+  // MGLOW / MSTROKE above are the reference; the live copies are in globals.css.
+  const T = {
+    eyebrow: "var(--ht-eyebrow)", line: "var(--ht-line)", head1: "var(--ht-head1)", head2: "var(--ht-head2)",
+    subtext: "var(--ht-subtext)", secondary: "var(--ht-secondary)", badge: "var(--ht-badge)",
+    alarmLabel: "var(--ht-alarm-label)", alarmMain: "var(--ht-alarm-main)",
+    headShadow: "var(--ht-head-shadow)", copyShadow: "var(--ht-copy-shadow)", subShadow: "var(--ht-sub-shadow)",
+    subStroke: "var(--ht-sub-stroke)",
+    alarmLabelShadow: "var(--ht-alarm-label-shadow)", alarmMainShadow: "var(--ht-alarm-main-shadow)",
+    alarmStroke: "var(--ht-alarm-stroke)",
+  };
+  void MGLOW; void MSTROKE;
 
   // ── Fluid hero type + vertical rhythm ──────────────────────────────────────
   // Desktop: bound font sizes by BOTH width and height — min(Xvw, Yvh) — so the
@@ -616,26 +629,17 @@ export default function Hero() {
   // (100svh − nav) without clipping or hiding under the header. Mobile keeps its
   // existing, already-tuned values. Used by BOTH the base copy and the thermal
   // replica so they stay perfectly overlaid.
-  const FS = isMobile
-    ? { eyebrow: "12px", head: "min(clamp(3rem, 7vw, 7.5rem), 11.6vw)", sub: "clamp(1rem, 1.3vw, 1.125rem)", cta: "13px", ctaAlt: "14px", badgeNum: "14px", badge: "13px" }
-    : {
-        eyebrow: "clamp(11px, min(0.95vw, 1.5vh), 15px)",
-        head:    "clamp(2.5rem, min(6.1vw, 9.2vh), 10rem)",
-        sub:     "clamp(0.95rem, min(1.3vw, 2.1vh), 1.6rem)",
-        cta:     "clamp(12px, min(0.95vw, 1.6vh), 16px)",
-        ctaAlt:  "clamp(12px, min(1vw, 1.7vh), 16px)",
-        badgeNum:"clamp(12px, min(1vw, 1.7vh), 16px)",
-        badge:   "clamp(12px, min(0.95vw, 1.6vh), 15px)",
-      };
-  const MB = isMobile
-    ? { eyebrow: "2.5rem", head: "2.25rem", sub: "2.75rem", cta: "3rem" }
-    : { eyebrow: "clamp(0.9rem, 2.6vh, 2.5rem)", head: "clamp(0.9rem, 2.4vh, 2.25rem)", sub: "clamp(1rem, 2.8vh, 2.75rem)", cta: "clamp(1rem, 3vh, 3rem)" };
+  // Values live in globals.css (.hero-root): phone values in a max-width:767px
+  // media query, so first paint on a phone already has the phone sizes.
+  const FS = { eyebrow: "var(--h-fs-eyebrow)", head: "var(--h-fs-head)", sub: "var(--h-fs-sub)", cta: "var(--h-fs-cta)", ctaAlt: "var(--h-fs-ctaalt)", badgeNum: "var(--h-fs-badgenum)", badge: "var(--h-fs-badge)" };
+  const MB = { eyebrow: "var(--h-mb-eyebrow)", head: "var(--h-mb-head)", sub: "var(--h-mb-sub)", cta: "var(--h-mb-cta)" };
 
   return (
     // Outer scroll tunnel — 167vh gives 67vh of actual scroll travel
     <div
       id="home"
       ref={heroRef}
+      className="hero-root"
       style={{
         // Desktop: tall scroll tunnel the sticky panel pins inside.
         // Mobile: a tunnel (350svh ≈ 2.5 screens of pin) that sequences the whole
@@ -646,7 +650,7 @@ export default function Hero() {
         // sky fade-in → word-by-word drop → brief hold → dissolve into Stats — has
         // room to breathe. Hero visuals are driven by scrollYProgress FRACTIONS, so
         // the hero sequence is identical; it just spans a little more scroll travel.
-        minHeight: isMobile ? "350svh" : "calc(480vh - 300px)",
+        // minHeight: .hero-root in globals.css (350svh phone / calc(480vh - 300px) desktop)
         position: "relative",
       }}
     >
@@ -656,6 +660,7 @@ export default function Hero() {
           Stats reveals from underneath as Hero lifts away. */}
       <motion.div
         ref={stickyRef}
+        className="hero-panel"
         style={{
           // Sticky panel pins inside the outer tunnel.
           position:       "sticky",
@@ -671,10 +676,7 @@ export default function Hero() {
           minHeight:      undefined,
           overflow:       "clip",
           display:        "flex",
-          flexDirection:  isMobile ? "column" : "row",
-          justifyContent: isMobile ? "flex-start" : undefined,
-          alignItems:     isMobile ? "stretch" : "center",
-          paddingBottom:  isMobile ? "80px" : undefined,
+          // flex direction / alignment / bottom-bar padding: .hero-panel (globals.css)
           background:     "#faf8f5",
           zIndex:         2,
           opacity:        isMobile ? 1 : heroPanelOpacity,
@@ -719,7 +721,10 @@ export default function Hero() {
               src="/images/house-normal6.webp"
               alt={HERO.houseAlt}
               fill
-              priority={true}
+              // Next 16 deprecates `priority`; it was producing a preload link at
+              // Low fetch priority. eager + high gets the LCP photo first in line.
+              loading="eager"
+              fetchPriority="high"
               quality={65}
               sizes="100vw"
               // Mobile centers the house (it sits on the right of the photo) on the
@@ -756,7 +761,7 @@ export default function Hero() {
         >
           <div
             ref={isMobile ? undefined : thermalRevealRef}
-            className={isMobile ? "thermal-crossfade" : undefined}
+            className="hero-thermal"
             style={{
               position:         "absolute",
               inset:            0,
@@ -816,16 +821,14 @@ export default function Hero() {
             {/* Thermal content — replica of hero text in thermal colours.
                 Exits in exact sync with base hero content. */}
             <motion.div
+              className="hero-panel"
               style={{
                 position:  "absolute",
                 inset:     0,
                 display:   "flex",
                 // Mirror the base content's layout exactly so normal + thermal
                 // text overlay perfectly (top-safe centering, reserved bottom bar).
-                flexDirection:  isMobile ? "column" : "row",
-                justifyContent: isMobile ? "flex-start" : undefined,
-                alignItems:     isMobile ? "stretch" : "center",
-                paddingBottom:  isMobile ? "80px" : undefined,
+                // layout: .hero-panel (globals.css), same as the base content
                 y:         isMobile ? mobileContentY : heroContentY,
                 opacity:   isMobile ? mobileContentOpacity : undefined,
                 // Promote to its own GPU layer so the heavy thermal text-shadows
@@ -838,13 +841,11 @@ export default function Hero() {
               }}
             >
               <div
-                className="w-full md:w-[min(56%,980px)]"
+                className="hero-copy w-full md:w-[min(56%,980px)]"
                 style={{
                   position:     "relative",
                   paddingLeft:  "clamp(1.5rem, 8vw, 7rem)",
                   paddingRight: "clamp(1.5rem, 3vw, 3rem)",
-                  marginTop:    isMobile ? "clamp(10px, 2.2vh, 22px)" : undefined,
-                  marginBottom: isMobile ? "auto" : undefined,
                 }}
               >
                 {/* Eyebrow */}
@@ -867,7 +868,7 @@ export default function Hero() {
                       color:         T.eyebrow,
                       textShadow:    T.copyShadow,
                       WebkitTextStroke: T.subStroke,
-                      paintOrder:    T.subStroke ? "stroke fill" : undefined,
+                      paintOrder:    "stroke fill",
                       margin:        0,
                     }}
                   >
@@ -891,7 +892,7 @@ export default function Hero() {
                           color:         i === 1 ? T.head2 : T.head1,
                           textShadow:    T.headShadow,
                           WebkitTextStroke: T.subStroke,
-                          paintOrder:    T.subStroke ? "stroke fill" : undefined,
+                          paintOrder:    "stroke fill",
                         }}
                       >
                         {line}
@@ -909,7 +910,7 @@ export default function Hero() {
                     color:        T.subtext,
                     textShadow:   T.subShadow,
                     WebkitTextStroke: T.subStroke,
-                    paintOrder:   T.subStroke ? "stroke fill" : undefined,
+                    paintOrder:   "stroke fill",
                     maxWidth:     "400px",
                     marginBottom: MB.sub,
                   }}
@@ -959,7 +960,7 @@ export default function Hero() {
                       whiteSpace:    "nowrap",
                       textShadow:    T.copyShadow,
                       WebkitTextStroke: T.subStroke,
-                      paintOrder:    T.subStroke ? "stroke fill" : undefined,
+                      paintOrder:    "stroke fill",
                     }}
                   >
                     {HERO.secondaryCta}
@@ -987,7 +988,7 @@ export default function Hero() {
                           color:      T.badge,
                           textShadow: T.copyShadow,
                           WebkitTextStroke: T.subStroke,
-                          paintOrder: T.subStroke ? "stroke fill" : undefined,
+                          paintOrder: "stroke fill",
                           flexShrink: 0,
                           lineHeight: 1,
                           minWidth:   "20px",
@@ -1003,7 +1004,7 @@ export default function Hero() {
                           color:         T.badge,
                           textShadow:    T.copyShadow,
                           WebkitTextStroke: T.subStroke,
-                          paintOrder:    T.subStroke ? "stroke fill" : undefined,
+                          paintOrder:    "stroke fill",
                           letterSpacing: "0.07em",
                           textTransform: "uppercase",
                         }}
@@ -1047,7 +1048,7 @@ export default function Hero() {
                   lineHeight:    1,
                   textShadow:    T.alarmLabelShadow,
                   WebkitTextStroke: T.alarmStroke,
-                  paintOrder:    T.alarmStroke ? "stroke fill" : undefined,
+                  paintOrder:    "stroke fill",
                 }}
               >
                 {HERO.secondaryPre}
@@ -1064,7 +1065,7 @@ export default function Hero() {
                   margin:        "0 0 clamp(2rem, 4vh, 3rem)",
                   textShadow:    T.alarmMainShadow,
                   WebkitTextStroke: T.alarmStroke,
-                  paintOrder:    T.alarmStroke ? "stroke fill" : undefined,
+                  paintOrder:    "stroke fill",
                 }}
               >
                 {HERO.secondaryMain}
@@ -1081,7 +1082,7 @@ export default function Hero() {
                   lineHeight:    1,
                   textShadow:    T.alarmLabelShadow,
                   WebkitTextStroke: T.alarmStroke,
-                  paintOrder:    T.alarmStroke ? "stroke fill" : undefined,
+                  paintOrder:    "stroke fill",
                 }}
               >
                 {HERO.secondaryPost}
@@ -1148,7 +1149,7 @@ export default function Hero() {
                   src="/alert-sky.mp4"
                   muted
                   playsInline
-                  preload="auto"
+                  preload="none"
                   aria-hidden="true"
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", opacity: 1, transition: "opacity 1s linear" }}
                 />
@@ -1157,7 +1158,7 @@ export default function Hero() {
                   src="/alert-sky.mp4"
                   muted
                   playsInline
-                  preload="auto"
+                  preload="none"
                   aria-hidden="true"
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 38%", opacity: 0, transition: "opacity 1s linear" }}
                 />
@@ -1288,15 +1289,13 @@ export default function Hero() {
         {/* ── Base hero content — exits upward on scroll ───────────────────── */}
         <motion.div
           ref={heroContentRef}
-          className="relative z-10 w-full md:w-[min(56%,980px)]"
+          className="hero-copy relative z-10 w-full md:w-[min(56%,980px)]"
           style={{
             paddingLeft:  "clamp(1.5rem, 8vw, 7rem)",
             paddingRight: "clamp(1.5rem, 3vw, 3rem)",
             // Mobile: top-align with a small gap below the nav (fixed marginTop so
             // the top never clips), marginBottom auto eats leftover space. This
             // keeps the block snug under the header so the CTA fits on first load.
-            marginTop:    isMobile ? "clamp(10px, 2.2vh, 22px)" : undefined,
-            marginBottom: isMobile ? "auto" : undefined,
             y:       isMobile ? mobileContentY : heroContentY,
             opacity: isMobile ? mobileContentOpacity : undefined,
             // Promote: headline + shadows rasterize once, scroll is composite-only.
@@ -1545,7 +1544,7 @@ export default function Hero() {
                     src="/alert-sky.mp4"
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
                     aria-hidden="true"
                     style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "30% 50%", opacity: 1, transition: "opacity 1s linear", pointerEvents: "none" }}
                   />
@@ -1554,7 +1553,7 @@ export default function Hero() {
                     src="/alert-sky.mp4"
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
                     aria-hidden="true"
                     style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "30% 50%", opacity: 0, transition: "opacity 1s linear", pointerEvents: "none" }}
                   />

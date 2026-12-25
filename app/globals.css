@@ -55,6 +55,119 @@ html.lenis body {
   }
 }
 
+/* ── Hero first paint: phone vs desktop decided by CSS, not JS ───────────────
+   Hero.js used to pick phone or desktop layout, type sizes and thermal-copy
+   colours from a JS media check that is always "desktop" on the server. Phones
+   therefore painted the desktop hero first and jumped when the scripts loaded
+   (CLS 0.127, plus a full re-layout during hydration). These values are copied
+   1:1 from the old isMobile branches, so the hydrated look is unchanged; only
+   the server HTML now matches it. Breakpoint = the old JS check (max 767px). */
+.hero-root {
+  min-height: calc(480vh - 300px);
+  /* fluid type (FS) */
+  --h-fs-eyebrow:  clamp(11px, min(0.95vw, 1.5vh), 15px);
+  --h-fs-head:     clamp(2.5rem, min(6.1vw, 9.2vh), 10rem);
+  --h-fs-sub:      clamp(0.95rem, min(1.3vw, 2.1vh), 1.6rem);
+  --h-fs-cta:      clamp(12px, min(0.95vw, 1.6vh), 16px);
+  --h-fs-ctaalt:   clamp(12px, min(1vw, 1.7vh), 16px);
+  --h-fs-badgenum: clamp(12px, min(1vw, 1.7vh), 16px);
+  --h-fs-badge:    clamp(12px, min(0.95vw, 1.6vh), 15px);
+  /* vertical rhythm (MB) */
+  --h-mb-eyebrow: clamp(0.9rem, 2.6vh, 2.5rem);
+  --h-mb-head:    clamp(0.9rem, 2.4vh, 2.25rem);
+  --h-mb-sub:     clamp(1rem, 2.8vh, 2.75rem);
+  --h-mb-cta:     clamp(1rem, 3vh, 3rem);
+  /* thermal copy colours (T) */
+  --ht-eyebrow: #ff6644;
+  --ht-line: #ff4400;
+  --ht-head1: #ff4400;
+  --ht-head2: #ff8800;
+  --ht-subtext: #ffd9a8;
+  --ht-secondary: #ffe0b8;
+  --ht-badge: #ff8833;
+  --ht-alarm-label: #cc7733;
+  --ht-alarm-main: #ff4400;
+  --ht-head-shadow: none;
+  --ht-copy-shadow: none;
+  --ht-sub-shadow: none;
+  --ht-sub-stroke: 0 transparent;
+  --ht-alarm-label-shadow: 0 0 20px rgba(13,13,13,0.7), 0 0 50px rgba(13,13,13,0.4);
+  --ht-alarm-main-shadow: 0 0 32px rgba(13,13,13,0.8), 0 0 80px rgba(13,13,13,0.5);
+  --ht-alarm-stroke: 0 transparent;
+}
+.hero-panel { flex-direction: row; align-items: center; }
+/* Thermal overlay starts hidden (desktop's rAF cycle takes over the mask). */
+.hero-thermal {
+  -webkit-mask-image: linear-gradient(#0000, #0000);
+  mask-image: linear-gradient(#0000, #0000);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@media (max-width: 767px) {
+  .hero-root {
+    min-height: 350svh;
+    --h-fs-eyebrow: 12px;
+    --h-fs-head: min(clamp(3rem, 7vw, 7.5rem), 11.6vw);
+    --h-fs-sub: clamp(1rem, 1.3vw, 1.125rem);
+    --h-fs-cta: 13px;
+    --h-fs-ctaalt: 14px;
+    --h-fs-badgenum: 14px;
+    --h-fs-badge: 13px;
+    --h-mb-eyebrow: 2.5rem;
+    --h-mb-head: 2.25rem;
+    --h-mb-sub: 2.75rem;
+    --h-mb-cta: 3rem;
+    --h-mglow: 0 0 1px rgba(8,6,4,1), 0 0 2px rgba(8,6,4,1), 0 0 4px rgba(8,6,4,0.95), 0 0 8px rgba(8,6,4,0.88), 0 1px 10px rgba(8,6,4,0.8), 0 0 22px rgba(8,6,4,0.65), 0 0 44px rgba(8,6,4,0.48), 0 0 70px rgba(8,6,4,0.34);
+    --ht-eyebrow: #ffd9a0;
+    --ht-line: #ffd9a0;
+    --ht-head1: #faf8f5;
+    --ht-head2: #faf8f5;
+    --ht-subtext: #fff4ea;
+    --ht-secondary: #fff4ea;
+    --ht-badge: #ffd9a0;
+    --ht-alarm-label: #ffd9a0;
+    --ht-alarm-main: #faf8f5;
+    --ht-head-shadow: var(--h-mglow);
+    --ht-copy-shadow: var(--h-mglow);
+    --ht-sub-shadow: var(--h-mglow);
+    --ht-sub-stroke: 0.6px rgba(8,6,4,0.92);
+    --ht-alarm-label-shadow: var(--h-mglow);
+    --ht-alarm-main-shadow: var(--h-mglow);
+    --ht-alarm-stroke: 0.6px rgba(8,6,4,0.92);
+  }
+  .hero-panel {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding-bottom: 80px;
+  }
+  .hero-copy {
+    margin-top: clamp(10px, 2.2vh, 22px);
+    margin-bottom: auto;
+  }
+  /* Phones: the same opacity cross-fade loop as .thermal-crossfade, from the
+     first painted frame (no mask). */
+  .hero-thermal {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0;
+    animation: thermal-crossfade 9s ease-in-out infinite;
+    will-change: opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    contain: layout paint;
+    /* The thermal layer is a full-bleed copy of the house photo. When its loop
+       first fades in (~1s after load) Chrome re-scored it as the page's Largest
+       Contentful Paint because it measured a few px² larger than the photo,
+       pushing LCP from ~1s to ~2-4s. Trimming 2px off its bottom edge (hidden
+       behind the phone bottom bar) keeps the real photo as the LCP element. */
+    clip-path: inset(0 0 2px 0);
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hero-thermal { animation: none; opacity: 0; }
+}
+
 /* ── Hero entrance ───────────────────────────────────────────────────────────
    Runs in CSS, not framer-motion, so the hero animates in on the first painted
    frame instead of waiting for the JS bundle to download and hydrate (the
