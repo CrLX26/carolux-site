@@ -46,7 +46,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  eyebrow: "Hot Upstairs? High Bills? · Greater Charlotte",
+  eyebrow: "Cold Floors? Drafty Rooms? Hot Upstairs?", // owner 2026-12-28: year-round; winter cold-floor calls lead
   headline: ["Owner-run.", "Owner-checked.", "Every job."],
   subheading:
     "An owner, or a directly supervised team member, on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through.",
