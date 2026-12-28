@@ -721,9 +721,10 @@ export default function Hero() {
               src="/images/house-normal6.webp"
               alt={HERO.houseAlt}
               fill
-              // Next 16 deprecates `priority`; it was producing a preload link at
-              // Low fetch priority. eager + high gets the LCP photo first in line.
-              loading="eager"
+              // Next 16 deprecates `priority`. `preload` keeps the <link rel=preload>
+              // in <head> (early discovery) and fetchPriority="high" is passed into
+              // it, so the LCP photo is both found early and fetched first.
+              preload
               fetchPriority="high"
               quality={65}
               sizes="100vw"
