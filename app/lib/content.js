@@ -641,7 +641,9 @@ export const ESTIMATE_FUNNEL = {
     sub: "About an hour at your home. We book Monday through Saturday, 9 to 5.",
     loading: "Loading the calendar",
     // Not "confirmed": bookingSuccessfulV2 can fire for a booking that still needs approval.
-    booked: "You're booked. Cal.com will email you the details.",
+    // Owner-call line (Marketing request, Juan 2026-12-28): unknown numbers go unanswered,
+    // so tell them which number calls. No call time, no text promise (WI-155/156).
+    booked: `You're booked. One of the owners will call you from ${COMPANY.phone} before the visit to confirm it and ask a couple of questions, so save that number. If you have a home inspection report, keep it handy. Cal.com will also email you the details.`,
     fallback: "Rather talk it through?",
     slow: "Calendar not showing up?",
     openCal: "Open it in a new tab",
