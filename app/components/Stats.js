@@ -686,12 +686,14 @@ export default function Stats() {
                   <span
                     style={{
                       fontFamily: "var(--font-dm-sans)",
-                      fontSize:   "clamp(11px, 3vw, 13px)",
-                      fontWeight: 500,
-                      lineHeight: 1.35,
-                      color:      "rgba(26,43,60,0.96)",
-                      textShadow: "0 0 4px rgba(250,248,245,0.92), 0 1px 8px rgba(250,248,245,0.75)",
-                      maxWidth:   "18ch",
+                      // Owner 2026-12-28: was 11-13px at 500 weight and read as small
+                      // grey over the pink burst. Now body size, solid navy, heavier.
+                      fontSize:   "clamp(15px, 4.2vw, 17px)",
+                      fontWeight: 600,
+                      lineHeight: 1.3,
+                      color:      "#0d1d2b",
+                      textShadow: "0 0 4px rgba(250,248,245,0.95), 0 1px 10px rgba(250,248,245,0.85)",
+                      maxWidth:   "20ch",
                     }}
                   >
                     {stat.label}
