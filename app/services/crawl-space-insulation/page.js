@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import { COMPANY, CRAWL_DEPTH, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
+import { COMPANY, CRAWL_DEPTH, SERVICE_AREA, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
 import {
   Section,
   H2,
@@ -168,7 +168,7 @@ const INCLUDED = [
 ];
 
 export default function CrawlSpaceInsulationPage() {
-  const cityCount = CITY_LINKS.length;
+  const cityCount = SERVICE_AREA.cities.length; // 20-town service area (areaServed/GBP), not the 13 city pages
 
   return (
     <>

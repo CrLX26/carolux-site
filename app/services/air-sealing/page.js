@@ -1,6 +1,6 @@
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import { COMPANY } from "../../lib/content";
+import { COMPANY, SERVICE_AREA } from "../../lib/content";
 import { CITY_LINKS } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
@@ -156,7 +156,7 @@ const LEAKS = [
 ];
 
 export default function AirSealingPage() {
-  const cityCount = CITY_LINKS.length;
+  const cityCount = SERVICE_AREA.cities.length; // 20-town service area (areaServed/GBP), not the 13 city pages
 
   return (
     <>

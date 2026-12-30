@@ -10,7 +10,7 @@
 // No copy lives here. Every string comes from app/lib/content.js.
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY, CRAWL_REVIEW, SERVICE_BYLINE } from "../lib/content";
+import { COMPANY, CRAWL_REVIEW, SERVICE_AREA, SERVICE_BYLINE } from "../lib/content";
 import { CITY_LINKS } from "../lib/cities";
 
 export const C = {
@@ -473,7 +473,7 @@ export function Hero({ eyebrow, h1, lead, answer, trust, updated }) {
           lineHeight: 1.6,
         }}
       >
-        {trust} Serving Charlotte and {CITY_LINKS.length - 1} surrounding NC communities.
+        {trust} Serving Charlotte and {SERVICE_AREA.cities.length - 1} surrounding NC communities.
       </p>
     </section>
   );
@@ -625,7 +625,7 @@ export function CtaBand({ title, body }) {
             marginTop: "1.2rem",
           }}
         >
-          Serving Charlotte and {CITY_LINKS.length - 1} surrounding NC communities
+          Serving Charlotte and {SERVICE_AREA.cities.length - 1} surrounding NC communities
         </p>
         <p
           style={{
