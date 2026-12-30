@@ -327,12 +327,12 @@ const phoneDigits = (p) => {
   return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
 };
 
-function notifyWebhook(fields) {
+function notifyWebhook(fields, keys = WEBHOOK_KEYS) {
   const url = process.env.LEAD_WEBHOOK_URL;
   const secret = process.env.LEAD_WEBHOOK_SECRET;
   if (!url || !secret || !url.startsWith("https://")) return;
   const payload = {};
-  for (const k of WEBHOOK_KEYS) payload[k] = fields[k] ?? null;
+  for (const k of keys) payload[k] = fields[k] ?? null;
   payload.submittedAt = new Date().toISOString();
   after(async () => {
     try {
@@ -480,10 +480,14 @@ const HEARD_LABEL = {
   sign_card: "A yard sign or card",
   other: "Other",
 };
-// OFF until NorthKeep adds the "heardFrom" column and the "heard" event to the n8n flow:
-// an event type the flow doesn't know could be dropped or mis-routed. When enabling, add
-// "heardFrom" to WEBHOOK_KEYS too (notifyWebhook only sends listed keys). The email always goes.
+// Contract agreed with NorthKeep 2026-12-30: its own POST, event "source", same
+// submissionId, and heardFrom ONLY (no other lead keys, so nothing else in the row is
+// touched). Sheet column "heardFrom" (Web Leads col AF).
+// OFF until NorthKeep says its n8n flow handles "source" events: today one would overwrite
+// last_event and fire a second Telegram verdict alert. Flip to true on their word plus the
+// owner's go. The team@ email goes either way.
 const HEARD_WEBHOOK = false;
+const SOURCE_EVENT_KEYS = ["event", "submissionId", "submittedAt", "heardFrom"];
 
 async function funnelHeard(body) {
   const submissionId = clip(body?.submissionId, 40).trim();
@@ -500,6 +504,6 @@ async function funnelHeard(body) {
       row("Note", "Self-reported on the results page, optional. Same submission as the earlier lead emails."),
   );
   try { await sendTeam(`Heard about us: ${HEARD_LABEL[heardFrom]} · ${name || "web lead"}`, html); } catch { /* optional extra */ }
-  if (HEARD_WEBHOOK) notifyWebhook({ event: "heard", submissionId, heardFrom });
+  if (HEARD_WEBHOOK) notifyWebhook({ event: "source", submissionId, heardFrom }, SOURCE_EVENT_KEYS);
   return Response.json({ ok: true });
 }
