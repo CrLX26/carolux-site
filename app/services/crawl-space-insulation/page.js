@@ -11,7 +11,7 @@ import {
   PhotoGrid,
   ReviewQuote,
 } from "../../components/servicePageKit";
-import { CITY_LINKS } from "../../lib/cities";
+import { AREA_LIST, CITY_LINKS } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
@@ -795,8 +795,9 @@ export default function CrawlSpaceInsulationPage() {
               margin: 0,
             }}
           >
-            {CITY_LINKS.map((c, i) => (
-              <span key={c.slug}>
+            {AREA_LIST.map((c, i) => (
+              <span key={c.name}>
+                {c.slug ? (
                 <a
                   href={`/${c.slug}`}
                   className="carolux-city-link"
@@ -804,7 +805,10 @@ export default function CrawlSpaceInsulationPage() {
                 >
                   {c.name}
                 </a>
-                {i < CITY_LINKS.length - 1 && <span style={{ color: C.inkSoft }}> · </span>}
+                ) : (
+                  <span>{c.name}</span>
+                )}
+                {i < AREA_LIST.length - 1 && <span style={{ color: C.inkSoft }}> · </span>}
               </span>
             ))}
           </p>

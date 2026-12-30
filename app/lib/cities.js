@@ -1,3 +1,4 @@
+import { SERVICE_AREA } from "./content";
 // ─── Per-city landing-page data (single source of truth) ──────────────────────
 // Consumed by app/[city]/page.js (page + schema) AND app/[city]/opengraph-image.js
 // (dynamic OG card). Keep here so the route and its share image never drift.
@@ -350,3 +351,10 @@ export const CITY_LINKS = SLUGS.map((slug) => ({
   slug,
   name: CITIES[slug].displayName,
 }));
+
+// Full visible service-area list (SEO lane 2026-12-30): all SERVICE_AREA.cities (20,
+// matching areaServed and the GBP), in that order. Towns with a city page carry its
+// slug and render as links; the rest have slug null and render as plain text. No stub
+// pages: when a city page ships, its name becomes a link here automatically.
+const SLUG_BY_NAME = Object.fromEntries(CITY_LINKS.map((c) => [c.name, c.slug]));
+export const AREA_LIST = SERVICE_AREA.cities.map((name) => ({ name, slug: SLUG_BY_NAME[name] ?? null }));

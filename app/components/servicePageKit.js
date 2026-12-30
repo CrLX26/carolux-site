@@ -11,7 +11,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { COMPANY, CRAWL_REVIEW, SERVICE_AREA, SERVICE_BYLINE } from "../lib/content";
-import { CITY_LINKS } from "../lib/cities";
+import { AREA_LIST, CITY_LINKS } from "../lib/cities";
 
 export const C = {
   cream: "#faf8f5",
@@ -554,8 +554,9 @@ export function CityMesh({ title, text, links }) {
         , assessed in the same free visit.
       </p>
       <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: "1rem", lineHeight: 2, color: C.navy, margin: 0 }}>
-        {CITY_LINKS.map((c, i) => (
-          <span key={c.slug}>
+        {AREA_LIST.map((c, i) => (
+          <span key={c.name}>
+            {c.slug ? (
             <a
               href={`/${c.slug}`}
               className="carolux-city-link"
@@ -563,7 +564,10 @@ export function CityMesh({ title, text, links }) {
             >
               {c.name}
             </a>
-            {i < CITY_LINKS.length - 1 && <span style={{ color: C.inkSoft }}> · </span>}
+            ) : (
+              <span>{c.name}</span>
+            )}
+            {i < AREA_LIST.length - 1 && <span style={{ color: C.inkSoft }}> · </span>}
           </span>
         ))}
       </p>
