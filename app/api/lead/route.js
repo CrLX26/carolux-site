@@ -483,10 +483,10 @@ const HEARD_LABEL = {
 // Contract agreed with NorthKeep 2026-12-30: its own POST, event "source", same
 // submissionId, and heardFrom ONLY (no other lead keys, so nothing else in the row is
 // touched). Sheet column "heardFrom" (Web Leads col AF).
-// OFF until NorthKeep says its n8n flow handles "source" events: today one would overwrite
-// last_event and fire a second Telegram verdict alert. Flip to true on their word plus the
-// owner's go. The team@ email goes either way.
-const HEARD_WEBHOOK = false;
+// ON since 2026-12-30: NorthKeep's flow writes only col AF on a "source" event (no
+// last_event change, no Telegram alert). Chips render only after step 1 returned a
+// submissionId, so "source" always follows step1. The team@ email goes either way.
+const HEARD_WEBHOOK = true; // owner go 2026-12-30; NorthKeep flow live (exec 313 tested)
 const SOURCE_EVENT_KEYS = ["event", "submissionId", "submittedAt", "heardFrom"];
 
 async function funnelHeard(body) {
