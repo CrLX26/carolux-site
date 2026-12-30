@@ -413,6 +413,28 @@
 .ef-actions .ef-btn { margin-top: 0; }
 .ef-saved { margin: 22px 0 0; font-size: 14px; color: var(--ink-faint); }
 
+/* ── optional "how did you hear" (result pages) ─────────────────────────── */
+.ef-heard { border: 0; margin: 36px 0 0; padding: 22px 0 0; min-width: 0; border-top: 1px solid rgba(26, 43, 60, 0.1); }
+.ef-heard legend { padding: 0; margin-bottom: 12px; font-size: 14.5px; font-weight: 700; color: var(--navy); float: left; width: 100%; }
+.ef-chips { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+.ef-chip {
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ef-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-wash); font-weight: 700; }
+.ef-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(74, 144, 164, 0.3); }
+.ef-heard-thanks { margin: 10px 0 0; min-height: 1.4em; font-size: 14px; color: var(--teal-ink); }
+
 /* ── footer ─────────────────────────────────────────────────────────────── */
 .ef-foot {
   padding: 20px 20px 28px;

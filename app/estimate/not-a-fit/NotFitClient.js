@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { ESTIMATE_FUNNEL as F } from "../../lib/content";
 import { useFunnel } from "../funnel";
 import { CallButton } from "../bits";
+import HeardFrom from "../HeardFrom";
 
 export default function NotFitClient() {
   const funnel = useFunnel();
@@ -41,6 +42,7 @@ export default function NotFitClient() {
           )}
         </div>
         <p className="ef-saved">{F.notFit.saved}</p>
+        <HeardFrom funnel={funnel} />
       </section>
     </main>
   );

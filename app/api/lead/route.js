@@ -156,6 +156,7 @@ export async function POST(req) {
 
   if (body?.type === "funnel-1") return funnelStep1(body, req, ip);
   if (body?.type === "funnel-2") return funnelStep2(body);
+  if (body?.type === "funnel-heard") return funnelHeard(body);
 
   const type = body?.type === "estimate" ? "estimate" : "contact";
   let subject, html, replyTo, leadName = "";
@@ -326,12 +327,12 @@ const phoneDigits = (p) => {
   return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
 };
 
-function notifyWebhook(fields) {
+function notifyWebhook(fields, keys = WEBHOOK_KEYS) {
   const url = process.env.LEAD_WEBHOOK_URL;
   const secret = process.env.LEAD_WEBHOOK_SECRET;
   if (!url || !secret || !url.startsWith("https://")) return;
   const payload = {};
-  for (const k of WEBHOOK_KEYS) payload[k] = fields[k] ?? null;
+  for (const k of keys) payload[k] = fields[k] ?? null;
   payload.submittedAt = new Date().toISOString();
   after(async () => {
     try {
@@ -464,4 +465,45 @@ async function funnelStep2(body) {
   });
 
   return Response.json({ ok: true, qualified, reason, eventId });
+}
+
+// Optional "how did you hear" from the result pages (owner go 2026-12-29). Self-reported,
+// so it never touches the verdict, the Lead event or the step-1/step-2 webhook keys.
+const HEARD_LABEL = {
+  google_search: "Google search",
+  google_maps: "Google Maps",
+  facebook_instagram: "Facebook or Instagram",
+  yelp: "Yelp",
+  nextdoor: "Nextdoor",
+  friend_neighbor: "A neighbor or friend",
+  realtor_inspector: "A realtor or home inspector",
+  sign_card: "A yard sign or card",
+  other: "Other",
+};
+// Contract agreed with NorthKeep 2026-12-30: its own POST, event "source", same
+// submissionId, and heardFrom ONLY (no other lead keys, so nothing else in the row is
+// touched). Sheet column "heardFrom" (Web Leads col AF).
+// OFF until NorthKeep says its n8n flow handles "source" events: today one would overwrite
+// last_event and fire a second Telegram verdict alert. Flip to true on their word plus the
+// owner's go. The team@ email goes either way.
+const HEARD_WEBHOOK = false;
+const SOURCE_EVENT_KEYS = ["event", "submissionId", "submittedAt", "heardFrom"];
+
+async function funnelHeard(body) {
+  const submissionId = clip(body?.submissionId, 40).trim();
+  const heardFrom = String(body?.heardFrom ?? "");
+  if (!UUID_RE.test(submissionId) || !Object.hasOwn(HEARD_LABEL, heardFrom)) {
+    return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
+  const name = clip(body?.name, 120).trim();
+  const html = shell(
+    "How they heard about us",
+    row("Heard about us", HEARD_LABEL[heardFrom]) +
+      row("Name", name) +
+      row("Submission", submissionId) +
+      row("Note", "Self-reported on the results page, optional. Same submission as the earlier lead emails."),
+  );
+  try { await sendTeam(`Heard about us: ${HEARD_LABEL[heardFrom]} · ${name || "web lead"}`, html); } catch { /* optional extra */ }
+  if (HEARD_WEBHOOK) notifyWebhook({ event: "source", submissionId, heardFrom }, SOURCE_EVENT_KEYS);
+  return Response.json({ ok: true });
 }
