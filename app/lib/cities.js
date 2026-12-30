@@ -55,7 +55,7 @@ export const CITIES = {
         a: "Yes — Carolux serves Huntersville, Cornelius, Davidson, and the Lake Norman corridor as part of its regular Mecklenburg County service area. An owner, or a directly supervised team member, is on every job in the area. Call (704) 228-2729 for scheduling or to confirm coverage for your specific address near the lake.",
       },
       {
-        q: "Is crawl space encapsulation worth it in Huntersville?",
+        q: "Is a crawl space vapor barrier worth it in Huntersville?",
         a: "For Huntersville homes with a vented crawl space and bare earth or an open dirt floor, a vapor barrier is almost always a worthwhile investment. North Carolina's humid summers push moisture up through the ground and into the subfloor, accelerating wood degradation and raising HVAC load. A properly installed liner keeps that humidity below the house where it belongs.",
       },
     ],
@@ -119,7 +119,7 @@ export const CITIES = {
     faq: [
       {
         q: "How much does insulation cost in Mint Hill, NC?",
-        a: "Mint Hill insulation costs fall within the Charlotte market range: $1.25–$2.50/sqft for specialty owner-operated crews installing to R-49. Large multi-service companies often quote $3.00–$5.00/sqft for the same work. The free energy audit Carolux provides for Mint Hill homeowners takes about 45 minutes and returns a written all-in quote the same day.",
+        a: "Mint Hill insulation costs fall within the Charlotte market range: $1.25–$2.50/sqft for specialty owner-operated crews installing to R-49. Large multi-service companies often quote $3.00–$5.00/sqft for the same work. The free energy audit Carolux provides for Mint Hill homeowners takes about 30 minutes and returns a written all-in quote the same day.",
       },
       {
         q: "Do older Mint Hill homes need insulation removed before installing new?",

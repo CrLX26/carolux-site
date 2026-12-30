@@ -29,7 +29,7 @@ const COST_FAQ = [
   },
   {
     q: "How much does crawl space insulation cost in Charlotte, NC?",
-    a: "Crawl space fiberglass batt insulation in Charlotte typically costs $1.00–$3.50 per square foot installed. Adding a vapor barrier runs $1.50–$4.00/sqft for standard poly liner; full encapsulation with sealed vents and a dehumidifier can run $4.00–$10.00/sqft. The total varies based on crawl space accessibility, current conditions, contractor type, and whether removal is needed.",
+    a: "Crawl space fiberglass batt insulation in Charlotte typically costs $1.00–$3.50 per square foot installed. Adding a vapor barrier runs $1.50–$4.00/sqft depending on liner grade. The total varies based on crawl space accessibility, current conditions, contractor type, and whether removal is needed.",
   },
   {
     q: "What factors affect insulation cost the most?",
@@ -106,11 +106,6 @@ const PRICE_TABLE = [
     service: "Crawl Space Vapor Barrier",
     range: "$1.50 – $4.00 / sqft",
     note: "Liner grade drives the range. Carolux installs Americover.",
-  },
-  {
-    service: "Crawl Space Full Encapsulation",
-    range: "$4.00 – $10.00 / sqft",
-    note: "Sealed vents, thick liner, dehumidifier",
   },
 ];
 
@@ -412,9 +407,7 @@ export default function CostGuidePage() {
             }}
           >
             Minimum job: $800. Flat-fee add-ons (vapor barrier removal, rodent remediation,
-            attic hatch) quoted separately during assessment. Encapsulation (sealed vents +
-            dehumidifier) is a different scope from a vapor barrier liner — make sure you're
-            comparing the same service when getting quotes. Range sources: Angi, HomeAdvisor,
+            attic hatch) quoted separately during assessment. Range sources: Angi, HomeAdvisor,
             HomeGuide, and local Charlotte MSA contractor data (2025–2026).
           </p>
 
@@ -593,7 +586,7 @@ export default function CostGuidePage() {
                 color: "rgba(250,248,245,0.82)",
               }}
             >
-              Our free energy audit takes about 45 minutes. You get your current R-value reading,
+              Our free energy audit takes about 30 minutes. You get your current R-value reading,
               a thermal scan of air bypass locations, a written scope, and a firm all-in
               price — before any commitment.
             </p>
