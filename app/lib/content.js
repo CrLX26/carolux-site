@@ -671,6 +671,24 @@ export const ESTIMATE_FUNNEL = {
     },
     saved: "We've saved your details, so there's nothing else to fill in.",
   },
+  // Optional "how did you hear" (Marketing request, owner go 2026-12-29: after the form,
+  // hidden when the visit carried utm_source). Shown on /estimate/book and /estimate/not-a-fit.
+  // Values are the webhook contract with NorthKeep: change one only with them.
+  heard: {
+    legend: "Optional: how did you hear about us?",
+    thanks: "Thanks, that helps us.",
+    options: [
+      { value: "google_search", label: "Google search" },
+      { value: "google_maps", label: "Google Maps" },
+      { value: "facebook_instagram", label: "Facebook or Instagram" },
+      { value: "yelp", label: "Yelp" },
+      { value: "nextdoor", label: "Nextdoor" },
+      { value: "friend_neighbor", label: "A neighbor or friend" },
+      { value: "realtor_inspector", label: "A realtor or home inspector" },
+      { value: "sign_card", label: "A yard sign or card" },
+      { value: "other", label: "Other" },
+    ],
+  },
   callCta: "Call",
   footer: "Carolux Insulation LLC · Insured · 5-year workmanship guarantee",
   privacyLabel: "Privacy Policy",

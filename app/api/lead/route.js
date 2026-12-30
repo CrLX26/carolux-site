@@ -156,6 +156,7 @@ export async function POST(req) {
 
   if (body?.type === "funnel-1") return funnelStep1(body, req, ip);
   if (body?.type === "funnel-2") return funnelStep2(body);
+  if (body?.type === "funnel-heard") return funnelHeard(body);
 
   const type = body?.type === "estimate" ? "estimate" : "contact";
   let subject, html, replyTo, leadName = "";
@@ -464,4 +465,41 @@ async function funnelStep2(body) {
   });
 
   return Response.json({ ok: true, qualified, reason, eventId });
+}
+
+// Optional "how did you hear" from the result pages (owner go 2026-12-29). Self-reported,
+// so it never touches the verdict, the Lead event or the step-1/step-2 webhook keys.
+const HEARD_LABEL = {
+  google_search: "Google search",
+  google_maps: "Google Maps",
+  facebook_instagram: "Facebook or Instagram",
+  yelp: "Yelp",
+  nextdoor: "Nextdoor",
+  friend_neighbor: "A neighbor or friend",
+  realtor_inspector: "A realtor or home inspector",
+  sign_card: "A yard sign or card",
+  other: "Other",
+};
+// OFF until NorthKeep adds the "heardFrom" column and the "heard" event to the n8n flow:
+// an event type the flow doesn't know could be dropped or mis-routed. When enabling, add
+// "heardFrom" to WEBHOOK_KEYS too (notifyWebhook only sends listed keys). The email always goes.
+const HEARD_WEBHOOK = false;
+
+async function funnelHeard(body) {
+  const submissionId = clip(body?.submissionId, 40).trim();
+  const heardFrom = String(body?.heardFrom ?? "");
+  if (!UUID_RE.test(submissionId) || !Object.hasOwn(HEARD_LABEL, heardFrom)) {
+    return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
+  const name = clip(body?.name, 120).trim();
+  const html = shell(
+    "How they heard about us",
+    row("Heard about us", HEARD_LABEL[heardFrom]) +
+      row("Name", name) +
+      row("Submission", submissionId) +
+      row("Note", "Self-reported on the results page, optional. Same submission as the earlier lead emails."),
+  );
+  try { await sendTeam(`Heard about us: ${HEARD_LABEL[heardFrom]} · ${name || "web lead"}`, html); } catch { /* optional extra */ }
+  if (HEARD_WEBHOOK) notifyWebhook({ event: "heard", submissionId, heardFrom });
+  return Response.json({ ok: true });
 }

@@ -16,6 +16,7 @@ import { CheckIcon } from "../../components/sectionKit";
 import { COMPANY, ESTIMATE_FUNNEL as F } from "../../lib/content";
 import { useFunnel, updateFunnel, trackLead, trackSchedule } from "../funnel";
 import { Assurance } from "../bits";
+import HeardFrom from "../HeardFrom";
 
 const CAL_NS = "estimate";
 const CAL_LINK = COMPANY.bookingUrl.replace(/^https:\/\/cal\.com\//, "");
@@ -92,6 +93,7 @@ export default function BookClient() {
           {F.book.fallback}
           <a href={COMPANY.phoneHref}>{F.callCta} {COMPANY.phone}</a>
         </p>
+        <HeardFrom funnel={funnel} />
         <Assurance />
       </section>
     </main>
