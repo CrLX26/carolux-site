@@ -3,7 +3,7 @@ import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import { COMPANY, SERVICE_AREA, WHO_DOES_THE_WORK_CARD } from "../../lib/content";
-import { AREA_LIST, CITY_LINKS } from "../../lib/cities";
+import { AREA_LIST } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
@@ -77,7 +77,7 @@ const schema = {
       description:
         "Blown-in attic insulation (fiberglass or cellulose) installed to the DOE-recommended R-49 across Charlotte, NC and surrounding counties. Air sealing included on every full install at no extra charge. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
-      areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
+      areaServed: SERVICE_AREA.cities.map((name) => ({ "@type": "City", name: `${name}, NC` })),
     },
     {
       "@type": "FAQPage",

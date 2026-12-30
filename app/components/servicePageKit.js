@@ -11,7 +11,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { COMPANY, CRAWL_REVIEW, SERVICE_AREA, SERVICE_BYLINE } from "../lib/content";
-import { AREA_LIST, CITY_LINKS } from "../lib/cities";
+import { AREA_LIST } from "../lib/cities";
 
 export const C = {
   cream: "#faf8f5",
@@ -693,7 +693,7 @@ export function servicePageSchema(page, baseUrl, lastUpdated) {
         serviceType: page.serviceType,
         description: page.serviceDescription,
         provider: { "@id": `${baseUrl}/#business` },
-        areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
+        areaServed: SERVICE_AREA.cities.map((name) => ({ "@type": "City", name: `${name}, NC` })),
       },
       {
         "@type": "FAQPage",

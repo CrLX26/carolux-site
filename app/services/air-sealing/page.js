@@ -1,7 +1,7 @@
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import { COMPANY, SERVICE_AREA } from "../../lib/content";
-import { AREA_LIST, CITY_LINKS } from "../../lib/cities";
+import { AREA_LIST } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
@@ -71,7 +71,7 @@ const schema = {
       description:
         "Attic air sealing across Charlotte, NC and surrounding counties: sealing the air bypasses around recessed lights, the attic hatch, top plates, and penetrations before insulation. Included with every full insulation install at no extra charge. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
-      areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
+      areaServed: SERVICE_AREA.cities.map((name) => ({ "@type": "City", name: `${name}, NC` })),
     },
     {
       "@type": "FAQPage",

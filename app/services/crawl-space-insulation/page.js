@@ -11,7 +11,7 @@ import {
   PhotoGrid,
   ReviewQuote,
 } from "../../components/servicePageKit";
-import { AREA_LIST, CITY_LINKS } from "../../lib/cities";
+import { AREA_LIST } from "../../lib/cities";
 
 const BASE_URL = "https://caroluxinsulation.com";
 
@@ -85,7 +85,7 @@ const schema = {
       description:
         "Crawl space fiberglass batt insulation and professional-grade vapor barrier installation across Charlotte, NC and surrounding counties. Full moisture and drainage inspection included. Owner-operated, fully insured, 5-year workmanship guarantee.",
       provider: { "@id": `${BASE_URL}/#business` },
-      areaServed: CITY_LINKS.map((c) => ({ "@type": "City", name: `${c.name}, NC` })),
+      areaServed: SERVICE_AREA.cities.map((name) => ({ "@type": "City", name: `${name}, NC` })),
     },
     {
       "@type": "FAQPage",
