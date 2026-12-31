@@ -1,6 +1,6 @@
 "use client";
 
-import { SERVICES } from "../lib/content";
+import { SERVICES, SERVICES_HEADING } from "../lib/content";
 import {
   C,
   Reveal,
@@ -15,7 +15,7 @@ export default function Services() {
   return (
     <section id="services" style={sectionStyle(C.cream)}>
       <div style={containerStyle}>
-        <SectionHeading title="Three services. Done right." maxWidth="24ch" />
+        <SectionHeading title={SERVICES_HEADING} maxWidth="24ch" />
 
         <div
           style={{

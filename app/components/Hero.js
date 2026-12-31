@@ -877,6 +877,24 @@ export default function Hero() {
                   </p>
                 </div>
 
+                {/* Service + place line (replica of the base h1, kept aligned) */}
+                <p
+                  style={{
+                    fontFamily:    "var(--font-dm-sans)",
+                    fontSize:      FS.sub,
+                    fontWeight:    600,
+                    lineHeight:    1.3,
+                    letterSpacing: "0.01em",
+                    color:         T.subtext,
+                    textShadow:    T.subShadow,
+                    WebkitTextStroke: T.subStroke,
+                    paintOrder:    "stroke fill",
+                    margin:        `0 0 ${MB.eyebrow}`,
+                  }}
+                >
+                  {HERO.h1}
+                </p>
+
                 {/* Headline — thermal gradient fill */}
                 <div style={{ margin: `0 0 ${MB.head}`, padding: 0 }}>
                   {HERO.headline.map((line, i) => (
@@ -1326,8 +1344,26 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* Headline — clip-path line reveal on page load (CSS, no JS gate) */}
-          <h1 style={{ margin: `0 0 ${MB.head}`, padding: 0 }}>
+          {/* The page's single h1: what we do and where (SEO handoff 2026-12-31) */}
+          <h1
+            className="hero-rise"
+            style={{
+              fontFamily:    "var(--font-dm-sans)",
+              fontSize:      FS.sub,
+              fontWeight:    600,
+              lineHeight:    1.3,
+              letterSpacing: "0.01em",
+              color:         "#1a2b3c",
+              margin:        `0 0 ${MB.eyebrow}`,
+              animationDelay: "0.08s",
+            }}
+          >
+            {HERO.h1}
+          </h1>
+
+          {/* Headline — clip-path line reveal on page load (CSS, no JS gate). Visual
+              only now; a div so the page keeps one h1. */}
+          <div style={{ margin: `0 0 ${MB.head}`, padding: 0 }}>
             {HERO.headline.map((line, i) => (
               // Negative bottom inset lets descenders (y, j tails) show below the
               // tight 0.86 line box; top stays 0 so the load reveal still wipes.
@@ -1352,7 +1388,7 @@ export default function Hero() {
                 </span>
               </div>
             ))}
-          </h1>
+          </div>
 
           {/* Subheading */}
           <p
