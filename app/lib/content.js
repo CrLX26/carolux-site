@@ -47,6 +47,9 @@ export const NAV_LINKS = [
 
 export const HERO = {
   eyebrow: "Cold Floors? Drafty Rooms? Hot Upstairs?", // owner 2026-12-28: year-round; winter cold-floor calls lead
+  // The page's single <h1> (SEO lane handoff 2026-12-31): says what we do and where.
+  // The big "Owner-run." lines below look the same but render as a div.
+  h1: "Attic & Crawl Space Insulation in Charlotte, NC",
   headline: ["Owner-run.", "Owner-checked.", "Every job."],
   subheading:
     "An owner, or a directly supervised team member, on every job. Tony's a former NC home inspector; Juan runs the schedule and the follow-through.",
@@ -138,6 +141,8 @@ export const FTC_SAVINGS_DISCLAIMER =
 // an average, never a guarantee (legal + honesty rule) + the FTC 460.19 disclaimer (WI-059).
 export const STATS_CAVEAT =
   "EPA/DOE averages, not a guarantee. " + FTC_SAVINGS_DISCLAIMER;
+
+export const SERVICES_HEADING = "Blown-in attic, crawl space and batt insulation"; // SEO handoff 2026-12-31
 
 export const SERVICES = [
   {
@@ -723,7 +728,7 @@ export const BEFORE_AFTER = {
 
 export const SERVICE_AREA = {
   eyebrow: "Service Area",
-  title: "Serving Charlotte & beyond",
+  title: "Insulation across Charlotte and nearby NC towns", // SEO handoff 2026-12-31
   note: "We cover the Lake Norman area too. Don't see your town? Give us a call. If you're near the metro, chances are we cover you.",
   cities: [
     "Charlotte",
