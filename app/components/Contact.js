@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { currentUtm } from "../lib/utm";
 import { COMPANY, CONTACT, SMS_CONSENT } from "../lib/content";
 import {
   C,
@@ -22,6 +23,7 @@ import {
   Honeypot,
   focusRing,
   ERR_ON_LIGHT,
+  useHydrated,
 } from "./leadForm";
 
 // Shared field styling — warm-white surface so inputs read cleanly on the navy band.
@@ -92,6 +94,7 @@ export default function Contact() {
   const [hp, setHp] = useState(""); // honeypot
   const [smsConsent, setSmsConsent] = useState(false); // WI-041: unchecked by default
   const lead = useLead();
+  const ready = useHydrated();
 
   const nameErr = tried && !name.trim();
   const phoneErr = tried && !phone.trim();
@@ -109,6 +112,7 @@ export default function Contact() {
       address: address.trim(),
       message: message.trim(),
       company: hp,
+      source: currentUtm(),
       // WI-041: SMS/TCPA consent record. Submission is allowed either way; we send the
       // boolean (incl. false) plus the exact versioned text shown, so team@ has the record.
       smsConsent,
@@ -369,7 +373,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={lead.busy}
+                disabled={lead.busy || !ready}
                 style={{
                   marginTop: "clamp(18px, 3vh, 24px)",
                   width: "100%",

@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { ESTIMATOR, THREE_WAYS, COMPANY } from "../lib/content";
 import { C, Reveal, SectionHeading, Cta, sectionStyle, containerStyle } from "./sectionKit";
-import { useLead, Spinner, ErrorNote, SuccessReveal, CheckBadge, Honeypot, focusRing, ERR_ON_LIGHT } from "./leadForm";
+import { currentUtm } from "../lib/utm";
+import { useLead, useHydrated, Spinner, ErrorNote, SuccessReveal, CheckBadge, Honeypot, focusRing, ERR_ON_LIGHT } from "./leadForm";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,6 +29,7 @@ export default function Estimator() {
   const [tempError, setTempError] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const lead = useLead();
+  const ready = useHydrated();
 
   useEffect(() => {
     fetch("https://api.open-meteo.com/v1/forecast?latitude=35.2271&longitude=-80.8431&daily=temperature_2m_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=1")
@@ -71,6 +73,7 @@ export default function Estimator() {
       insulation: (insulationOptions.find((o) => o.key === insul) || {}).label || insul,
       estimateRange: hasResult ? `${money(low)}-${money(high)}/yr` : "",
       company: hp,
+      source: currentUtm(),
     });
   };
 
@@ -649,7 +652,7 @@ export default function Estimator() {
                 />
                 <button
                   type="submit"
-                  disabled={lead.busy}
+                  disabled={lead.busy || !ready}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",

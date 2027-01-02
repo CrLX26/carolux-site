@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EASE } from "../components/sectionKit";
-import { Honeypot, Spinner } from "../components/leadForm";
+import { Honeypot, Spinner, useHydrated } from "../components/leadForm";
 import { COMPANY, ESTIMATE_FUNNEL as F, SMS_CONSENT } from "../lib/content";
 import { Assurance, Progress } from "./bits";
 import { useFunnel, startFunnel, updateFunnel, clearFunnel } from "./funnel";
@@ -89,6 +89,7 @@ function StepOne({ service, source, onDone }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [invalid, setInvalid] = useState(false);
+  const ready = useHydrated();
 
   async function submit(e) {
     e.preventDefault();
@@ -176,7 +177,7 @@ function StepOne({ service, source, onDone }) {
 
       <Honeypot value={trap} onChange={(e) => setTrap(e.target.value)} />
 
-      <button type="submit" className="ef-btn" disabled={busy}>
+      <button type="submit" className="ef-btn" disabled={busy || !ready}>
         {busy ? <><Spinner size={16} />{F.step1.submitting}</> : F.step1.submit}
       </button>
       {error === F.step1.required

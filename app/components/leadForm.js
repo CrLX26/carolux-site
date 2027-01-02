@@ -5,7 +5,7 @@
 // capture, Contact form). Both POST to /api/lead. Extends the committed brand
 // identity in sectionKit — no new fonts, same tokens, ease-out motion only.
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { C, EASE } from "./sectionKit";
 
@@ -109,6 +109,15 @@ export function SuccessReveal({ children, style }) {
       {children}
     </motion.div>
   );
+}
+
+// ── useHydrated — false in the server HTML, true once React has taken over ────
+// A form tapped before its JavaScript arrives does a plain browser submit: the
+// lead never reaches /api/lead and the name and phone land in the address bar.
+// Submit buttons stay disabled until this is true (slow phone connections).
+const noop = () => () => {};
+export function useHydrated() {
+  return useSyncExternalStore(noop, () => true, () => false);
 }
 
 // ── useLead — the status machine shared by both forms ────────────────────────

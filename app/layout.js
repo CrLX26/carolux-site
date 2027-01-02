@@ -1,5 +1,6 @@
 import { Gloock, Manrope, Jost } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import CarryUtm from "./components/CarryUtm";
 import "./globals.css";
 import { schemaGraph } from "./lib/schema";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }) {
         {/* WI-048: skip link — first focusable element; targets each page's <main id="main">. */}
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
+        <CarryUtm />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}

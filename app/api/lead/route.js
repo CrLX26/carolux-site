@@ -87,7 +87,9 @@ function sourceLabel(where, src = {}) {
 
 // Where a homepage-style form was sent from, read off the referer the browser
 // already sends. Its query string also carries any UTM tag the page was opened with.
-function refererInfo(req) {
+// If the visitor moved pages since landing, the form sends the tag it remembered
+// (app/lib/utm.js) as body.source; the referer's own tag still wins when present.
+function refererInfo(req, body) {
   try {
     const u = new URL(req.headers.get("referer") || "");
     const src = {};
@@ -95,9 +97,9 @@ function refererInfo(req) {
       const v = clip(u.searchParams.get(k) || "", 120).trim();
       if (v) src[k] = v;
     }
-    return { path: u.pathname, src };
+    return { path: u.pathname, src: Object.keys(src).length ? src : funnelSource(body?.source) };
   } catch {
-    return { path: "", src: {} };
+    return { path: "", src: funnelSource(body?.source) };
   }
 }
 const pageLabel = (path, form) =>
@@ -168,7 +170,7 @@ export async function POST(req) {
     }
     replyTo = email;
     subject = `Estimate request: ${email}`;
-    const ref = refererInfo(req);
+    const ref = refererInfo(req, body);
     html = shell(
       "New estimate request",
       row("Source", sourceLabel(pageLabel(ref.path, "savings calculator"), ref.src)) +
@@ -200,7 +202,7 @@ export async function POST(req) {
       : "No — not opted in (do not text)";
     const consentProof = `${new Date().toISOString()} · IP ${ip} · ${sourceUrl || "no-referer"} · ${ua || "no-ua"}`;
 
-    const ref = refererInfo(req);
+    const ref = refererInfo(req, body);
     html = shell(
       "New estimate request",
       row("Source", sourceLabel(pageLabel(ref.path, "form"), ref.src)) +
